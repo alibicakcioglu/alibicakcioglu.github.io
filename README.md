@@ -1,6 +1,6 @@
 # Ali Eren Bıçakçıoğlu · Kişisel site
 
-Eski bir bilgisayarın masaüstü gibi gezilen kişisel portfolyo. NMED 3203 Interactive Media Applications, Assignment 2.
+2000'lerin masaüstü arayüzü gibi gezilen kişisel portfolyo. NMED 3203 Interactive Media Applications, Assignment 2.
 
 **Canlı:** https://alibicakcioglu.github.io/
 
@@ -15,7 +15,7 @@ Ziyaretçi ilk saniyede bir masaüstüyle karşılaşır. Simgeleri açar, pence
 | İlke | Davranışta | Kodda (`assets/js/sistem.js`) |
 | --- | --- | --- |
 | **Agency** | Ziyaretçi neyi açacağını seçer, pencereleri ve simgeleri istediği yere taşır, boyutlandırır. | `pencereAc()`, `pencereKapat()`, Interact.js `draggable` / `resizable` blokları |
-| **Temporality** | Masaüstü düzeni ziyaretler arasında saklanır, geri dönüşte karşılama mesajı değişir. Masaüstü deseni günün saatine göre değişir: sabah, öğle, akşam, gece. | `durum` ve `kaydet()` (localStorage), açılıştaki geri yükleme bloğu, `saatiGuncelle()`, `CONFIG.gunDilimleri` |
+| **Temporality** | Masaüstü düzeni ziyaretler arasında saklanır, geri dönüşte karşılama mesajı değişir. Duvar kâğıdı günün saatine göre değişir: sabah, öğle, akşam, gece. | `durum` ve `kaydet()` (localStorage), açılıştaki geri yükleme bloğu, `saatiGuncelle()`, `CONFIG.gunDilimleri` |
 
 **Bağlantı:** Ziyaretçinin düzenlemesi (Agency) bir sonraki ziyaretin başlangıç noktası olur (Temporality).
 
@@ -23,6 +23,8 @@ Bütün kurallar ve sayılar dosyanın başındaki `CONFIG` nesnesinde:
 - açılış süresi
 - aynı anda açılabilecek pencere sayısı
 - ızgara aralığı
+- Dock büyütme oranı
+- zıplama sayısı
 - tek tıkla açma
 - gün dilimleri
 
@@ -49,9 +51,9 @@ Research penceresi NMED 3201 dersindeki anket çalışmamı özetler. Katılımc
 ## Krediler
 
 - **Interact.js** (MIT): https://interactjs.io/
-- **Yazı tipleri:** Pixelify Sans ve IBM Plex Mono, Google Fonts (SIL Open Font License).
-- **Proje kapakları:** ChatGPT ile üretildi, seçimi ve yönlendirmesi benim. Sitede Atkinson dither ile 1-bit'e çevriliyor.
-- **Görsel dil:** Eski masaüstü bilgisayarların 1-bit arayüzlerinden esinlendi. Simgeler, logo ve desenler bu site için çizildi, herhangi bir şirketin logosu veya simgesi kullanılmadı.
+- **Yazı tipi:** Sistem yazı tipi (Lucida Grande, yoksa Verdana). Harici yazı tipi yüklenmiyor.
+- **Proje kapakları:** ChatGPT ile üretildi, seçimi ve yönlendirmesi benim.
+- **Görsel dil:** 2000'lerin masaüstü arayüzlerinden esinlendi: parlak düğmeler, çizgili başlık çubukları, Dock. Simgeler, logo ve duvar kâğıtları bu site için CSS ve SVG ile çizildi. Herhangi bir şirketin logosu veya simgesi kullanılmadı.
 
 ## AI notu
 
@@ -59,4 +61,4 @@ Research penceresi NMED 3201 dersindeki anket çalışmamı özetler. Katılımc
 - **Araçlar:**
   - Claude: kod, depo düzeni, prototipler.
   - ChatGPT: kapak ve konsept görselleri.
-- **Reddettiğim ya da değiştirdiğim:** Claude'un önerdiği garaj konseptini ve 3B/2B prototipleri denedim. Kodla çizilen sahneler sanal ve kalitesiz göründüğü için reddettim. ChatGPT ile ürettiğim kovboy kurbağa ve bar konseptini de mantıksız bulup bıraktım. Bunlar sitedeki Çöp Kutusu'nda duruyor.
+- **Reddettiğim ya da değiştirdiğim:** Claude'un önerdiği garaj konseptini ve 3B/2B prototipleri denedim. Kodla çizilen sahneler sanal ve kalitesiz göründüğü için reddettim. ChatGPT ile ürettiğim kovboy kurbağa ve bar konseptini de mantıksız bulup bıraktım. Claude'un ilk masaüstü sürümü 1-bit, çok eski bir görünümdeydi; onu da 2000'ler arayüzüne çevirttim. Eski denemeler `process/` klasöründe.

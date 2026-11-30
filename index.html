@@ -4,27 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ali Eren Bıçakçıoğlu · Masaüstü</title>
-  <meta name="description" content="Ali Eren Bıçakçıoğlu'nun kişisel sitesi: eski bir bilgisayarın masaüstü gibi gezilen bir portfolyo.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23f7f5ef%27/%3E%3Cpath d=%27M2 14 7 2h2l5 12h-2.4l-1.2-3H5.6l-1.2 3Zm4.4-5h3.2L8 4.8Z%27 fill=%27%23151515%27/%3E%3C/svg%3E">
+  <meta name="description" content="Ali Eren Bıçakçıoğlu'nun kişisel sitesi: 2000'lerin masaüstü arayüzü gibi gezilen bir portfolyo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a86e0'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EAE%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/sistem.css">
 </head>
 <body>
+  <svg class="ortak-tanimlar" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="g-disk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#c9ced4"/><stop offset="1" stop-color="#9aa1a8"/></linearGradient><linearGradient id="g-klasor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d4ff"/><stop offset="1" stop-color="#3d8fe6"/></linearGradient><linearGradient id="g-posta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3ff"/><stop offset="1" stop-color="#b8cde6"/></linearGradient><linearGradient id="g-cop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5db"/><stop offset=".5" stop-color="#f5f7f9"/><stop offset="1" stop-color="#b9c0c7"/></linearGradient></defs></svg>
   <a class="atla" href="#duz">İçeriğe atla (düz sayfa)</a>
 
   <!-- ===== MENÜ ÇUBUĞU (Header & Navigation) ===== -->
-  <header class="menu-cubugu" role="banner">
+  <header class="menu-cubugu">
     <nav aria-label="Ana menü">
       <ul class="menuler">
         <li class="menu">
-          <button class="menu-baslik logo" aria-haspopup="true" aria-expanded="false" aria-label="Ali Eren menüsü">
-            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 14 7 2h2l5 12h-2.4l-1.2-3H5.6l-1.2 3Zm4.4-5h3.2L8 4.8Z" fill="currentColor"/></svg>
-          </button>
+          <button class="menu-baslik logo" aria-haspopup="true" aria-expanded="false" aria-label="Sistem menüsü"><span class="logo-isaret" aria-hidden="true">AE</span></button>
           <ul class="menu-liste" hidden>
-            <li><button data-ac="sistem">Bu sistem hakkında…</button></li>
-            <li><button data-ac="hakkimda">Ali Eren kimdir?</button></li>
+            <li><button data-ac="sistem">Bu sistem hakkında</button></li>
+            <li><button data-komut="sifirla">Masaüstünü sıfırla…</button></li>
+          </ul>
+        </li>
+        <li class="menu">
+          <button class="menu-baslik kalin" aria-haspopup="true" aria-expanded="false">Ali Eren</button>
+          <ul class="menu-liste" hidden>
+            <li><button data-ac="hakkimda">Hakkımda</button></li>
+            <li><button data-ac="posta">İletişim</button></li>
           </ul>
         </li>
         <li class="menu">
@@ -41,14 +44,12 @@
             <li><button data-ac="projeler">Projeler</button></li>
             <li><button data-ac="research">Research</button></li>
             <li><button data-ac="posta">İletişim</button></li>
-            <li><button data-ac="cop">Çöp Kutusu</button></li>
           </ul>
         </li>
         <li class="menu">
           <button class="menu-baslik" aria-haspopup="true" aria-expanded="false">Görünüm</button>
           <ul class="menu-liste" hidden>
             <li><button data-komut="duz">Düz sayfa olarak göster</button></li>
-            <li><button data-komut="sifirla">Masaüstünü sıfırla</button></li>
           </ul>
         </li>
       </ul>
@@ -58,68 +59,65 @@
 
   <!-- ===== MASAÜSTÜ (Hero) ===== -->
   <main id="masaustu" class="masaustu">
-    <h1 class="gorunmez">Ali Eren Bıçakçıoğlu — yeni medya öğrencisi, etkileşimli deneyler yapıyor</h1>
+    <h1 class="gorunmez">Ali Eren Bıçakçıoğlu: yeni medya öğrencisi, etkileşimli deneyler yapıyor</h1>
 
     <div class="simgeler" role="list" aria-label="Masaüstü simgeleri">
-      <button class="simge" data-ac="projeler" data-simge="projeler" role="listitem">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h10l2 3h14v16H3Z" fill="var(--kagit)" stroke="var(--murekkep)" stroke-width="2"/><path d="M3 13h26" stroke="var(--murekkep)" stroke-width="2"/></svg>
-        <span>Projeler</span>
+      <button class="simge" data-ac="projeler" data-simge="disk" role="listitem">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="30" rx="5" fill="url(#g-disk)" stroke="#6b7178"/><rect x="10" y="38" width="44" height="5" rx="2" fill="#7d838a"/><circle cx="50" cy="26" r="2.5" fill="#5fd35f"/></svg>
+        <span>Ali Eren HD</span>
       </button>
       <button class="simge" data-ac="hakkimda" data-simge="hakkimda" role="listitem">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7Z" fill="var(--kagit)" stroke="var(--murekkep)" stroke-width="2"/><path d="M20 3v6h6M11 15h11M11 19h11M11 23h7" stroke="var(--murekkep)" stroke-width="2"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h26l10 10v42H14Z" fill="#fff" stroke="#8a8f95"/><path d="M40 6v10h10" fill="#e6e8eb" stroke="#8a8f95"/><path d="M20 26h24M20 32h24M20 38h24M20 44h16" stroke="#9aa6b5" stroke-width="2"/></svg>
         <span>hakkimda.txt</span>
       </button>
       <button class="simge" data-ac="research" data-simge="research" role="listitem">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h10l2 3h14v16H3Z" fill="var(--kagit)" stroke="var(--murekkep)" stroke-width="2"/><circle cx="15" cy="19" r="4" fill="none" stroke="var(--murekkep)" stroke-width="2"/><path d="m18 22 4 4" stroke="var(--murekkep)" stroke-width="2.5"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 16h18l4 5h30v31H6Z" fill="url(#g-klasor)" stroke="#2f6fb8"/><path d="M6 24h52" stroke="#d8ecff"/><circle cx="31" cy="37" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="m36 42 7 7" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
         <span>Research</span>
-      </button>
-      <button class="simge" data-ac="posta" data-simge="posta" role="listitem">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="17" fill="var(--kagit)" stroke="var(--murekkep)" stroke-width="2"/><path d="m3 8 13 10L29 8" fill="none" stroke="var(--murekkep)" stroke-width="2"/></svg>
-        <span>İletişim</span>
-      </button>
-      <button class="simge cop" data-ac="cop" data-simge="cop" role="listitem">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9h16l-2 19H10Z" fill="var(--kagit)" stroke="var(--murekkep)" stroke-width="2"/><path d="M6 9h20M13 9V5h6v4M13 13v11M19 13v11" stroke="var(--murekkep)" stroke-width="2"/></svg>
-        <span>Çöp Kutusu</span>
       </button>
     </div>
 
-    <!-- ===== PENCERELER (içerik burada; JS sürüklenebilir yapar, düz sayfada alt alta dizilir) ===== -->
+    <!-- ===== PENCERELER (JS sürüklenebilir yapar; düz sayfada alt alta dizilir) ===== -->
     <div id="duz" class="pencereler">
 
       <section class="pencere uyari" id="w-hosgeldin" role="dialog" aria-labelledby="t-hosgeldin" hidden>
-        <header class="baslik-cubugu"><button class="kapat" aria-label="Kapat"></button><h2 id="t-hosgeldin">Hoş geldin</h2></header>
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült" disabled></button><button class="buyut" aria-label="Büyüt" disabled></button></div><h2 id="t-hosgeldin">Hoş geldin</h2></header>
         <div class="icerik">
-          <p class="buyuk" id="hosgeldin-metin">Burası benim masaüstüm.</p>
-          <p id="hosgeldin-ipucu">Bir simgeye çift tıkla (telefonda dokun). Pencereleri istediğin yere sürükle. Ayrıldığında masaüstün olduğu gibi kalacak, döndüğünde onu bıraktığın gibi bulacaksın.</p>
-          <p><button class="dugme varsayilan" data-komut="kapat-bu">Tamam</button></p>
+          <div class="uyari-govde">
+            <span class="uyari-simge" aria-hidden="true">AE</span>
+            <div>
+              <p class="buyuk" id="hosgeldin-metin">Burası benim masaüstüm.</p>
+              <p id="hosgeldin-ipucu">Dock'taki ya da masaüstündeki bir simgeye tıkla. Pencereleri istediğin yere sürükle. Ayrıldığında masaüstün olduğu gibi kalacak, döndüğünde onu bıraktığın gibi bulacaksın.</p>
+            </div>
+          </div>
+          <p class="dugmeler sag"><button class="dugme varsayilan" data-komut="kapat-bu">Tamam</button></p>
         </div>
       </section>
 
       <section class="pencere" id="w-hakkimda" role="dialog" aria-labelledby="t-hakkimda" hidden>
-        <header class="baslik-cubugu"><button class="kapat" aria-label="Kapat"></button><h2 id="t-hakkimda">hakkimda.txt</h2></header>
-        <div class="icerik metin">
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-hakkimda">hakkimda.txt</h2></header>
+        <div class="icerik metin belge">
           <div class="foto-yeri" aria-label="Fotoğraf alanı">[ fotoğrafın ]</div>
           <p><strong>Ali Eren Bıçakçıoğlu</strong><br>Yaşar Üniversitesi, Yeni Medya ve İletişim, 3. sınıf.</p>
-          <p class="taslak">[ BURAYI KENDİ CÜMLELERİNLE YAZ — kısa bio: kimsin, ne yapıyorsun. ]</p>
+          <p class="taslak">[ BURAYI KENDİ CÜMLELERİNLE YAZ: kısa bio, kimsin, ne yapıyorsun. ]</p>
           <p class="taslak">[ İlgi alanların: örneğin etkileşimli deneyler, oyun tasarımı, futbol, haber… ]</p>
           <p class="taslak">[ Üretim yaklaşımın: işlerini nasıl yapıyorsun? Kural koyup kurcalamak, test etmek… ]</p>
         </div>
       </section>
 
       <section class="pencere" id="w-projeler" role="dialog" aria-labelledby="t-projeler" hidden>
-        <header class="baslik-cubugu"><button class="kapat" aria-label="Kapat"></button><h2 id="t-projeler">Projeler</h2></header>
-        <p class="pencere-bilgi"><span id="proje-sayisi"></span> öğe · NMED 3203 Interactive Media Applications</p>
-        <div class="icerik">
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-projeler">Projeler</h2></header>
+        <div class="icerik bulucu">
           <ul class="proje-izgara" id="proje-izgara"></ul>
         </div>
+        <p class="durum-cubugu"><span id="proje-sayisi"></span> öğe · NMED 3203 Interactive Media Applications</p>
       </section>
 
       <section class="pencere" id="w-research" role="dialog" aria-labelledby="t-research" hidden>
-        <header class="baslik-cubugu"><button class="kapat" aria-label="Kapat"></button><h2 id="t-research">Research</h2></header>
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-research">Research</h2></header>
         <div class="icerik metin">
-          <figure class="kapak"><canvas class="dither" data-kaynak="assets/img/kapak-research.jpg" data-genislik="360" role="img" aria-label="Bir X paylaşımını ikinci bir kaynakla karşılaştıran büyüteç"></canvas></figure>
+          <figure class="kapak"><img src="assets/img/kapak-research.jpg" alt="Bir X paylaşımını ikinci bir kaynakla karşılaştıran büyüteç" loading="lazy"></figure>
           <h3>X'te son dakika haberleri: iletişim öğrencileri neye güveniyor?</h3>
-          <p><small>NMED 3201 İletişim Araştırma Yöntemleri · Anket ve betimsel rapor · Kasım 2026</small></p>
+          <p class="ince">NMED 3201 İletişim Araştırma Yöntemleri · Anket ve betimsel rapor · Kasım 2026</p>
           <p><strong>Araştırma sorusu.</strong> Yaşar Üniversitesi İletişim Fakültesi öğrencileri X'te karşılaştıkları son dakika haberlerinin güvenilirliğini nasıl değerlendiriyor?</p>
           <p><strong>Yöntem.</strong> Google Forms ile çevrim içi, anonim bir anket. Değerlendirme davranışlarını Tandoc ve arkadaşlarının (2018) iç ve dış doğrulama ayrımıyla ölçtüm. İç doğrulama, paylaşımın kendisine bakmak: hesap, kaynak, içerik, etkileşim sayıları. Dış doğrulama, paylaşımın dışına çıkıp başka kaynaklarla kontrol etmek. Teyit davranışını Çömlekçi ve Başol'un (2019) ölçeğinden uyarladığım dört maddeyle ölçtüm. Açık uçlu bir soruyu temalara ayırarak kodladım. Anketi yayınlamadan önce beş kişilik bir pilot yaptım.</p>
           <p class="not"><strong>Bulgular neden burada yok?</strong> Katılımcılara yanıtlarının yalnızca bu ders raporunda, toplu hâlde kullanılacağını söyledim. O sözü tutmak için sonuçları herkese açık bu sayfada paylaşmıyorum.</p>
@@ -127,7 +125,7 @@
       </section>
 
       <section class="pencere" id="w-posta" role="dialog" aria-labelledby="t-posta" hidden>
-        <header class="baslik-cubugu"><button class="kapat" aria-label="Kapat"></button><h2 id="t-posta">İletişim</h2></header>
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-posta">İletişim</h2></header>
         <div class="icerik metin">
           <p>Bir şey sormak ya da birlikte bir şey yapmak istersen:</p>
           <ul class="iletisim">
@@ -139,30 +137,46 @@
       </section>
 
       <section class="pencere" id="w-cop" role="dialog" aria-labelledby="t-cop" hidden>
-        <header class="baslik-cubugu"><button class="kapat" aria-label="Kapat"></button><h2 id="t-cop">Çöp Kutusu</h2></header>
-        <p class="pencere-bilgi">Bu siteye giden yolda denenip atılan fikirler.</p>
-        <div class="icerik metin">
-          <ul class="cop-liste" id="cop-liste"></ul>
-        </div>
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-cop">Çöp Kutusu</h2></header>
+        <div class="icerik bulucu bos"><p>Çöp Kutusu boş.</p></div>
+        <p class="durum-cubugu">0 öğe</p>
       </section>
 
       <section class="pencere" id="w-sistem" role="dialog" aria-labelledby="t-sistem" hidden>
-        <header class="baslik-cubugu"><button class="kapat" aria-label="Kapat"></button><h2 id="t-sistem">Bu sistem hakkında</h2></header>
-        <div class="icerik metin">
-          <p class="buyuk">Ali Eren Sistem 1.0</p>
-          <p>Eski bilgisayarların masaüstünden esinlenen bir kişisel site. Pencereleri sürükleyip masaüstünü kendine göre düzenleyebilirsin. Masaüstü bu düzeni hatırlar ve günün saatine göre desen değiştirir.</p>
-          <p><strong>Krediler.</strong> Sürükleme ve boyutlandırma: <a href="https://interactjs.io/">Interact.js</a> (MIT). Yazı tipleri: Pixelify Sans ve IBM Plex Mono (OFL). Proje kapakları ChatGPT ile üretildi ve benim tarafımdan seçildi. Kod Claude ile birlikte yazıldı. Ayrıntılar README dosyasında.</p>
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-sistem">Bu sistem hakkında</h2></header>
+        <div class="icerik metin ortali">
+          <span class="uyari-simge buyuk-simge" aria-hidden="true">AE</span>
+          <p class="buyuk">Ali Eren Sistem</p>
+          <p class="ince">Sürüm 2.0</p>
+          <p>2000'lerin masaüstü arayüzlerinden esinlenen kişisel bir site. Pencereleri sürükleyip masaüstünü kendine göre düzenleyebilirsin. Masaüstü bu düzeni hatırlar, duvar kâğıdı da günün saatine göre değişir.</p>
+          <p class="ince"><strong>Krediler:</strong> Sürükleme ve boyutlandırma <a href="https://interactjs.io/">Interact.js</a> (MIT). Proje kapakları ChatGPT ile üretildi, seçimi benim. Kod Claude ile birlikte yazıldı. Ayrıntılar README dosyasında.</p>
         </div>
       </section>
     </div>
   </main>
+
+  <!-- ===== DOCK ===== -->
+  <nav class="dock" aria-label="Dock">
+    <ul id="dock-liste">
+      <li data-dock="projeler"><button data-ac="projeler" aria-label="Projeler">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 16h18l4 5h30v31H6Z" fill="url(#g-klasor)" stroke="#2f6fb8"/><path d="M6 24h52" stroke="#d8ecff"/></svg>
+      </button><span class="etiket">Projeler</span></li>
+      <!-- projeler JS ile buraya eklenir -->
+      <li data-dock="posta" class="posta-oge"><button data-ac="posta" aria-label="İletişim">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="4" fill="url(#g-posta)" stroke="#5b7da3"/><path d="m7 15 25 20 25-20" fill="none" stroke="#5b7da3" stroke-width="2"/></svg>
+      </button><span class="etiket">İletişim</span></li>
+      <li class="ayrac" aria-hidden="true"></li>
+      <li data-dock="cop"><button data-ac="cop" aria-label="Çöp Kutusu">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14h36l-4 42H18Z" fill="url(#g-cop)" stroke="#7d858e"/><ellipse cx="32" cy="14" rx="18" ry="4" fill="#e3e7eb" stroke="#7d858e"/><path d="M22 20l2 32M32 20v32M42 20l-2 32" stroke="#9aa2ab"/></svg>
+      </button><span class="etiket">Çöp Kutusu</span></li>
+    </ul>
+  </nav>
 
   <!-- ===== ALT BİLGİ (Footer) ===== -->
   <footer class="alt-bilgi">
     <p>© 2026 Ali Eren Bıçakçıoğlu · <button class="baglanti" data-ac="sistem">Krediler</button> · <button class="baglanti" data-komut="duz">Düz sayfa</button> · <a href="#">Başa dön</a></p>
   </footer>
 
-  <div id="zoom-katmani" aria-hidden="true"></div>
   <div id="canli" class="gorunmez" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.27/dist/interact.min.js"></script>

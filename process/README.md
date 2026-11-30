@@ -9,4 +9,4 @@ Her görselin altında hangi tarihte ne denendiğini ve neden değiştiğini yaz
 | `03-garaj-2d.png` | **EKLENECEK:** 2B garaj prototipinin ekran görüntüsü (25 Kasım). p5.js ve katmanlı paralaks. Aynı nedenle elendi. |
 | `04-bar-sahnesi.jpg` | ChatGPT ile üretilen kovboy kurbağa barı (25 Kasım). Galeri duvarı fikri ve proje kapakları buradan kaldı. Kurbağa konsepti bırakıldı. |
 | `05-kurbaga-karakteri.jpg` | Kurbağa karakteri. Sevimli taslaklardan sonra seçilen soğukkanlı hali. |
-| `06-son-hal.png` | Sitenin son hali: 1-bit masaüstü, karşılama penceresi ve simgeler (1 Aralık). |
+| `06-son-hal.png` | Sitenin son hali: 2000'ler tarzı masaüstü, Dock ve karşılama penceresi (1 Aralık). Bir önceki deneme 1-bit eski Mac görünümüydü, fazla eski bulundu. |
