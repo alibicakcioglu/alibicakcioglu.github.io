@@ -1,6 +1,6 @@
 # Ali Eren Bıçakçıoğlu · Kişisel site
 
-2000'lerin masaüstü arayüzü gibi gezilen kişisel portfolyo. NMED 3203 Interactive Media Applications, Assignment 2.
+2001 dönemi masaüstü arayüzleri gibi gezilen kişisel portfolyo. NMED 3203 Interactive Media Applications, Assignment 2.
 
 **Canlı:** https://alibicakcioglu.github.io/
 
@@ -14,8 +14,8 @@ Ziyaretçi ilk saniyede bir masaüstüyle karşılaşır. Simgeleri açar, pence
 
 | İlke | Davranışta | Kodda (`assets/js/sistem.js`) |
 | --- | --- | --- |
-| **Agency** | Ziyaretçi neyi açacağını seçer, pencereleri ve simgeleri istediği yere taşır, boyutlandırır. | `pencereAc()`, `pencereKapat()`, Interact.js `draggable` / `resizable` blokları |
-| **Temporality** | Masaüstü düzeni ziyaretler arasında saklanır, geri dönüşte karşılama mesajı değişir. Duvar kâğıdı günün saatine göre değişir: sabah, öğle, akşam, gece. | `durum` ve `kaydet()` (localStorage), açılıştaki geri yükleme bloğu, `saatiGuncelle()`, `CONFIG.gunDilimleri` |
+| **Agency** | Ziyaretçi klasörlerde dolaşıp neyi açacağını seçer; pencereleri, masaüstü simgelerini ve Dock'taki uygulamaları istediği yere taşır. | `pencereAc()`, `finderGit()`, Interact.js `draggable` / `resizable` blokları (pencere, simge, Dock) |
+| **Temporality** | Masaüstü düzeni, Dock sırası ve Gezgin'in son açık klasörü ziyaretler arasında saklanır; geri dönüşte karşılama mesajı değişir. Duvar kâğıdı günün saatine göre değişir: sabah, öğle, akşam, gece. | `durum` ve `kaydet()` (localStorage), açılıştaki geri yükleme bloğu, `saatiGuncelle()`, `CONFIG.gunDilimleri` |
 
 **Bağlantı:** Ziyaretçinin düzenlemesi (Agency) bir sonraki ziyaretin başlangıç noktası olur (Temporality).
 
@@ -38,22 +38,24 @@ Bütün kurallar ve sayılar dosyanın başındaki `CONFIG` nesnesinde:
 
 ## Projeler
 
-| Proje | Adres | Dersteki yeri |
-| --- | --- | --- |
-| The Guide | https://alibicakcioglu.github.io/premise-remix/ | Assignment 1 · Agency × Reciprocity (ayrı depo) |
-| Cockpit Sequencer | https://alibicakcioglu.github.io/cockpit-feedback-remix/ | Feedback remix (ayrı depo) |
-| Arka Direğe! | https://alibicakcioglu.github.io/arka-direge/ | Temporality remix |
-| Cyber Flora | https://alibicakcioglu.github.io/cyber-flora/ | Dikkat ve aşırı yük deneyi |
-| Phone Selector | https://alibicakcioglu.github.io/phone-selector/ | İlk alıştırma |
+Masaüstündeki **Projelerim** klasöründe ders ders duruyor.
 
-Research penceresi NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara verdiğim söz gereği bulgular sitede yer almaz.
+| Klasör | Proje | Adres |
+| --- | --- | --- |
+| NMED 3203 | The Guide (Assignment 1 · Agency × Reciprocity) | https://alibicakcioglu.github.io/premise-remix/ |
+| NMED 3203 | Cockpit Sequencer (Feedback) | https://alibicakcioglu.github.io/cockpit-feedback-remix/ |
+| NMED 3203 | Arka Direğe! (Temporality) | https://alibicakcioglu.github.io/arka-direge/ |
+| NMED 3203 | Cyber Flora | https://alibicakcioglu.github.io/cyber-flora/ |
+| NMED 3201 | Research: X'te son dakika haberlerinin güvenilirliği | Sitede, Research belgesi |
+
+Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara verdiğim söz gereği bulgular sitede yer almaz.
 
 ## Krediler
 
 - **Interact.js** (MIT): https://interactjs.io/
 - **Yazı tipi:** Sistem yazı tipi (Lucida Grande, yoksa Verdana). Harici yazı tipi yüklenmiyor.
 - **Proje kapakları:** ChatGPT ile üretildi, seçimi ve yönlendirmesi benim.
-- **Görsel dil:** 2000'lerin masaüstü arayüzlerinden esinlendi: parlak düğmeler, çizgili başlık çubukları, Dock. Simgeler, logo ve duvar kâğıtları bu site için CSS ve SVG ile çizildi. Herhangi bir şirketin logosu veya simgesi kullanılmadı.
+- **Görsel referans:** [512 Pixels, Aqua Screenshot Library: Mac OS X 10.0 Cheetah](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/) (Stephen Hackett). Çizgili pencereler, jel düğmeler, araç çubuğu ve Dock bu ekran görüntülerine bakılarak CSS ve SVG ile yeniden çizildi. Hiçbir ekran görüntüsü, logo veya özgün simge sitede kullanılmadı.
 
 ## AI notu
 
