@@ -1,0 +1,282 @@
+// Finder, diskler ve masaüstü tercihleri. Kalıcı veriler mevcut "durum" nesnesinde tutulur.
+let finderSecim = null;
+const RENKLER = { Mavi: '#386ac0', Mor: '#7454a5', Pembe: '#b85180', Turuncu: '#c47437', Antrasit: '#48505c' };
+function dugme(yazi, islev, stil = '') {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = yazi;
+  b.className = stil;
+  b.addEventListener('click', islev);
+  return b;
+}
+function copteMi(kaynak, hedef) {
+  return durum.cop.some((o) => o.kaynak === kaynak && o.hedef === hedef);
+}
+function gorunenOgeler(konum) {
+  return KLASORLER[konum].ogeler.filter((o) => !copteMi(konum, o.hedef));
+}
+function finderSutunlariniCiz() {
+  const alan = $('#finder-sutunlar');
+  const sutunModu = durum.finderGorunum !== 'simge';
+  alan.hidden = !sutunModu;
+  $('#finder-izgara').hidden = sutunModu;
+  $('#sutun-modu').setAttribute('aria-pressed', String(sutunModu));
+  $('#simge-modu').setAttribute('aria-pressed', String(!sutunModu));
+  if (!sutunModu) return;
+  const yol = [];
+  for (let id = durum.finderKonum; id; id = KLASORLER[id].ust) yol.unshift(id);
+  const odak = alan.contains(document.activeElement);
+  alan.replaceChildren();
+  yol.forEach((id, i) => {
+    const sutun = document.createElement('div');
+    sutun.className = 'finder-sutun';
+    sutun.setAttribute('aria-label', KLASORLER[id].ad);
+    const sonraki = yol[i + 1];
+    gorunenOgeler(id).forEach((o) => {
+      const secili = (sonraki || (id === durum.finderKonum && finderSecim)) === o.hedef;
+      const b = dugme('', () => {
+        if (o.tur === 'klasor') { finderSecim = null; finderGit(o.hedef); }
+        else { finderSecim = o.hedef; finderGit(id); }
+        const aktif = [...alan.querySelectorAll('[data-secili="true"]')].pop();
+        aktif?.focus({preventScroll:true});
+        alan.scrollLeft = alan.scrollWidth;
+      }, 'finder-satir');
+      b.dataset.secili = String(secili);
+      b.dataset.oge = o.hedef;
+      b.dataset.konum = id;
+      b.innerHTML = ogeGorseli(o);
+      b.append(document.createTextNode(o.ad));
+      if (o.tur === 'klasor') b.classList.add('klasor-satiri');
+      b.draggable = true;
+      b.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('application/x-ae-dosya', id + '/' + o.hedef);
+        e.dataTransfer.effectAllowed = 'copyMove';
+      });
+      sutun.append(b);
+    });
+    alan.append(sutun);
+  });
+  const o = gorunenOgeler(durum.finderKonum).find((x) => x.hedef === finderSecim);
+  if (o && o.tur !== 'klasor') {
+    const kutu = document.createElement('div');
+    kutu.className = 'finder-onizleme';
+    const proje = PROJELER.find((p) => 'proje-' + p.id === o.hedef);
+    kutu.innerHTML = ogeGorseli(o);
+    const isim = document.createElement('strong');
+    isim.textContent = o.ad;
+    kutu.append(isim);
+    if (proje) {
+      const aciklama = document.createElement('p');
+      aciklama.textContent = proje.satir;
+      kutu.append(aciklama);
+    }
+    kutu.append(dugme(proje ? 'Çalıştır' : 'Aç', (e) => {
+      pencereAc(o.hedef, e.currentTarget);
+      const p = $('#w-' + o.hedef);
+      if (proje && p && !p.hidden) p.querySelector('[data-komut="calistir"]').click();
+    }, 'dugme varsayilan'));
+    kutu.append(dugme('Kısayol oluştur', () => takmaEkle(o, 24, 92), 'metin-dugme'));
+    kutu.append(dugme('Çöpe taşı', () => dosyayiAt(durum.finderKonum, o.hedef), 'metin-dugme'));
+    alan.append(kutu);
+  }
+  if (odak && !alan.contains(document.activeElement)) alan.querySelector('.finder-satir')?.focus({preventScroll:true});
+  alan.scrollLeft = alan.scrollWidth;
+}
+function dosyayiAt(konum, hedef) {
+  const o = KLASORLER[konum]?.ogeler.find((x) => x.hedef === hedef);
+  if (!o || o.tur === 'klasor' || copteMi(konum, hedef)) return;
+  durum.cop.push({kaynak:konum, hedef, ad:o.ad});
+  finderSecim = null;
+  dosyaDurumunuYenile();
+}
+function masaOgesiniAt(b) {
+  const hedef = b.dataset.simge;
+  if (hedef === 'cd') return cdDegistir(false);
+  if (hedef === 'disk' || copteMi('masa', hedef)) return simgeleriDiz();
+  durum.cop.push({kaynak:'masa', hedef, ad:b.querySelector('span').textContent});
+  dosyaDurumunuYenile();
+}
+function dosyaDurumunuYenile() {
+  takmalariCiz();
+  copCiz();
+  finderGit(durum.finderKonum, true);
+  kaydet();
+}
+function cdDegistir(takili) {
+  durum.cdTakili = takili;
+  if (!takili) muzikDurdur();
+  dosyaDurumunuYenile();
+  canli.textContent = takili ? 'Müzik CD’si masaüstünde.' : 'CD çıkarıldı. Müzik arşivin korunuyor.';
+}
+function copSurukleme(b, uzerinde) {
+  const li = dockOge('cop');
+  const cd = b?.dataset.simge === 'cd';
+  $('use', li).setAttribute('href', cd ? '#s-eject' : durum.cop.length ? '#s-cop-dolu' : '#s-cop');
+  $('.etiket', li).textContent = cd ? 'Çıkar' : 'Çöp Kutusu';
+  li.classList.toggle('birak', uzerinde);
+}
+function copCiz() {
+  $$('.simge').forEach((b) => {b.hidden = b.dataset.simge === 'cd' ? !durum.cdTakili : copteMi('masa', b.dataset.simge);});
+  $('#cd-islem').textContent = durum.cdTakili ? 'CD’yi çıkar' : 'CD’yi masaüstüne tak';
+  copSurukleme(null, false);
+  const alan = $('#cop-liste');
+  alan.replaceChildren();
+  if (!durum.cop.length) {
+    const p = document.createElement('p');
+    p.textContent = 'Çöp Kutusu boş.';
+    alan.append(p);
+  }
+  for (const oge of durum.cop) {
+    const satir = document.createElement('div');
+    satir.className = 'cop-satir';
+    const ad = document.createElement('strong');
+    ad.textContent = oge.ad;
+    const konum = document.createElement('small');
+    konum.textContent = oge.kaynak === 'masa' ? 'Masaüstü' : KLASORLER[oge.kaynak]?.ad;
+    const bilgi = document.createElement('span');
+    bilgi.append(ad, konum);
+    satir.append(bilgi, dugme('Geri yükle', () => {
+      durum.cop = durum.cop.filter((x) => x !== oge);
+      dosyaDurumunuYenile();
+      canli.textContent = oge.ad + ' eski yerine geri yüklendi.';
+    }, 'dugme'));
+    alan.append(satir);
+  }
+  $('#w-cop .durum-cubugu').textContent = durum.cop.length + ' öğe';
+}
+function kucukPencereSimgesi(id) { return dock.querySelector('[data-kucuk-id="' + id + '"]'); }
+function kucukPencereEkle(p) {
+  const id = pid(p);
+  let li = kucukPencereSimgesi(id);
+  if (li) return li;
+  li = document.createElement('li');
+  li.dataset.kucukId = id;
+  li.className = 'kucuk-pencere';
+  const ad = p.querySelector('h2').textContent.trim();
+  const b = document.createElement('button');
+  b.dataset.ac = id;
+  b.setAttribute('aria-label', ad + ' penceresini geri getir');
+  const img = p.querySelector('.kapak img') || dockOge(id)?.querySelector('svg, img') || p.querySelector('h2 svg');
+  if (img) b.append(img.cloneNode(true)); else b.textContent = ad.slice(0,2);
+  const etiket = document.createElement('span');
+  etiket.className = 'etiket'; etiket.textContent = ad;
+  li.append(b, etiket);
+  dock.insertBefore(li, dockOge('cop'));
+  return li;
+}
+function kucukPencereleriCiz() {
+  $$('.pencere[data-kucuk="1"]').forEach(kucukPencereEkle);
+  $$('[data-kucuk-id]', dock).forEach((li) => {
+    const p = $('#w-' + li.dataset.kucukId);
+    if (!p?.dataset.kucuk && !p?.dataset.genie) li.remove();
+  });
+}
+// The lower edge narrows toward the Dock before the top edge follows it.
+function genieOynat(p, hedef, kucult, yavas, bitir) {
+  if (!hedef || !p.animate || mobil() || azHareket() || CONFIG.genieSuresi <= 0) { bitir?.(); return; }
+  const b = p.getBoundingClientRect();
+  const dx = hedef.left + hedef.width / 2 - (b.left + b.width / 2);
+  const dy = hedef.top + hedef.height / 2 - (b.top + b.height / 2);
+  // Move the mouth of the funnel toward the destination; intermediate points
+  // bend its sides so a window at either edge flows toward the actual Dock tile.
+  const yon = Math.max(-1, Math.min(1, dx / Math.max(1,b.width/2)));
+  function huni(ust, bel, ayak, sapma) {
+    const points = [[0,ust,0],[.22,ust*.97,0],[.46,bel,.22],[.68,bel*.72,.58],[.86,ayak*1.25,.87],[1,ayak,1]];
+    const edge = (row,side) => {
+      const [y,half,bend] = row;
+      const center = 50 + yon*sapma*bend;
+      return (center+half*side).toFixed(2)+'% '+(y*100).toFixed(1)+'%';
+    };
+    return 'polygon('+[...points.map((row)=>edge(row,-1)), ...points.slice().reverse().map((row)=>edge(row,1))].join(',')+')';
+  }
+  const cerceveler = [
+    {offset:0, transform:'none', clipPath:'polygon(0 0,0 22%,0 46%,0 68%,0 86%,0 100%,100% 100%,100% 86%,100% 68%,100% 46%,100% 22%,100% 0)'},
+    {offset:.35, transform:'translate('+dx*.15+'px,'+dy*.28+'px) scale(.86,.96)', clipPath:huni(50,42,14,33)},
+    {offset:.72, transform:'translate('+dx*.71+'px,'+dy*.76+'px) scale(.4,.42)', clipPath:huni(49,26,8,35)},
+    {offset:1, transform:'translate('+dx+'px,'+dy+'px) scale('+hedef.width/b.width+','+hedef.height/b.height+')', clipPath:huni(43,22,9,8)}
+  ];
+  p.dataset.genie = '1';
+  p.style.transformOrigin = 'center';
+  const a = p.animate(cerceveler, {duration:CONFIG.genieSuresi*(yavas?CONFIG.genieAgirCekim:1),direction:kucult?'normal':'reverse',easing:'ease-in-out'});
+  a.id = 'genie';
+  a.onfinish = () => { delete p.dataset.genie; bitir?.(); kucukPencereleriCiz(); };
+  a.oncancel = () => { delete p.dataset.genie; kucukPencereleriCiz(); };
+}
+function renkUygula(renk) {
+  if (renk !== 'oto' && !/^#[0-9a-f]{6}$/i.test(renk)) renk = 'oto';
+  durum.masaRengi = renk;
+  const oto = renk === 'oto';
+  masaustu.classList.toggle('ozel-renk', !oto);
+  masaustu.style.setProperty('--duvar-renk', oto ? '#386ac0' : renk);
+  if (!oto) $('#renk-ozel').value = renk;
+  $$('#renk-paleti button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.renk === renk)));
+  $('#renk-oto').setAttribute('aria-pressed', String(oto));
+  const isim = Object.keys(RENKLER).find((k) => RENKLER[k] === renk);
+  $('#renk-durum').textContent = oto ? 'Otomatik · Günün saatine göre değişir.' : 'Seçili renk · ' + (isim || renk);
+  $('#renk-ornek').style.backgroundImage = getComputedStyle(masaustu).backgroundImage;
+  kaydet();
+}
+function masaustuKur() {
+  $('#sutun-modu').onclick = () => { durum.finderGorunum='sutun'; finderGit(durum.finderKonum,true); };
+  $('#simge-modu').onclick = () => { durum.finderGorunum='simge'; finderGit(durum.finderKonum,true); };
+  $('#dosya-cop').onclick = () => {
+    const secili = $('.pencere:not([hidden]):not(.pasif) .dosya.secili');
+    const masaSecim = $('.simge.secili:not([hidden])');
+    if (secili) dosyayiAt(durum.finderKonum,secili.dataset.hedef);
+    else if (!$('#w-finder').hidden && !$('#w-finder').classList.contains('pasif') && finderSecim) dosyayiAt(durum.finderKonum,finderSecim);
+    else if (masaSecim) masaOgesiniAt(masaSecim);
+    else canli.textContent='Önce bir dosya veya masaüstü kısayolu seç.';
+    menuleriKapat();
+  };
+  $('#cd-islem').onclick = () => cdDegistir(!durum.cdTakili);
+  copCiz();
+  Object.entries(RENKLER).forEach(([ad, renk]) => {
+    const b = dugme(ad, () => renkUygula(renk));
+    b.dataset.renk = renk; b.style.setProperty('--secim',renk); $('#renk-paleti').append(b);
+  });
+  $('#renk-ozel').oninput = (e) => renkUygula(e.target.value);
+  $('#renk-oto').onclick = () => renkUygula('oto');
+  renkUygula(durum.masaRengi);
+  const menu = $('#masa-menu'), islem = $('#masa-menu-eylem');
+  function menuyuKapat() {menu.hidden = true;}
+  document.addEventListener('contextmenu', (e) => {
+    const b = e.target.closest('.simge, .dosya, .finder-satir');
+    if (duzMu() || (!b && e.target !== masaustu && !e.target.matches('.simgeler'))) return;
+    if (b?.dataset.simge === 'disk' || b?.dataset.tur === 'klasor' || (b?.dataset.oge && KLASORLER[b.dataset.oge])) return;
+    e.preventDefault(); menu.hidden = false;
+    islem.textContent = !b ? 'Masaüstü Rengi…' : b.dataset.simge === 'cd' ? 'CD’yi çıkar' : 'Çöpe taşı';
+    islem.onclick = () => {
+      menuyuKapat();
+      if (!b) pencereAc('renk');
+      else if (b.classList.contains('simge')) masaOgesiniAt(b);
+      else dosyayiAt(b.dataset.konum || durum.finderKonum,b.dataset.oge || b.dataset.hedef);
+    };
+    const r = b?.getBoundingClientRect();
+    menu.style.left = Math.max(0,Math.min(e.clientX || r?.left || 0, innerWidth-menu.offsetWidth))+'px';
+    menu.style.top = Math.max(0,Math.min(e.clientY || r?.bottom || 25,innerHeight-menu.offsetHeight))+'px';
+    islem.focus();
+  });
+  document.addEventListener('pointerdown',(e) => {if (!menu.contains(e.target)) menuyuKapat();});
+  document.addEventListener('keydown',(e) => {
+    if (!menu.hidden && e.key==='Escape') {e.preventDefault(); e.stopPropagation(); menuyuKapat();return;}
+    const b=e.target.closest('.simge, .dosya, .finder-satir');
+    if (b && (e.key==='Delete' || (e.metaKey && e.key==='Backspace'))) {
+      e.preventDefault();
+      if (b.classList.contains('simge')) masaOgesiniAt(b);
+      else dosyayiAt(b.dataset.konum || durum.finderKonum,b.dataset.oge || b.dataset.hedef);
+    }
+  },true);
+  function veri(e) {return Array.from(e.dataTransfer.types).includes('application/x-ae-dosya');}
+  [masaustu, dockOge('cop')].forEach((alan) => {
+    alan.addEventListener('dragover', (e) => {if(veri(e)) e.preventDefault();});
+    alan.addEventListener('drop', (e) => {
+      if (!veri(e)) return;
+      e.preventDefault();
+      const [konum, hedef] = e.dataTransfer.getData('application/x-ae-dosya').split('/');
+      const oge = KLASORLER[konum]?.ogeler.find((o) => o.hedef === hedef);
+      if (!oge) return;
+      if (alan === dockOge('cop')) dosyayiAt(konum,hedef);
+      else if (!e.target.closest('.pencere')) takmaEkle(oge,e.clientX-46,e.clientY-masaustu.getBoundingClientRect().top-30);
+    });
+  });
+}

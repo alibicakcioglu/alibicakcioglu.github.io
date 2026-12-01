@@ -7,6 +7,7 @@
   <meta name="description" content="Ali Eren Bıçakçıoğlu'nun kişisel sitesi: 2000'lerin başındaki masaüstü arayüzleri gibi gezilen bir portfolyo.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a86e0'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3EAE%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/sistem.css">
+  <link rel="stylesheet" href="assets/css/masaustu.css">
 </head>
 <body>
   <!-- Ortak SVG tanımları ve simgeler (her yerde <use> ile kullanılır) -->
@@ -18,6 +19,9 @@
       <linearGradient id="g-cop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9cfd6"/><stop offset=".5" stop-color="#f7f8fa"/><stop offset="1" stop-color="#b3bac2"/></linearGradient>
       <linearGradient id="g-cd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f1ff"/><stop offset=".35" stop-color="#b9d9ff"/><stop offset=".55" stop-color="#f6d9ff"/><stop offset=".75" stop-color="#c8f2e8"/><stop offset="1" stop-color="#d5dde8"/></linearGradient>
       <linearGradient id="g-ev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#d98b17"/></linearGradient>
+      <symbol id="s-ai" viewBox="0 0 64 64"><rect x="5" y="8" width="54" height="48" rx="12" fill="#234978" stroke="#142b4b" stroke-width="2"/><rect x="8" y="11" width="48" height="21" rx="9" fill="#8dcafa"/><path d="M14 45l8-22h5l8 22h-5l-2-6h-9l-2 6zm7-10h6l-3-9zm19-12h5v22h-5z" fill="white"/></symbol>
+      <symbol id="s-eject" viewBox="0 0 64 64"><path d="M7 39L32 9l25 30zM8 46h48v9H8z" fill="#edf6ff" stroke="#345478" stroke-width="2"/></symbol>
+      <symbol id="s-cop-dolu" viewBox="0 0 64 64"><use href="#s-cop"/><path d="M13 19l2-13 12 4 7-8 7 11 12-2-4 12z" fill="#fffcdf" stroke="#827b64" stroke-width="2"/><path d="M16 11l10 8 8-10 7 8 9-3" fill="none" stroke="#b6ac92" stroke-width="2"/></symbol>
     </defs>
     <symbol id="s-klasor" viewBox="0 0 64 64"><path d="M5 15h19l4 5h31v32H5Z" fill="url(#g-klasor)" stroke="#2d6cbf"/><path d="M5 25h54" stroke="#e3f1ff"/><path d="M6 51h52" stroke="#2d6cbf" opacity=".4"/></symbol>
     <symbol id="s-disk" viewBox="0 0 64 64"><rect x="6" y="20" width="52" height="28" rx="5" fill="url(#g-disk)" stroke="#6b7178"/><rect x="10" y="38" width="44" height="5" rx="2" fill="#7d838a"/><circle cx="50" cy="27" r="2.5" fill="#5fd35f"/></symbol>
@@ -53,6 +57,7 @@
           <button class="menu-baslik" aria-haspopup="true" aria-expanded="false">Dosya</button>
           <ul class="menu-liste" hidden>
             <li><button data-ac="finder:kok">Yeni Gezgin penceresi</button></li>
+            <li><button id="dosya-cop">Seçileni çöpe taşı / diski çıkar</button></li>
             <li><button data-komut="hepsini-kapat">Tüm pencereleri kapat</button></li>
           </ul>
         </li>
@@ -63,12 +68,14 @@
             <li><button data-ac="finder:projelerim">Projelerim</button></li>
             <li><button data-ac="hakkimda">Hakkımda</button></li>
             <li><button data-ac="muzik">Müzik</button></li>
+            <li><button data-ac="ai">AI</button></li>
             <li><button data-ac="posta">İletişim</button></li>
           </ul>
         </li>
         <li class="menu">
           <button class="menu-baslik" aria-haspopup="true" aria-expanded="false">Görünüm</button>
           <ul class="menu-liste" hidden>
+            <li><button data-ac="renk">Masaüstü Rengi…</button></li>
             <li><button data-komut="duz">Düz sayfa olarak göster</button></li>
           </ul>
         </li>
@@ -84,9 +91,11 @@
     <div class="simgeler" role="list" aria-label="Masaüstü simgeleri">
       <button class="simge" data-ac="finder:kok" data-simge="disk" role="listitem"><svg aria-hidden="true"><use href="#s-disk"/></svg><span>Ali Eren HD</span></button>
       <button class="simge" data-ac="finder:projelerim" data-simge="projelerim" role="listitem"><svg aria-hidden="true"><use href="#s-klasor"/></svg><span>Projelerim</span></button>
+      <button class="simge" data-ac="muzik" data-simge="cd" aria-label="2000’ler Pop, müzik CD’si"><svg aria-hidden="true"><use href="#s-cd"/></svg><span>2000’ler Pop</span></button>
       <button class="simge" data-ac="hakkimda" data-simge="hakkimda" role="listitem"><svg aria-hidden="true"><use href="#s-belge"/></svg><span>hakkimda.txt</span></button>
     </div>
 
+    <div id="masa-menu" hidden><button type="button" id="masa-menu-eylem"></button></div>
     <!-- ===== PENCERELER (JS sürüklenebilir yapar; düz sayfada alt alta dizilir) ===== -->
     <div id="duz" class="pencereler">
 
@@ -117,7 +126,8 @@
           <button class="arac" data-ac="hakkimda"><svg aria-hidden="true"><use href="#s-ev"/></svg><span>Hakkımda</span></button>
           <button class="arac" data-ac="posta"><svg aria-hidden="true"><use href="#s-posta"/></svg><span>İletişim</span></button>
         </div>
-        <div class="icerik bulucu"><ul class="dosya-izgara" id="finder-izgara" aria-label="Klasör içeriği"></ul></div>
+        <div class="finder-gorunum" aria-label="Finder görünümü"><button id="sutun-modu" aria-pressed="true">Sütunlar</button><button id="simge-modu" aria-pressed="false">Simgeler</button></div>
+        <div class="icerik bulucu finder-govde"><div id="finder-sutunlar" aria-label="Klasör sütunları"></div><ul class="dosya-izgara" id="finder-izgara" aria-label="Klasör içeriği"></ul></div>
         <p class="durum-cubugu" id="finder-durum"></p>
       </section>
 
@@ -145,14 +155,22 @@
       </section>
 
       <section class="pencere" id="w-posta" role="dialog" aria-labelledby="t-posta" data-uygulama="Posta" hidden>
-        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-posta"><svg class="vekil" aria-hidden="true"><use href="#s-posta"/></svg>İletişim</h2></header>
+        <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-posta"><svg class="vekil" aria-hidden="true"><use href="#s-posta"/></svg>Mail</h2></header>
         <div class="icerik metin">
-          <p>Bir şey sormak ya da birlikte bir şey yapmak istersen:</p>
+          <div class="posta-sekmeler" aria-label="Mail bölümleri"><button class="dugme" id="posta-yaz" aria-pressed="true">Ali’ye yaz</button><button class="dugme" id="posta-kutu" aria-pressed="false">🔒 Gelen Kutum</button></div>
+          <div id="posta-genel"><p>Bir şey sormak ya da birlikte çalışmak istersen bana ulaşabilirsin.</p>
           <ul class="iletisim">
-            <li><span>E-posta</span> <a class="taslak" href="mailto:ornek@ornek.com">[ paylaşmak istediğin e-posta ]</a></li>
+            <li><span>E-posta</span> <span id="posta-adres"></span></li>
             <li><span>GitHub</span> <a href="https://github.com/alibicakcioglu">github.com/alibicakcioglu</a></li>
             <li><span>Sosyal medya</span> <a class="taslak" href="#">[ Instagram / LinkedIn bağlantın ]</a></li>
-          </ul>
+          </ul></div>
+          <div id="posta-ozel" hidden>
+            <form id="posta-kilit"><label for="posta-kod">Dört haneli kilit kodu</label><input id="posta-kod" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"><button class="dugme" type="submit">Kilidi aç</button></form>
+            <div id="posta-oturum" hidden><button class="dugme varsayilan" id="posta-google">Google ile giriş yap</button></div>
+            <div id="posta-mesajlar" hidden></div>
+            <button class="dugme" id="posta-kapat" hidden>Kilitle</button>
+            <p id="posta-durum" role="status"></p>
+          </div>
         </div>
       </section>
 
@@ -186,15 +204,18 @@
             </table>
           </div>
         </div>
+        <button class="cd-islem" id="cd-islem">CD’yi çıkar</button>
         <p class="durum-cubugu" id="muzik-durum"></p>
       </section>
 
       <section class="pencere" id="w-cop" role="dialog" aria-labelledby="t-cop" data-uygulama="Gezgin" hidden>
         <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-cop"><svg class="vekil" aria-hidden="true"><use href="#s-cop"/></svg>Çöp Kutusu</h2></header>
-        <div class="icerik bulucu bos"><p>Çöp Kutusu boş.</p></div>
+        <div class="icerik bulucu" id="cop-liste"></div>
         <p class="durum-cubugu">0 öğe</p>
       </section>
 
+      <section class="pencere" id="w-renk" role="dialog" aria-labelledby="t-renk" data-uygulama="Masaüstü Rengi" hidden><header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-renk">Masaüstü Rengi</h2></header><div class="icerik"><div id="renk-ornek" aria-hidden="true"></div><div id="renk-paleti" aria-label="Hazır renkler"></div><div class="renk-kontroller"><label>Özel renk <input type="color" id="renk-ozel" value="#386ac0"></label><button class="dugme" id="renk-oto">Otomatik</button></div><p class="ince" id="renk-durum" role="status"></p></div></section>
+      <section class="pencere" id="w-ai" role="dialog" aria-labelledby="t-ai" data-uygulama="AI" hidden><header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-ai">AI</h2></header><div class="icerik"><div class="ai-baslik"><svg aria-hidden="true"><use href="#s-ai"/></svg><p>Ali Eren ve projeleri hakkında neyi merak ediyorsun?</p></div><div id="ai-sohbet" role="log" aria-label="Konuşma"></div><div id="ai-oneriler"><button>Futbolla ilgili ne yaptı?</button><button>Ali nerede okuyor?</button><button>Projeleri göster</button></div><form id="ai-form"><label for="ai-soru" class="gorunmez">Sorun</label><input id="ai-soru" maxlength="400" autocomplete="off" placeholder="Bir soru yaz…" required><button class="dugme varsayilan">Sor</button></form><button class="metin-dugme" id="ai-model">Anlamsal aramayı etkinleştir</button><small id="ai-durum" role="status"></small></div></section>
       <section class="pencere" id="w-sistem" role="dialog" aria-labelledby="t-sistem" data-uygulama="Gezgin" hidden>
         <header class="baslik-cubugu"><div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div><h2 id="t-sistem">Bu sistem hakkında</h2></header>
         <div class="icerik metin ortali">
@@ -202,7 +223,7 @@
           <p class="buyuk">Ali Eren Sistem</p>
           <p class="ince">Sürüm 10.0</p>
           <p>2000'lerin başındaki masaüstü arayüzlerinden esinlenen kişisel bir site. Pencereleri ve Dock'taki simgeleri sürükleyip masaüstünü kendine göre düzenleyebilirsin. Masaüstü bu düzeni hatırlar, duvar kâğıdı da günün saatine göre değişir.</p>
-          <p class="ince"><strong>Krediler:</strong> Sürükleme <a href="https://interactjs.io/">Interact.js</a> (MIT). Görsel referans: <a href="https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/">512 Pixels, Aqua Screenshot Library</a> (Stephen Hackett). Simgeler ve arayüz bu site için CSS ve SVG ile yeniden çizildi. Proje kapakları ChatGPT ile üretildi, seçimi benim. Kod Claude ile birlikte yazıldı.</p>
+          <p class="ince"><strong>Krediler:</strong> Sürükleme <a href="https://interactjs.io/">Interact.js</a> (MIT). Görsel referans: <a href="https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/">512 Pixels, Aqua Screenshot Library</a> (Stephen Hackett). Simgeler ve arayüz bu site için CSS ve SVG ile yeniden çizildi. Proje kapakları ChatGPT ile üretildi, seçimi benim. Kod Claude ve ChatGPT/Codex ile geliştirildi. AI için isteğe bağlı anlamsal arama Transformers.js ve çok dilli MiniLM kullanır.</p>
         </div>
       </section>
     </div>
@@ -215,7 +236,8 @@
       <li data-dock="projelerim"><button data-ac="finder:projelerim" aria-label="Projelerim"><svg aria-hidden="true"><use href="#s-klasor"/></svg></button><span class="etiket">Projelerim</span></li>
       <!-- projeler JS ile buraya eklenir -->
       <li data-dock="muzik"><button data-ac="muzik" aria-label="Müzik"><svg aria-hidden="true"><use href="#s-cd"/></svg></button><span class="etiket">Müzik</span></li>
-      <li data-dock="posta" class="posta-oge"><button data-ac="posta" aria-label="İletişim"><svg aria-hidden="true"><use href="#s-posta"/></svg></button><span class="etiket">İletişim</span></li>
+      <li data-dock="ai"><button data-ac="ai" aria-label="AI"><svg aria-hidden="true"><use href="#s-ai"/></svg></button><span class="etiket">AI</span></li>
+      <li data-dock="posta" class="posta-oge"><button data-ac="posta" aria-label="Mail"><svg aria-hidden="true"><use href="#s-posta"/></svg></button><span class="etiket">Mail</span></li>
       <li class="ayrac" aria-hidden="true"></li>
       <li data-dock="cop" class="sabit"><button data-ac="cop" aria-label="Çöp Kutusu"><svg aria-hidden="true"><use href="#s-cop"/></svg></button><span class="etiket">Çöp Kutusu</span></li>
     </ul>
@@ -230,6 +252,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.27/dist/interact.min.js"></script>
   <script src="assets/js/sarkilar.js"></script>
+  <script src="assets/js/masaustu.js"></script>
   <script src="assets/js/sistem.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/posta.js"></script>
 </body>
 </html>

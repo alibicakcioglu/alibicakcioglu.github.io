@@ -10,6 +10,20 @@
 
 Ziyaretçi ilk saniyede bir masaüstüyle karşılaşır. Simgeleri açar, pencereleri sürükler, boyutlandırır. Siteden ayrılıp geri döndüğünde masaüstü onu bıraktığı gibi karşılar ve son ziyaretinin ne zaman olduğunu söyler.
 
+## Masaüstünü kullanma
+
+- Finder açılışta sütunları gösterir. Bir proje seçince önizlemeden çalıştırabilir veya masaüstü kısayolu oluşturabilirsin. Araç çubuğundan önceki simge görünümüne dönebilirsin.
+- Bir dosyayı veya kısayolu Çöp Kutusu’na taşı. Kutuyu açıp **Geri yükle** ile özgün yerine al. Masaüstündeki **2000’ler Pop** diski çıkarılabilir; Müzik penceresinden yeniden takılabilir. Sürüklemeye alternatif olarak bağlam menüsü, Dosya menüsü, Delete veya ⌘Backspace kullanılabilir.
+- Sarı düğme pencereyi Dock’un sağındaki küçük pencereler arasına indirir. Shift basılıyken Genie ağır çekimde oynar. Küçük pencereye tıklamak geri getirir. Hareket azaltma tercihinde geçiş anında tamamlanır.
+- **Görünüm → Masaüstü Rengi** veya masaüstünde sağ tıklama, hazır tonları, özel rengi ve saatle değişen otomatik modu açar.
+- **AI**, sınırlı bir genel portfolyo bilgisinden kısa yanıtlar ve ilgili pencereye bağlantı verir. Örnek sorulara dayalı yerel metin eşleştirmesi ilk açılışta hazırdır. İsteğe bağlı çok dilli MiniLM anlamsal araması, ilk kullanımda tarayıcıya model indirir. Sorular cihazda işlenir. AI’nın e-postaya erişimi yoktur.
+
+### Gmail bağlantısı
+
+`assets/js/posta.js` başındaki `POSTA_AYAR` herkese açık ayarları içerir. `iletisimAdresi` “Ali’ye yaz” bağlantısını belirler. Site içindeki gelen kutusu için `gelenKutuSahibi` ve bir **Web uygulaması** OAuth istemcisinin herkese açık `googleIstemciKimligi` değeri gerekir. Google Cloud’da Gmail API etkinleştirilir. İzin verilen JavaScript kaynağı `https://alibicakcioglu.github.io` olarak ayarlanır. Test modunda kutunun sahibi test kullanıcılarına eklenir. İstemci gizli anahtarı bu siteye konulmaz.
+
+PIN yerel bir ön kilittir. Özel posta Google’ın hesap seçimi, salt okunur Gmail izni ve dönen profilin beklenen sahip adresiyle eşleşmesinden sonra alınır. Oturum bilgileri ve e-postalar tarayıcı depolamasına yazılmaz. Kilitlemek, pencereyi kapatmak veya sayfadan ayrılmak özel görünümü temizler. OAuth yapılandırılana kadar PIN sonrasında ayrı sekmede Gmail açılabilir.
+
 ## İlkeler
 
 | İlke | Davranışta | Kodda (`assets/js/sistem.js`) |
@@ -53,6 +67,8 @@ Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara ve
 ## Krediler
 
 - **Interact.js** (MIT): https://interactjs.io/
+- **AI:** [Transformers.js](https://huggingface.co/docs/transformers.js/) ve [çok dilli MiniLM](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2).
+- **Mail:** [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) ve [Gmail API](https://developers.google.com/workspace/gmail/api/guides).
 - **Yazı tipi:** Sistem yazı tipi (Lucida Grande, yoksa Verdana). Harici yazı tipi yüklenmiyor.
 - **Proje kapakları:** ChatGPT ile üretildi, seçimi ve yönlendirmesi benim.
 - **Görsel referans:** [512 Pixels, Aqua Screenshot Library: Mac OS X 10.0 Cheetah](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/) (Stephen Hackett). Çizgili pencereler, jel düğmeler, araç çubuğu ve Dock bu ekran görüntülerine bakılarak CSS ve SVG ile yeniden çizildi. Hiçbir ekran görüntüsü, logo veya özgün simge sitede kullanılmadı.
@@ -63,5 +79,5 @@ Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara ve
 <!-- TASLAK: kendi cümlelerinle düzenle -->
 - **Araçlar:**
   - Claude: kod, depo düzeni, prototipler.
-  - ChatGPT: kapak ve konsept görselleri.
+  - ChatGPT / Codex: kapak ve konsept görselleri; Finder sütunları, Genie, disk ve çöp kutusu işlemleri, renk tercihleri, AI ve Mail geliştirmesi.
 - **Reddettiğim ya da değiştirdiğim:** Claude'un önerdiği garaj konseptini ve 3B/2B prototipleri denedim. Kodla çizilen sahneler sanal ve kalitesiz göründüğü için reddettim. ChatGPT ile ürettiğim kovboy kurbağa ve bar konseptini de mantıksız bulup bıraktım. Claude'un ilk masaüstü sürümü 1-bit, çok eski bir görünümdeydi; onu da 2000'ler arayüzüne çevirttim. Eski denemeler `process/` klasöründe.

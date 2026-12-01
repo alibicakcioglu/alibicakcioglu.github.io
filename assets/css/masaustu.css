@@ -1,0 +1,58 @@
+/* The desktop retains Aqua's stripes, gel controls and a shared blue selection. */
+.finder-gorunum { display:flex; gap:0; padding:4px 10px; border-bottom:1px solid #a7b0bf }
+.finder-gorunum button,.posta-sekmeler button { cursor:pointer }
+.finder-gorunum button { background:linear-gradient(white,#d8dce2); border:1px solid #9a9fa4; padding:2px 12px }
+.finder-gorunum button:first-child {border-radius:6px 0 0 6px}
+.finder-gorunum button:last-child {border-radius:0 6px 6px 0;border-left:0}
+.finder-gorunum button[aria-pressed=true],.posta-sekmeler [aria-pressed=true] {background:linear-gradient(#bbdafe,#648fc7);color:#11253d}
+.finder-govde:has(#finder-sutunlar:not([hidden])) {padding:0;display:flex;overflow:hidden;min-height:0}
+#finder-sutunlar {width:100%;display:flex;overflow-x:auto;scrollbar-width:thin}
+.finder-sutun {padding:4px 0;flex:1 0 136px;min-width:0;overflow-y:auto;border-right:1px solid #aeb9c6}
+.finder-satir {display:flex;align-items:center;gap:5px;width:100%;padding:5px 6px;text-align:left;border:0;background:white;line-height:1.35;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+.finder-satir img,.finder-satir svg {object-fit:contain;width:22px;height:22px;flex:none}
+.klasor-satiri::after {content:"›";margin-left:auto}
+.finder-satir[data-secili=true] {color:white;background:linear-gradient(#6c9ddd,#3a6db9)}
+.finder-onizleme {flex:1 0 170px;padding:14px;display:flex;align-items:flex-start;flex-direction:column;gap:7px;background:#f3f6fa;overflow:auto}
+.finder-onizleme > img,.finder-onizleme > svg {max-width:100%;width:142px;height:80px;object-fit:contain;align-self:center}
+.finder-onizleme p {margin:0;font-size:12px}
+.metin-dugme,.cd-islem {background:none;color:#184f94;border:0;text-decoration:underline;cursor:pointer;padding:3px 0;font-size:12px}
+.cd-islem {align-self:flex-end;margin-right:12px}
+#masa-menu {position:fixed;z-index:5500;min-width:150px;border:1px solid #8893a0;background:#fff;box-shadow:0 4px 12px #0005;padding:3px}
+#masa-menu button {width:100%;padding:4px 8px;border:0;text-align:left;background:transparent}
+#masa-menu button:focus,#masa-menu button:hover {background:#447ac1;color:#fff}
+.cop-satir {display:flex;justify-content:space-between;align-items:center;padding:8px 2px;gap:10px;border-bottom:1px solid #d7dfe6}
+.cop-satir span {display:grid}.cop-satir small {color:#56636f}
+.masaustu.ozel-renk {background:radial-gradient(ellipse at 15% 55%,color-mix(in srgb,var(--duvar-renk),white 38%),var(--duvar-renk) 40%,color-mix(in srgb,var(--duvar-renk),black 55%))}
+.masaustu.ozel-renk::before,.masaustu.ozel-renk::after {background:radial-gradient(closest-side,#fff5,#fff1 55%,transparent)}
+#renk-ornek {height:75px;margin:2px 0 15px;border:1px solid #72839c;box-shadow:inset 0 1px 5px #0002;border-radius:5px}
+#renk-paleti {display:flex;flex-wrap:wrap;gap:8px}
+#renk-paleti button {background:transparent;border:0;padding:2px;font-size:11px;cursor:pointer}
+#renk-paleti button::before {content:"";display:block;height:25px;border:1px solid #777;border-radius:5px;margin:0 auto 3px;width:34px;background:linear-gradient(#fff5,transparent),var(--secim)}
+#renk-paleti [aria-pressed=true]::before {outline:2px solid #23476d;outline-offset:1px}
+.renk-kontroller,.posta-sekmeler,#posta-kilit {display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.renk-kontroller label {display:flex;align-items:center;gap:6px}.renk-kontroller input {width:35px}
+.dock li.kucuk-pencere button {display:grid;place-items:center;width:37px;height:32px;margin-bottom:3px;background:linear-gradient(#dbe8fb,#eef1f4);border:1px solid #748194;border-top:5px solid #99a7b9;border-radius:3px;color:#264466}
+.dock li.kucuk-pencere button > * {width:85%;height:85%;object-fit:contain;filter:none}
+.dock ul {max-width:100vw;overflow-x:auto;scrollbar-width:thin}
+@media(min-width:701px){.dock ul:not(:has(.kucuk-pencere)){overflow:visible}}
+#w-ai .icerik {display:flex;flex-direction:column;gap:8px;min-height:0}
+.ai-baslik {display:flex;align-items:center;gap:11px;border-bottom:1px solid #d4dfec;padding-bottom:8px}
+.ai-baslik svg {width:38px;height:38px;flex:none}.ai-baslik p {font-weight:600;margin:0}
+#ai-sohbet {flex:1;overflow:auto;min-height:65px}
+#ai-sohbet p {margin:7px 0;white-space:pre-wrap}.ai-yanit {border-left:3px solid #709ace;padding:2px 9px}
+#ai-oneriler {display:flex;flex-wrap:wrap;gap:4px}
+#ai-oneriler button {background:#edf4fb;border:1px solid #adbfce;border-radius:8px;font-size:11px;cursor:pointer;padding:3px 6px}
+#ai-form {display:flex;gap:8px}#ai-form input {min-width:0;flex:1}
+#ai-form input,#posta-kod {font:inherit;border:1px solid #969ea9;border-radius:5px;padding:5px 7px;box-shadow:inset 0 1px 2px #0002}
+#ai-model {align-self:start}#ai-durum {color:#495563}
+#posta-kod {width:65px;letter-spacing:3px}
+#posta-mesajlar ul {padding:0;list-style:none}
+#posta-mesajlar li button {display:block;text-align:left;width:100%;background:#f5f8fb;border:1px solid #ced8e2;border-radius:3px;padding:7px}
+#posta-mesajlar pre {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+body.duz #w-renk {display:none!important}
+@media(max-width:700px){
+  .finder-sutun {flex:0 0 138px}.finder-onizleme {flex:0 0 165px}
+  #w-finder .arac-cubugu {overflow-x:auto}
+  #w-ai .icerik,#w-posta .icerik {padding:12px}
+  #ai-soru {font-size:16px}
+}

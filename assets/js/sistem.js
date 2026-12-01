@@ -6,6 +6,8 @@
 /* ===== AYARLAR: canlı değişiklikte yalnız burayı düzenle ===== */
 const CONFIG = {
   acilisSuresi: 320,         // pencere simgeden büyüyerek açılırken geçen süre (ms)
+  genieSuresi: 440,
+  genieAgirCekim: 4,
   ziplamaSayisi: 2,          // Dock'tan açılan simge kaç kez zıplar
   dockBuyutme: 1.6,          // fare Dock'un üstündeyken simgeler kaç katına büyür
   dockEtkiAlani: 120,        // büyütmenin etkilediği mesafe (px)
@@ -48,13 +50,20 @@ const KLASORLER = {
 
 /* ---- Durum (Temporality: masaüstü düzeni ziyaretler arasında saklanır) ---- */
 const ANAHTAR = 'aes-masaustu-v3';
-const durum = Object.assign({ pencereler: {}, simgeler: {}, dockSira: null, finderKonum: 'kok', klasorDuzen: {}, takmalar: [], muzik: { sira: null, ses: 70 }, sonZiyaret: null, ziyaret: 0 }, JSON.parse(localStorage.getItem(ANAHTAR) || '{}'));
+const durum = Object.assign({ pencereler: {}, simgeler: {}, cop: [], cdTakili: true, finderGorunum: 'sutun', masaRengi: 'oto', dockSira: null, finderKonum: 'kok', klasorDuzen: {}, takmalar: [], muzik: { sira: null, ses: 70 }, sonZiyaret: null, ziyaret: 0 }, JSON.parse(localStorage.getItem(ANAHTAR) || '{}'));
 delete durum.pencereler.hosgeldin;
 const oncekiZiyaret = durum.sonZiyaret;
 durum.ziyaret += 1;
 durum.sonZiyaret = Date.now();
 let kayitZamanlayici;
-const kaydet = () => { clearTimeout(kayitZamanlayici); kayitZamanlayici = setTimeout(() => localStorage.setItem(ANAHTAR, JSON.stringify(durum)), 150); };
+function kaydiYaz() {
+  if (!kayitZamanlayici) return;
+  clearTimeout(kayitZamanlayici);
+  kayitZamanlayici = null;
+  localStorage.setItem(ANAHTAR, JSON.stringify(durum));
+}
+const kaydet = () => { clearTimeout(kayitZamanlayici); kayitZamanlayici = setTimeout(kaydiYaz, 150); };
+addEventListener('pagehide', kaydiYaz);
 
 const $ = (s, k = document) => k.querySelector(s);
 const $$ = (s, k = document) => [...k.querySelectorAll(s)];
@@ -88,21 +97,24 @@ PROJELER.forEach((p) => {
 /* ---- Gezgin: klasörler arasında dolaşma ---- */
 const gecmis = [];
 function finderGit(konum, geriDon = false) {
-  const k = KLASORLER[konum] || KLASORLER.kok;
+  if (!KLASORLER[konum]) konum = 'kok';
+  const k = KLASORLER[konum];
+  const ogeler = gorunenOgeler(konum);
   if (!geriDon && durum.finderKonum && durum.finderKonum !== konum) gecmis.push(durum.finderKonum);
   durum.finderKonum = konum;
   kaydet();
   $('#finder-baslik').textContent = k.ad;
   $('#t-finder use').setAttribute('href', '#' + (k.simge || 's-klasor'));
-  $('#finder-durum').textContent = `${k.ogeler.length} öğe`;
+  $('#finder-durum').textContent = `${ogeler.length} öğe`;
   $('[data-komut="geri"]').disabled = !gecmis.length && !k.ust;
   // Simgeler klasörün içinde serbestçe durur: kaydedilmiş yer yoksa ızgaraya dizilir
   const izgara = $('#finder-izgara'), sutun = Math.max(1, Math.floor(((izgara.clientWidth || 540) - 10) / 118));
   const duzen = durum.klasorDuzen[konum] || {};
-  izgara.innerHTML = k.ogeler.map((o, i) => {
+  izgara.innerHTML = ogeler.map((o, i) => {
     const yer = duzen[o.hedef] || { x: 6 + (i % sutun) * 118, y: 4 + Math.floor(i / sutun) * 104 };
     return `<li style="left:${yer.x}px;top:${yer.y}px">${dosyaHTML(o)}</li>`;
   }).join('');
+  finderSutunlariniCiz();
 }
 const ogeGorseli = (o) => o.kapak ? `<img src="${o.kapak}" alt="">` : `<svg aria-hidden="true"><use href="#${o.simge || (o.tur === 'klasor' ? 's-klasor' : 's-belge')}"/></svg>`;
 const dosyaHTML = (o) => `<button class="dosya" data-tur="${o.tur}" data-hedef="${o.hedef}" data-ad="${o.ad}"${o.kapak ? ` data-kapak="${o.kapak}"` : ''}${o.simge ? ` data-simgeid="${o.simge}"` : ''}>${ogeGorseli(o)}<span>${o.ad}</span></button>`;
@@ -114,8 +126,9 @@ function dosyaAc(b) {
 
 /* ---- Pencere yöneticisi ---- */
 const VARSAYILAN = {
-  hosgeldin: { w: 460, h: 250 }, finder: { x: 110, y: 40, w: 600, h: 400 }, hakkimda: { x: 60, y: 30, w: 440, h: 470 },
-  research: { x: 220, y: 30, w: 560, h: 520 }, muzik: { x: 150, y: 30, w: 780, h: 470 }, posta: { x: 280, y: 110, w: 470, h: 270 }, cop: { x: 240, y: 140, w: 420, h: 260 }, sistem: { w: 400, h: 450 },
+  ai: { x: 170, y: 75, w: 485, h: 440 }, renk: { x: 215, y: 75, w: 415, h: 335 },
+  hosgeldin: { w: 460, h: 250 }, finder: { x: 110, y: 40, w: 780, h: 430 }, hakkimda: { x: 60, y: 30, w: 440, h: 470 },
+  research: { x: 220, y: 30, w: 560, h: 520 }, muzik: { x: 150, y: 30, w: 780, h: 470 }, posta: { x: 280, y: 110, w: 540, h: 390 }, cop: { x: 240, y: 140, w: 420, h: 260 }, sistem: { w: 400, h: 450 },
 };
 let kademe = 0;
 const masaustuBoyu = () => ({ W: masaustu.clientWidth || innerWidth, H: (masaustu.clientHeight || innerHeight - 22) - 76 });
@@ -142,6 +155,7 @@ function oneGetir(p) {
   if (d) { d.z = enUstZ; kaydet(); }
 }
 function dockGuncelle() {
+  kucukPencereleriCiz();
   $$('.dock li[data-dock]').forEach((li) => {
     const p = $('#w-' + li.dataset.dock);
     li.classList.toggle('calisiyor', !!p && (!p.hidden || p.dataset.kucuk === '1'));
@@ -175,11 +189,12 @@ function pencereAc(hedef, kaynak, sessiz = false) {
   let id = hedef;
   if (hedef.startsWith('finder:')) { id = 'finder'; finderGit(hedef.split(':')[1]); }
   const p = $('#w-' + id);
-  if (!p) return;
+  if (!p || p.dataset.genie) return;
   if (duzMu()) { p.scrollIntoView({ behavior: 'smooth' }); return; }
   if (p.dataset.kucuk === '1') {                                  // Dock'tan geri getir
+    const hedefKutu = (kucukPencereSimgesi(id) || dockOge(id) || kaynak)?.getBoundingClientRect();
     delete p.dataset.kucuk; p.hidden = false; oneGetir(p);
-    canlandir(p, (dockOge(id) || kaynak)?.getBoundingClientRect(), false);
+    genieOynat(p, hedefKutu, false, false);
     durum.pencereler[id] = { ...durum.pencereler[id], acik: true, kucuk: false }; kaydet(); dockGuncelle();
     return;
   }
@@ -197,6 +212,8 @@ function pencereAc(hedef, kaynak, sessiz = false) {
   canli.textContent = p.querySelector('h2').textContent + ' açıldı';
 }
 function pencereKapat(p) {
+  p.getAnimations().filter((a) => a.id === 'genie').forEach((a) => a.cancel());
+  if (p.id === 'w-posta') document.dispatchEvent(new Event('posta-kilitle'));
   p.hidden = true;
   delete p.dataset.kucuk;
   p.querySelector('.calisma')?.remove();                           // çalışan projeyi durdur
@@ -209,13 +226,19 @@ function pencereKapat(p) {
   const ust = acikPencereler().sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
   if (ust) oneGetir(ust); else $('#aktif-uygulama').textContent = 'Gezgin';
 }
-function pencereKucult(p) {
-  if (mobil()) return pencereKapat(p);
-  const hedef = (dockOge(pid(p)) || $('.dock'))?.getBoundingClientRect();
-  canlandir(p, hedef, true, () => {
-    p.hidden = true; p.dataset.kucuk = '1';
-    const d = durum.pencereler[pid(p)]; if (d) { d.kucuk = true; kaydet(); }
+function pencereKucult(p, yavas = false) {
+  if (p.dataset.genie || p.hidden || duzMu()) return;
+  const id = pid(p);
+  const hedef = kucukPencereEkle(p).getBoundingClientRect();
+  genieOynat(p, hedef, true, yavas, () => {
+    p.hidden = true;
+    p.dataset.kucuk = '1';
+    const d = durum.pencereler[id];
+    if (d) { d.kucuk = true; kaydet(); }
     dockGuncelle();
+    const ust = acikPencereler().sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
+    if (ust) oneGetir(ust); else $('#aktif-uygulama').textContent = 'Gezgin';
+    kucukPencereSimgesi(id)?.querySelector('button')?.focus({preventScroll:true});
   });
 }
 function pencereBuyut(p) {
@@ -261,18 +284,21 @@ if (window.interact) {
   // Masaüstü simgeleri: istenen yere taşınır, ızgaraya oturur
   interact('.simge').draggable({
     listeners: {
-      start(e) { e.target.dataset.surukleniyor = '1'; },
+      start(e) { e.target.dataset.surukleniyor = '1'; copSurukleme(e.target, false); },
       move(e) {
         if (mobil() || duzMu()) return;
         const s = e.target;
+        copSurukleme(s, copUstundeMi(e.clientX, e.clientY));
         s.style.left = (parseFloat(s.style.left) + e.dx) + 'px';
         s.style.top = (parseFloat(s.style.top) + e.dy) + 'px';
       },
       end(e) {
         const s = e.target, q = CONFIG.izgara;
-        if (copUstundeMi(e.clientX, e.clientY)) {                                  // Çöp Kutusu'na bırakılan kısayol silinir
-          if (s.dataset.takma) { durum.takmalar = durum.takmalar.filter((t) => t.hedef !== s.dataset.hedef); delete durum.simgeler[s.dataset.simge]; s.remove(); kaydet(); return; }
-          simgeleriDiz(); return;
+        copSurukleme(null, false);
+        if (copUstundeMi(e.clientX, e.clientY)) {
+          setTimeout(() => delete s.dataset.surukleniyor, 50);
+          masaOgesiniAt(s);
+          return;
         }
         const x = Math.round(parseFloat(s.style.left) / q) * q, y = Math.round(parseFloat(s.style.top) / q) * q;
         Object.assign(s.style, { left: x + 'px', top: y + 'px' });
@@ -357,7 +383,7 @@ document.addEventListener('click', (e) => {
   if (trafikDugme) {
     const p = trafikDugme.closest('.pencere');
     if (trafikDugme.classList.contains('kapat')) pencereKapat(p);
-    else if (trafikDugme.classList.contains('kucult')) pencereKucult(p);
+    else if (trafikDugme.classList.contains('kucult')) pencereKucult(p, e.shiftKey);
     else pencereBuyut(p);
     return;
   }
@@ -380,7 +406,7 @@ document.addEventListener('dblclick', (e) => {
   const dosya = e.target.closest('.dosya');
   if (dosya) return dosyaAc(dosya);
   const baslik = e.target.closest('.baslik-cubugu');
-  if (baslik && !e.target.closest('.trafik, .arac-ac')) pencereKucult(baslik.closest('.pencere'));   // başlığa çift tık: Dock'a küçült
+  if (baslik && !e.target.closest('.trafik, .arac-ac')) pencereKucult(baslik.closest('.pencere'), e.shiftKey);   // başlığa çift tık: Dock'a küçült
 });
 document.addEventListener('pointerdown', (e) => { const p = e.target.closest('.pencere'); if (p) oneGetir(p); });
 
@@ -395,7 +421,7 @@ function menuleriKapat() {
 function komutCalistir(ad, el) {
   if (ad === 'kapat-bu') return pencereKapat(el.closest('.pencere'));
   if (ad === 'hepsini-kapat') return acikPencereler().forEach(pencereKapat);
-  if (ad === 'sifirla') { localStorage.removeItem(ANAHTAR); location.reload(); return; }
+  if (ad === 'sifirla') { clearTimeout(kayitZamanlayici); kayitZamanlayici = null; localStorage.removeItem(ANAHTAR); location.reload(); return; }
   if (ad === 'duz') return duzSayfa(true);
   if (ad === 'arac-cubugu') return el.closest('.pencere').classList.toggle('arac-gizli');
   if (ad === 'geri') {
@@ -413,10 +439,10 @@ function komutCalistir(ad, el) {
     konumuKaydet(p);
   }
 }
-function duzSayfa(acik) { document.body.classList.toggle('duz', acik); window.scrollTo(0, 0); }
+function duzSayfa(acik) { if (acik) document.dispatchEvent(new Event('posta-kilitle')); document.body.classList.toggle('duz', acik); window.scrollTo(0, 0); }
 $('.atla').addEventListener('click', () => duzSayfa(true));
 addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.defaultPrevented || e.key !== 'Escape') return;
   if ($('.menu-baslik[aria-expanded="true"]')) return menuleriKapat();
   const ust = acikPencereler().sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
   if (ust && !duzMu()) pencereKapat(ust);
@@ -474,14 +500,16 @@ setTimeout(karsila, CONFIG.karsilamaGecikmesi);
 /* ---- Klasördeki öğeleri sürükleme: klasör içinde taşı, masaüstüne bırakınca kısayol oluştur (Agency) ---- */
 const copUstundeMi = (x, y) => { const r = dockOge('cop')?.getBoundingClientRect(); return r && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 10 && y <= r.bottom + 10; };
 function takmaEkle(o, x, y) {
+  durum.cop = durum.cop.filter((r) => !(r.kaynak === 'masa' && r.hedef === 'takma-' + o.hedef));
   if (!durum.takmalar.find((t) => t.hedef === o.hedef)) durum.takmalar.push({ hedef: o.hedef, tur: o.tur, ad: o.ad, kapak: o.kapak || null, simge: o.simge || null });
   durum.simgeler['takma-' + o.hedef] = { x, y };
   takmalariCiz();
+  copCiz();
   kaydet();
 }
 function takmalariCiz() {
   $$('.simge.takma').forEach((x) => x.remove());
-  durum.takmalar.forEach((t) => {
+  durum.takmalar.filter((t) => !copteMi('masa', 'takma-' + t.hedef)).forEach((t) => {
     const ac = t.tur === 'klasor' ? 'finder:' + t.hedef : t.hedef;
     $('.simgeler').insertAdjacentHTML('beforeend', `<button class="simge takma" data-ac="${ac}" data-simge="takma-${t.hedef}" data-hedef="${t.hedef}" data-takma="1" role="listitem" title="${t.ad} (kısayol)">${ogeGorseli(t)}<span>${t.ad}</span></button>`);
   });
@@ -518,6 +546,10 @@ if (window.interact) {
         const x = e.clientX, y = e.clientY, altindaki = document.elementFromPoint(x, y);
         const izgara = $('#finder-izgara'), ir = izgara.getBoundingClientRect();
         const o = ogeBul(b.dataset.hedef);
+        if (o && copUstundeMi(x, y)) {
+          dosyayiAt(durum.finderKonum, o.hedef);
+          return;
+        }
         if (altindaki && altindaki.closest('#w-finder .icerik')) {                 // aynı klasörün içinde yeni yer
           const yeni = { x: Math.max(0, Math.round(baslangic.x + baslangic.dx - ir.left)), y: Math.max(0, Math.round(baslangic.y + baslangic.dy - ir.top)) };
           (durum.klasorDuzen[durum.finderKonum] ||= {})[b.dataset.hedef] = yeni;
@@ -533,6 +565,7 @@ if (window.interact) {
   });
 }
 takmalariCiz();
+masaustuKur();
 
 /* ---- Müzik: 2000'ler Türkçe pop, YouTube üzerinden çalar ---- */
 const MUZIK = { liste: window.SARKILAR || [], sira: durum.muzik?.sira ?? null, oynatici: null, caliyor: false };
