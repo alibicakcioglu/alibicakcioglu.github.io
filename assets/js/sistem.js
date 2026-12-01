@@ -608,7 +608,10 @@ finderGit(durum.finderKonum || 'kok', true);
 simgeleriDiz();
 addEventListener('resize', () => {                                 // ekran değişince pencereler ve simgeler görünür alanda kalsın
   simgeleriDiz();
-  if (!mobil() && !duzMu() && olcuHazir()) acikPencereler().forEach((p) => yerlestir(p, sinirla(pencereOlcusu(p))));
+  if (!mobil() && !duzMu() && olcuHazir()) acikPencereler().forEach((p) => {
+    const kayit = durum.pencereler[pid(p)];                         // arka planda açılan sekme görünür olunca kayıtlı boyuta dön
+    yerlestir(p, sinirla(kayit && kayit.w >= 300 && kayit.h >= 150 && !p.querySelector('.calisma') ? kayit : pencereOlcusu(p)));
+  });
 });
 if (new URLSearchParams(location.search).has('duz')) duzSayfa(true);
 
