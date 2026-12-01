@@ -56,6 +56,7 @@ Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara ve
 - **Yazı tipi:** Sistem yazı tipi (Lucida Grande, yoksa Verdana). Harici yazı tipi yüklenmiyor.
 - **Proje kapakları:** ChatGPT ile üretildi, seçimi ve yönlendirmesi benim.
 - **Görsel referans:** [512 Pixels, Aqua Screenshot Library: Mac OS X 10.0 Cheetah](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/) (Stephen Hackett). Çizgili pencereler, jel düğmeler, araç çubuğu ve Dock bu ekran görüntülerine bakılarak CSS ve SVG ile yeniden çizildi. Hiçbir ekran görüntüsü, logo veya özgün simge sitede kullanılmadı.
+- **Müzik:** Şarkı listesi Spotify'daki ["Türkçe 2000's Pop Harektli"](https://open.spotify.com/playlist/3hZrruP1GlOiAX4Ko94r85) çalma listesinden (Samet Ali Fidan ve sounderland). Şarkılar sitede barındırılmaz, YouTube IFrame Player API ile YouTube'dan (youtube-nocookie) çalınır. Gömülmeye izin vermeyen videolar atlanır, bulunamayanlar için YouTube araması açılır.
 
 ## AI notu
 

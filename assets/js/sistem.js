@@ -33,6 +33,7 @@ const KLASORLER = {
   kok: { ad: 'Ali Eren HD', simge: 's-disk', ogeler: [
     { tur: 'klasor', hedef: 'projelerim', ad: 'Projelerim' },
     { tur: 'belge', hedef: 'hakkimda', ad: 'hakkimda.txt' },
+    { tur: 'belge', hedef: 'muzik', ad: 'Müzik', simge: 's-cd' },
     { tur: 'belge', hedef: 'posta', ad: 'İletişim', simge: 's-posta' },
   ] },
   projelerim: { ad: 'Projelerim', ust: 'kok', ogeler: [
@@ -47,7 +48,7 @@ const KLASORLER = {
 
 /* ---- Durum (Temporality: masaüstü düzeni ziyaretler arasında saklanır) ---- */
 const ANAHTAR = 'aes-masaustu-v3';
-const durum = Object.assign({ pencereler: {}, simgeler: {}, dockSira: null, finderKonum: 'kok', sonZiyaret: null, ziyaret: 0 }, JSON.parse(localStorage.getItem(ANAHTAR) || '{}'));
+const durum = Object.assign({ pencereler: {}, simgeler: {}, dockSira: null, finderKonum: 'kok', klasorDuzen: {}, takmalar: [], muzik: { sira: null, ses: 70 }, sonZiyaret: null, ziyaret: 0 }, JSON.parse(localStorage.getItem(ANAHTAR) || '{}'));
 delete durum.pencereler.hosgeldin;
 const oncekiZiyaret = durum.sonZiyaret;
 durum.ziyaret += 1;
@@ -95,11 +96,17 @@ function finderGit(konum, geriDon = false) {
   $('#t-finder use').setAttribute('href', '#' + (k.simge || 's-klasor'));
   $('#finder-durum').textContent = `${k.ogeler.length} öğe`;
   $('[data-komut="geri"]').disabled = !gecmis.length && !k.ust;
-  $('#finder-izgara').innerHTML = k.ogeler.map((o) => {
-    const gorsel = o.kapak ? `<img src="${o.kapak}" alt="">` : `<svg aria-hidden="true"><use href="#${o.simge || (o.tur === 'klasor' ? 's-klasor' : 's-belge')}"/></svg>`;
-    return `<li><button class="dosya" data-tur="${o.tur}" data-hedef="${o.hedef}">${gorsel}<span>${o.ad}</span></button></li>`;
+  // Simgeler klasörün içinde serbestçe durur: kaydedilmiş yer yoksa ızgaraya dizilir
+  const izgara = $('#finder-izgara'), sutun = Math.max(1, Math.floor(((izgara.clientWidth || 540) - 10) / 118));
+  const duzen = durum.klasorDuzen[konum] || {};
+  izgara.innerHTML = k.ogeler.map((o, i) => {
+    const yer = duzen[o.hedef] || { x: 6 + (i % sutun) * 118, y: 4 + Math.floor(i / sutun) * 104 };
+    return `<li style="left:${yer.x}px;top:${yer.y}px">${dosyaHTML(o)}</li>`;
   }).join('');
 }
+const ogeGorseli = (o) => o.kapak ? `<img src="${o.kapak}" alt="">` : `<svg aria-hidden="true"><use href="#${o.simge || (o.tur === 'klasor' ? 's-klasor' : 's-belge')}"/></svg>`;
+const dosyaHTML = (o) => `<button class="dosya" data-tur="${o.tur}" data-hedef="${o.hedef}" data-ad="${o.ad}"${o.kapak ? ` data-kapak="${o.kapak}"` : ''}${o.simge ? ` data-simgeid="${o.simge}"` : ''}>${ogeGorseli(o)}<span>${o.ad}</span></button>`;
+const ogeBul = (hedef) => Object.values(KLASORLER).flatMap((k) => k.ogeler).find((o) => o.hedef === hedef);
 function dosyaAc(b) {
   if (b.dataset.tur === 'klasor') finderGit(b.dataset.hedef);
   else pencereAc(b.dataset.hedef, b);
@@ -108,7 +115,7 @@ function dosyaAc(b) {
 /* ---- Pencere yöneticisi ---- */
 const VARSAYILAN = {
   hosgeldin: { w: 460, h: 250 }, finder: { x: 110, y: 40, w: 600, h: 400 }, hakkimda: { x: 60, y: 30, w: 440, h: 470 },
-  research: { x: 220, y: 30, w: 560, h: 520 }, posta: { x: 280, y: 110, w: 470, h: 270 }, cop: { x: 240, y: 140, w: 420, h: 260 }, sistem: { w: 400, h: 450 },
+  research: { x: 220, y: 30, w: 560, h: 520 }, muzik: { x: 150, y: 30, w: 780, h: 470 }, posta: { x: 280, y: 110, w: 470, h: 270 }, cop: { x: 240, y: 140, w: 420, h: 260 }, sistem: { w: 400, h: 450 },
 };
 let kademe = 0;
 const masaustuBoyu = () => ({ W: masaustu.clientWidth || innerWidth, H: (masaustu.clientHeight || innerHeight - 22) - 76 });
@@ -193,6 +200,7 @@ function pencereKapat(p) {
   p.hidden = true;
   delete p.dataset.kucuk;
   p.querySelector('.calisma')?.remove();                           // çalışan projeyi durdur
+  if (p.id === 'w-muzik') muzikDurdur();
   const ic = p.querySelector('.icerik'); if (ic) ic.hidden = false;
   const d = durum.pencereler[pid(p)];
   if (d) { d.acik = false; d.kucuk = false; kaydet(); }
@@ -262,6 +270,10 @@ if (window.interact) {
       },
       end(e) {
         const s = e.target, q = CONFIG.izgara;
+        if (copUstundeMi(e.clientX, e.clientY)) {                                  // Çöp Kutusu'na bırakılan kısayol silinir
+          if (s.dataset.takma) { durum.takmalar = durum.takmalar.filter((t) => t.hedef !== s.dataset.hedef); delete durum.simgeler[s.dataset.simge]; s.remove(); kaydet(); return; }
+          simgeleriDiz(); return;
+        }
         const x = Math.round(parseFloat(s.style.left) / q) * q, y = Math.round(parseFloat(s.style.top) / q) * q;
         Object.assign(s.style, { left: x + 'px', top: y + 'px' });
         durum.simgeler[s.dataset.simge] = { x, y };
@@ -336,6 +348,7 @@ document.addEventListener('click', (e) => {
   }
   const dosya = e.target.closest('.dosya');
   if (dosya) {
+    if (dosya.dataset.surukleniyor) return;
     $$('.dosya').forEach((x) => x.classList.toggle('secili', x === dosya));
     if (acmaliMi(e)) dosyaAc(dosya);
     return;
@@ -456,3 +469,145 @@ function karsila() {
   pencereAc('hosgeldin');
 }
 setTimeout(karsila, CONFIG.karsilamaGecikmesi);
+
+
+/* ---- Klasördeki öğeleri sürükleme: klasör içinde taşı, masaüstüne bırakınca kısayol oluştur (Agency) ---- */
+const copUstundeMi = (x, y) => { const r = dockOge('cop')?.getBoundingClientRect(); return r && x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 10 && y <= r.bottom + 10; };
+function takmaEkle(o, x, y) {
+  if (!durum.takmalar.find((t) => t.hedef === o.hedef)) durum.takmalar.push({ hedef: o.hedef, tur: o.tur, ad: o.ad, kapak: o.kapak || null, simge: o.simge || null });
+  durum.simgeler['takma-' + o.hedef] = { x, y };
+  takmalariCiz();
+  kaydet();
+}
+function takmalariCiz() {
+  $$('.simge.takma').forEach((x) => x.remove());
+  durum.takmalar.forEach((t) => {
+    const ac = t.tur === 'klasor' ? 'finder:' + t.hedef : t.hedef;
+    $('.simgeler').insertAdjacentHTML('beforeend', `<button class="simge takma" data-ac="${ac}" data-simge="takma-${t.hedef}" data-hedef="${t.hedef}" data-takma="1" role="listitem" title="${t.ad} (kısayol)">${ogeGorseli(t)}<span>${t.ad}</span></button>`);
+  });
+  simgeleriDiz();
+}
+if (window.interact) {
+  let hayalet = null, baslangic = null;
+  interact('.dosya').draggable({
+    listeners: {
+      start(e) {
+        if (mobil()) return;
+        const b = e.target, r = b.getBoundingClientRect();
+        b.dataset.surukleniyor = '1'; b.classList.add('tasiniyor');
+        baslangic = { x: r.left, y: r.top, dx: 0, dy: 0 };
+        hayalet = document.createElement('div');
+        hayalet.className = 'hayalet';
+        hayalet.innerHTML = b.innerHTML;
+        Object.assign(hayalet.style, { left: r.left + 'px', top: r.top + 'px' });
+        document.body.appendChild(hayalet);
+      },
+      move(e) {
+        if (!hayalet) return;
+        baslangic.dx += e.dx; baslangic.dy += e.dy;
+        hayalet.style.transform = `translate(${baslangic.dx}px, ${baslangic.dy}px)`;
+        dockOge('cop')?.classList.toggle('birak', copUstundeMi(e.clientX, e.clientY));
+      },
+      end(e) {
+        const b = e.target;
+        b.classList.remove('tasiniyor');
+        setTimeout(() => delete b.dataset.surukleniyor, 50);
+        if (!hayalet) return;
+        hayalet.remove(); hayalet = null;
+        dockOge('cop')?.classList.remove('birak');
+        const x = e.clientX, y = e.clientY, altindaki = document.elementFromPoint(x, y);
+        const izgara = $('#finder-izgara'), ir = izgara.getBoundingClientRect();
+        const o = ogeBul(b.dataset.hedef);
+        if (altindaki && altindaki.closest('#w-finder .icerik')) {                 // aynı klasörün içinde yeni yer
+          const yeni = { x: Math.max(0, Math.round(baslangic.x + baslangic.dx - ir.left)), y: Math.max(0, Math.round(baslangic.y + baslangic.dy - ir.top)) };
+          (durum.klasorDuzen[durum.finderKonum] ||= {})[b.dataset.hedef] = yeni;
+          Object.assign(b.parentElement.style, { left: yeni.x + 'px', top: yeni.y + 'px' });
+          kaydet();
+        } else if (altindaki && (altindaki === masaustu || altindaki.closest('.simgeler')) && o) {   // masaüstüne bırakıldı: kısayol
+          const mr = masaustu.getBoundingClientRect();
+          takmaEkle(o, Math.round(x - mr.left - 46), Math.round(y - mr.top - 30));
+          canli.textContent = o.ad + ' için masaüstünde kısayol oluşturuldu';
+        }
+      },
+    },
+  });
+}
+takmalariCiz();
+
+/* ---- Müzik: 2000'ler Türkçe pop, YouTube üzerinden çalar ---- */
+const MUZIK = { liste: window.SARKILAR || [], sira: durum.muzik?.sira ?? null, oynatici: null, caliyor: false };
+const sureYaz = (sn) => { sn = Math.max(0, Math.floor(sn || 0)); return Math.floor(sn / 60) + ':' + String(sn % 60).padStart(2, '0'); };
+function muzikListele(filtre = '') {
+  const f = filtre.toLocaleLowerCase('tr-TR');
+  $('#muzik-satirlar').innerHTML = MUZIK.liste.map((s, i) => ({ s, i }))
+    .filter(({ s }) => !f || (s.ad + ' ' + s.sanatci).toLocaleLowerCase('tr-TR').includes(f))
+    .map(({ s, i }) => `<tr data-i="${i}" class="${i === MUZIK.sira ? 'secili caliyor' : ''}${s.yt ? '' : ' bulunamadi'}"><td class="no">${i + 1}</td><td><button class="sarki-dugme" data-i="${i}">${s.ad}</button></td><td>${s.sanatci}</td></tr>`).join('');
+  $('#muzik-durum').textContent = `${MUZIK.liste.length} şarkı · ${MUZIK.liste.filter((s) => s.yt).length} tanesi burada çalar`;
+}
+function lcdYaz(ad, sanatci) { $('#lcd-ad').textContent = ad; $('#lcd-sanatci').textContent = sanatci; }
+function youtubeYukle(sonra) {
+  if (window.YT && window.YT.Player) return sonra();
+  const onceki = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = () => { onceki && onceki(); sonra(); };
+  if (!$('script[src*="youtube.com/iframe_api"]')) { const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
+}
+function sarkiCal(i) {
+  const s = MUZIK.liste[i];
+  if (!s) return;
+  MUZIK.sira = i; durum.muzik.sira = i; kaydet();
+  $$('#muzik-satirlar tr').forEach((tr) => { const bu = +tr.dataset.i === i; tr.classList.toggle('secili', bu); tr.classList.toggle('caliyor', bu); });
+  lcdYaz(s.ad, s.sanatci);
+  if (!s.yt) {
+    $('#muzik-video').innerHTML = `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.sanatci + ' ' + s.ad)}" target="_blank" rel="noopener" style="color:#9cf">YouTube'da ara ↗</a>`;
+    MUZIK.oynatici = null;
+    return;
+  }
+  youtubeYukle(() => {
+    if (MUZIK.oynatici && MUZIK.oynatici.loadVideoById) return MUZIK.oynatici.loadVideoById(s.yt);
+    $('#muzik-video').innerHTML = '<div id="muzik-yt"></div>';
+    MUZIK.oynatici = new YT.Player('muzik-yt', {
+      host: 'https://www.youtube-nocookie.com', videoId: s.yt, width: 184, height: 104,
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+      events: {
+        onReady: (e) => e.target.setVolume(+$('#muzik-ses').value),
+        onStateChange: (e) => { MUZIK.caliyor = e.data === 1; $('[data-muzik="oynat"]').textContent = MUZIK.caliyor ? '❚❚' : '▶'; if (e.data === 0) sonrakiSarki(1); },
+        onError: () => { lcdYaz(s.ad, 'Bu video burada oynatılamıyor, sıradakine geçiliyor…'); setTimeout(() => sonrakiSarki(1), 1800); },
+      },
+    });
+  });
+}
+function sonrakiSarki(yon) {
+  const n = MUZIK.liste.length;
+  let i = MUZIK.sira ?? -1;
+  for (let k = 0; k < n; k++) { i = (i + yon + n) % n; if (MUZIK.liste[i].yt) return sarkiCal(i); }
+}
+function muzikDurdur() { try { MUZIK.oynatici?.stopVideo?.(); } catch (_) {} MUZIK.caliyor = false; $('[data-muzik="oynat"]').textContent = '▶'; }
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-muzik]');
+  if (d) {
+    const ne = d.dataset.muzik;
+    if (ne === 'onceki') return sonrakiSarki(-1);
+    if (ne === 'sonraki') return sonrakiSarki(1);
+    if (MUZIK.oynatici?.getPlayerState) return MUZIK.caliyor ? MUZIK.oynatici.pauseVideo() : MUZIK.oynatici.playVideo();
+    return MUZIK.sira != null ? sarkiCal(MUZIK.sira) : sonrakiSarki(1);
+  }
+  const satir = e.target.closest('#muzik-satirlar tr');
+  if (satir) {
+    $$('#muzik-satirlar tr').forEach((tr) => tr.classList.toggle('secili', tr === satir));
+    if (acmaliMi(e)) sarkiCal(+satir.dataset.i);
+  }
+});
+document.addEventListener('dblclick', (e) => { const satir = e.target.closest('#muzik-satirlar tr'); if (satir) sarkiCal(+satir.dataset.i); });
+$('#muzik-ara').addEventListener('input', (e) => muzikListele(e.target.value));
+$('#muzik-ses').value = durum.muzik.ses ?? 70;
+$('#muzik-ses').addEventListener('input', (e) => { durum.muzik.ses = +e.target.value; kaydet(); MUZIK.oynatici?.setVolume?.(+e.target.value); });
+setInterval(() => {
+  const o = MUZIK.oynatici;
+  if (!o || !o.getCurrentTime) return;
+  const gecen = o.getCurrentTime(), toplam = o.getDuration() || 0;
+  $('#lcd-gecen').textContent = sureYaz(gecen);
+  $('#lcd-kalan').textContent = '-' + sureYaz(toplam - gecen);
+  $('#lcd-cubuk').style.width = toplam ? (gecen / toplam * 100) + '%' : '0';
+}, 500);
+muzikListele();
+if (MUZIK.sira != null && MUZIK.liste[MUZIK.sira]) lcdYaz(MUZIK.liste[MUZIK.sira].ad, 'Kaldığın şarkı · ▶ ile devam et');
