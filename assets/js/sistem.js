@@ -181,6 +181,7 @@ const VARSAYILAN = {
 };
 let kademe = 0;
 const masaustuBoyu = () => ({ W: masaustu.clientWidth || innerWidth, H: (masaustu.clientHeight || innerHeight - 22) - 76 });
+const olcuHazir = () => masaustu.clientWidth > 0 && masaustu.clientHeight > 0;   // arka planda açılan sekmede ölçü 0 olabilir: o zaman boyut kaydedilmez
 function varsayilanKonum(id) {
   const v = VARSAYILAN[id] || { x: 200 + (kademe++ % 6) * 28, y: 30 + (kademe % 6) * 24, w: 540, h: 560 };
   const { W, H } = masaustuBoyu();
@@ -270,9 +271,13 @@ function pencereAc(hedef, kaynak, sessiz = false) {
   const proje = id.startsWith('proje-');
   // Older releases stored the game's expanded rectangle as the card's size.
   if (proje && kayit && !kayit.kart && kayit.y === 8 && kayit.w > 640) kayit = null;
+  if (kayit && !(kayit.w >= 300 && kayit.h >= 150)) kayit = null;     // bozuk (çok küçük) kayıt varsa varsayılan boyutu kullan
   const k = sinirla(kayit || varsayilanKonum(id));
   yerlestir(p, k);
-  if (id !== 'hosgeldin') { durum.pencereler[id] = { ...k, ...(proje ? {kart:true} : {}), acik: true, kucuk: false }; kaydet(); }
+  if (id !== 'hosgeldin') {
+    durum.pencereler[id] = olcuHazir() ? { ...k, ...(proje ? {kart:true} : {}), acik: true, kucuk: false } : { ...(durum.pencereler[id] || {}), acik: true, kucuk: false };
+    kaydet();
+  }
   p.hidden = false;
   oneGetir(p);
   dockGuncelle();
@@ -421,7 +426,7 @@ if (window.interact) {
 }
 function konumuKaydet(p) {
   const id = pid(p);
-  if (id === 'hosgeldin' || mobil()) return;
+  if (id === 'hosgeldin' || mobil() || !olcuHazir()) return;
   const konum = sinirla(pencereOlcusu(p));
   yerlestir(p, konum);
   // The live iframe keeps its own rectangle in the DOM. Reopening a closed
@@ -603,7 +608,7 @@ finderGit(durum.finderKonum || 'kok', true);
 simgeleriDiz();
 addEventListener('resize', () => {                                 // ekran değişince pencereler ve simgeler görünür alanda kalsın
   simgeleriDiz();
-  if (!mobil() && !duzMu()) acikPencereler().forEach((p) => yerlestir(p, sinirla(pencereOlcusu(p))));
+  if (!mobil() && !duzMu() && olcuHazir()) acikPencereler().forEach((p) => yerlestir(p, sinirla(pencereOlcusu(p))));
 });
 if (new URLSearchParams(location.search).has('duz')) duzSayfa(true);
 
