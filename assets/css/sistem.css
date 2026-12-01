@@ -1,5 +1,6 @@
 /* ALİ EREN SİSTEM 10.0: 2001 dönemi Aqua masaüstü arayüzünden esinlenen tasarım
-   Görsel referans: 512 Pixels, Aqua Screenshot Library (Mac OS X 10.0). Her şey CSS ve SVG ile yeniden çizildi. */
+   Görsel referans: 512 Pixels, Aqua Screenshot Library (Mac OS X 10.0). Her şey CSS ve SVG ile yeniden çizildi.
+   VS Code'da bul: SUNUM: DİL DÜĞMESİ · SUNUM: DUVAR KÂĞIDI RENKLERİ · SUNUM: PENCERE GÖRÜNÜMÜ · SUNUM: HAKKIMDA · SUNUM: DOCK GÖRÜNÜMÜ */
 :root {
   --yazi: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Geneva, Verdana, sans-serif;
   --menu-h: 22px;
@@ -42,9 +43,15 @@ a { color: #1a55c4; }
   background: rgba(255,255,255,.96); border: 1px solid #9a9a9a; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
 .menu-liste button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 3px 22px; cursor: default; }
 .menu-liste button:hover, .menu-liste button:focus-visible { background: linear-gradient(#5b97ee, #2d68cf); color: #fff; outline: none; border-radius: 0; }
-.durum { margin: 0; }
+.durum { margin: 0; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 
-/* ---- Masaüstü: Aqua mavisi, günün saatine göre ton değiştirir (Temporality) ---- */
+/* ---- SUNUM: DİL DÜĞMESİ (menü çubuğunda TR | EN; seçili dil mavi) ---- */
+.dil-dugme { display: inline-flex; padding: 0; border: 1px solid #8a8a8a; border-radius: 8px; overflow: hidden; cursor: default; font: 700 10px/1 var(--yazi);
+  background: linear-gradient(#ffffff, #e4e4e4); box-shadow: inset 0 1px 0 #fff; }
+.dil-dugme span { padding: 2px 6px; color: #555; }
+html[lang="tr"] .dil-dugme .dil-tr, html[lang="en"] .dil-dugme .dil-en { color: #fff; background: linear-gradient(#5b97ee, #2d68cf); }
+
+/* ---- SUNUM: DUVAR KÂĞIDI RENKLERİ. Aqua mavisi, günün saatine göre ton değiştirir (Temporality; saatler sistem.js → CONFIG.gunDilimleri) ---- */
 .masaustu { position: fixed; inset: var(--menu-h) 0 0 0; overflow: hidden; overflow: clip; transition: background 2s; }
 .masaustu::before, .masaustu::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; }
 .masaustu::before { width: 160vw; height: 75vh; left: -50vw; top: 10vh; transform: rotate(-24deg);
@@ -64,7 +71,7 @@ a { color: #1a55c4; }
 .simge.secili svg { background: rgba(0,0,0,.3); }
 .simge.secili span, .simge:focus-visible span { background: var(--mavi); text-shadow: none; }
 
-/* ---- Pencereler: çizgili gövde, trafik ışıkları ---- */
+/* ---- SUNUM: PENCERE GÖRÜNÜMÜ. Çizgili gövde, trafik ışıkları ---- */
 .pencere { position: absolute; display: flex; flex-direction: column; min-width: 300px; min-height: 150px; max-width: calc(100vw - 12px);
   background: var(--cizgi); border-radius: 7px 7px 4px 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 10px 32px rgba(0,0,0,.5); overflow: hidden; }
 .pencere.pasif { box-shadow: 0 0 0 1px rgba(0,0,0,.22), 0 6px 18px rgba(0,0,0,.3); }
@@ -102,7 +109,6 @@ a { color: #1a55c4; }
 .buyuk { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
 .ince { color: var(--ince); font-size: 12px; }
 .not { background: #f3f7ff; border: 1px solid #c3d5f2; border-radius: 6px; padding: 10px 12px; }
-.taslak { background: #fffbe3; border: 1px dashed #c9a400; border-radius: 4px; padding: 4px 8px; }
 .ortali { text-align: center; }
 .bos { display: grid; place-items: center; color: var(--ince); }
 .belge { font-family: Monaco, Menlo, ui-monospace, monospace; font-size: 12px; }
@@ -127,7 +133,14 @@ a { color: #1a55c4; }
 /* Görseller */
 .kapak { margin: 0 0 8px; }
 .kapak img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
-.foto-yeri { border: 1px dashed #b5b5b5; border-radius: 6px; height: 140px; display: grid; place-items: center; margin-bottom: 12px; color: var(--ince); }
+
+/* ---- SUNUM: HAKKIMDA (fotoğraf solda, kısa metin sağda; dar ekranda alt alta) ---- */
+.hakkimda { display: flex; gap: 18px; align-items: flex-start; }
+.portre { flex: 0 0 150px; width: 150px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.hakkimda-metin { min-width: 0; }
+.hakkimda-metin h3 { margin-top: 2px; }
+.hakkimda-metin p { margin: 0 0 8px; }
+@media (max-width: 420px) { .hakkimda { flex-direction: column; } .portre { flex-basis: auto; width: 55%; } }
 
 /* Gezgin: simge görünümü */
 .bulucu { background: #fff; padding: 14px 10px; }
@@ -198,7 +211,7 @@ a { color: #1a55c4; }
   .muzik-yan .yan-baslik, .muzik-yan .yan-oge, .muzik-yan .ince { display: none; }
 }
 
-/* ---- Dock: çizgili yarı saydam raf, açık uygulamaların altında üçgen ---- */
+/* ---- SUNUM: DOCK GÖRÜNÜMÜ. Çizgili yarı saydam raf, açık uygulamaların altında üçgen ---- */
 .dock { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 4000; }
 .dock ul { list-style: none; margin: 0; padding: 4px 8px 8px; display: flex; align-items: flex-end; gap: 4px; height: 70px;
   background: repeating-linear-gradient(rgba(255,255,255,.62) 0 1px, rgba(225,225,225,.5) 1px 2px); border: 1px solid rgba(255,255,255,.75); border-bottom: 0;

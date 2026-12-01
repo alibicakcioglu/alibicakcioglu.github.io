@@ -1,23 +1,64 @@
 // Dar kapsamlı, örnek sorulardan öğrenen yerel metin sınıflandırıcısı.
-// Yanıt metinleri ve açılabilen uygulamalar herkese açık portfolyodan gelir.
+// Yanıt metinleri ve açılabilen uygulamalar herkese açık portfolyodan gelir. Sorular cihazdan çıkmaz.
 (() => {
+  /* ===== SUNUM: AI SORU-CEVAP KARTLARI. q: örnek sorular (Türkçe ve İngilizce), answer: Türkçe yanıt, answerEn: İngilizce yanıt, app: açılacak pencere ===== */
   const cards = [
-    {id:'bio', app:'hakkimda', q:['Ali Eren kimdir?', 'Ali hakkında bilgi verir misin?', 'Ali nerede okuyor?', 'Ali hangi üniversitede hangi bölümde okuyor?', 'Kaçıncı sınıf öğrencisi?', 'Who is Ali?', 'Where does Ali study?'], answer:'Ali Eren Bıçakçıoğlu, Yaşar Üniversitesinde Yeni Medya ve İletişim üçüncü sınıf öğrencisi.'},
-    {id:'projects',app:'finder:nmed3203',q:['Projeleri göster', 'Ali hangi oyunları yaptı?', 'Projeler neler?', 'Portfolyoda neler var?', 'What projects did he make?'],answer:'NMED 3203 klasöründe The Guide, Cockpit Sequencer, Arka Direğe! ve Cyber Flora var.'},
-    {id:'start',q:['Nereden başlayayım?', 'Bana bir proje öner', 'Ne tavsiye edersin?','Hangi oyunu önerirsin?'],answer:'Hangisi ilgini çeker: futbol, yarış, bir orman hikâyesi, yoksa bir devre kartı deneyi mi?'},
-    {id:'music',app:'muzik',q:['Müzik dinleyebilir miyim?', 'Müzik listesinde hangi şarkılar var?', 'Türkçe pop', 'Şarkıları aç', 'music player'],answer:'Müzik penceresinde 2000’ler Türkçe pop listesi var. Bir şarkı seçip dinleyebilir, çaları küçültüp masaüstünde gezmeye devam edebilirsin.'},
-    {id:'research',app:'research',q:['Research nedir?', 'Haber doğrulama araştırması ne hakkında?', 'Anket konusu ne?', 'X üzerinde haber güvenilirliği', 'Araştırma projesini göster'],answer:'Research, iletişim öğrencilerinin X’te karşılaştıkları son dakika haberlerini nasıl doğruladığını inceleyen anket çalışması. Penceresinde araştırma sorusunu ve yöntemi okuyabilirsin.'},
-    {id:'desktop',app:'sistem',q:['Bu masaüstü nasıl çalışıyor?', 'Masaüstü neden beni hatırlıyor?', 'Sitenin etkileşim vaadi ne?', 'Bu sitenin konsepti ne?'],answer:'Bu portfolyoda pencereleri ve simgeleri sen düzenliyorsun. Aynı tarayıcıyla döndüğünde masaüstünü bıraktığın düzende buluyorsun.'},
-    {id:'contact',app:'posta',q:['Ali’ye nasıl ulaşırım?', 'İletişim bilgileri nerede?', 'Aliye mail göndermek istiyorum', 'contact Ali'],answer:'Mail penceresindeki “Ali’ye yaz” bölümünden herkese açık iletişim seçeneklerine ulaşabilirsin.'}
+    {id:'bio', app:'hakkimda',
+      q:['Ali Eren kimdir?', 'Ali hakkında bilgi verir misin?', 'Ali nerede okuyor?', 'Ali hangi üniversitede hangi bölümde okuyor?', 'Kaçıncı sınıf öğrencisi?', 'Ali nereli?', 'Ali neyle ilgileniyor?', 'Hobileri neler?', 'Spor yapıyor mu?',
+        'Who is Ali?', 'Who is Ali Eren?', 'Where does Ali study?', 'Where is Ali from?', 'What does Ali study?', 'Which year is he in?', 'What is he interested in?', 'What are his hobbies?', 'Does he like sports?'],
+      answer:'Ali Eren Bıçakçıoğlu Düzceli. Yaşar Üniversitesi Yeni Medya ve İletişim bölümünde 3. sınıf öğrencisi ve spora ilgi duyuyor.',
+      answerEn:'Ali Eren Bıçakçıoğlu is from Düzce. He is a third-year New Media and Communication student at Yaşar University, and he is interested in sports.'},
+    {id:'konular', app:'finder:projelerim',
+      q:['Projeleri ne hakkında?', 'Projeler ne hakkında?', 'Projeleri ne anlatıyor?', 'Projelerin konusu ne?', 'Projelerini kısaca anlat', 'Hangi proje ne anlatıyor?',
+        'What are his projects about?', 'What are the projects about?', 'Tell me about his projects', 'What is each project about?'],
+      answer:'Ali’nin projeleri:\n' + PROJELER.map((p) => `• ${p.baslik} (${p.etiket}): ${p.satir}`).join('\n') + '\n• Research (NMED 3201): X’te son dakika haberlerinin güvenilirliği üzerine bir anket çalışması.',
+      answerEn:'Ali’s projects:\n' + PROJELER.map((p) => `• ${p.baslik} (${p.etiketEn}): ${p.satirEn}`).join('\n') + '\n• Research (NMED 3201): a survey on how reliable breaking news on X is.'},
+    {id:'projects', app:'finder:nmed3203',
+      q:['Projeleri göster', 'Ali hangi oyunları yaptı?', 'Projeler neler?', 'Portfolyoda neler var?',
+        'Show the projects', 'Show me the projects', 'What projects did he make?', 'Which games did he make?', 'What is in the portfolio?'],
+      answer:'NMED 3203 klasöründe The Guide, Cockpit Sequencer, Arka Direğe! ve Cyber Flora var. NMED 3201 klasöründe Research duruyor.',
+      answerEn:'The NMED 3203 folder has The Guide, Cockpit Sequencer, Arka Direğe! and Cyber Flora. The NMED 3201 folder has Research.'},
+    {id:'start',
+      q:['Nereden başlayayım?', 'Bana bir proje öner', 'Ne tavsiye edersin?', 'Hangi oyunu önerirsin?',
+        'Where should I start?', 'Recommend a project', 'What do you recommend?', 'Which game do you recommend?'],
+      answer:'Hangisi ilgini çeker: futbol, yarış, bir orman hikâyesi, yoksa bir devre kartı deneyi mi?',
+      answerEn:'Which one sounds interesting: football, racing, a forest story or a circuit board experiment?'},
+    {id:'music', app:'muzik',
+      q:['Müzik', 'Şarkılar', 'Müzik dinleyebilir miyim?', 'Müzik listesinde hangi şarkılar var?', 'Türkçe pop', 'Şarkıları aç',
+        'Music', 'Songs', 'Can I listen to music?', 'Which songs are in the music list?', 'Turkish pop', 'music player', 'Play some songs'],
+      answer:'Müzik penceresinde 2000’ler Türkçe pop listesi var. Bir şarkı seçip dinleyebilir, çaları küçültüp masaüstünde gezmeye devam edebilirsin.',
+      answerEn:'The Music window has a 2000s Turkish pop playlist. Pick a song, then minimize the player and keep exploring the desktop.'},
+    {id:'research', app:'research',
+      q:['Research nedir?', 'Haber doğrulama araştırması ne hakkında?', 'Anket konusu ne?', 'X üzerinde haber güvenilirliği', 'Araştırma projesini göster',
+        'What is Research?', 'What is the research about?', 'Show the research project', 'News verification survey'],
+      answer:'Research, iletişim öğrencilerinin X’te karşılaştıkları son dakika haberlerini nasıl doğruladığını inceleyen anket çalışması. Penceresinde araştırma sorusunu ve yöntemi okuyabilirsin.',
+      answerEn:'Research is a survey on how communication students check the breaking news they see on X. Its window shows the research question and the method.'},
+    {id:'desktop', app:'sistem',
+      q:['Bu masaüstü nasıl çalışıyor?', 'Masaüstü neden beni hatırlıyor?', 'Sitenin etkileşim vaadi ne?', 'Bu sitenin konsepti ne?',
+        'How does this desktop work?', 'Why does the desktop remember me?', 'What is the interaction promise?', 'What is the concept of this site?'],
+      answer:'Bu portfolyoda pencereleri ve simgeleri sen düzenliyorsun. Aynı tarayıcıyla döndüğünde masaüstünü bıraktığın düzende buluyorsun.',
+      answerEn:'In this portfolio you arrange the windows and icons yourself. When you come back with the same browser, the desktop is the way you left it.'},
+    {id:'language',
+      q:['Dil nasıl değişir?', 'İngilizce var mı?', 'Siteyi İngilizce yap',
+        'Can I change the language?', 'Is there an English version?', 'Switch to Turkish'],
+      answer:'Sağ üstteki TR | EN düğmesiyle dili değiştirebilirsin. Seçimin bu tarayıcıda hatırlanır.',
+      answerEn:'Use the TR | EN button at the top right to switch the language. Your choice is remembered in this browser.'},
+    {id:'contact', app:'posta',
+      q:['Ali’ye nasıl ulaşırım?', 'İletişim bilgileri nerede?', 'Aliye mail göndermek istiyorum', 'E-posta adresi ne?', 'Instagram hesabı ne?',
+        'How can I contact Ali?', 'Where is the contact info?', 'I want to email Ali', 'What is his email?', 'What is his Instagram?', 'contact Ali'],
+      answer:'Mail penceresindeki “Ali’ye yaz” bölümünde e-posta adresi, GitHub ve Instagram hesabı var.',
+      answerEn:'The “Write to Ali” tab in the Mail window lists his email address, GitHub and Instagram.'}
   ];
   const projectQuestions = {
-    'arka-direge':['Futbolla ilgili ne yaptı?', 'Futbol', 'Korner oyunu hangisi?', 'Futbol topu', 'Arka Direğe nasıl oynanır?', 'Football game'],
-    cockpit:['Yarış', 'Araba lastik oyunu', 'Cockpit Sequencer nasıl oynanır?', 'Feedback projesi hangisi?', 'Race car game'],
-    'the-guide':['Orman hikâyesi', 'Kurtlu oyunu aç', 'The Guide ne anlatıyor?', 'Hikâyeli bir oyun', 'Premise remix ilk ödev nedir?', 'Wolf game'],
-    'cyber-flora':['Devre kartı deneyi', 'Dikkat ve aşırı yük', 'Cyber Flora nasıl çalışır?', 'Bitki çip projesi', 'Circuit game']
+    'arka-direge':['Futbolla ilgili ne yaptı?', 'Futbol', 'Korner oyunu hangisi?', 'Futbol topu', 'Arka Direğe nasıl oynanır?', 'Football game', 'How do you play Arka Direğe?'],
+    cockpit:['Yarış', 'Araba lastik oyunu', 'Cockpit Sequencer nasıl oynanır?', 'Feedback projesi hangisi?', 'Race car game', 'How do you play Cockpit Sequencer?'],
+    'the-guide':['Orman hikâyesi', 'Kurtlu oyunu aç', 'The Guide ne anlatıyor?', 'Hikâyeli bir oyun', 'Premise remix ilk ödev nedir?', 'Wolf game', 'What is The Guide about?'],
+    'cyber-flora':['Devre kartı deneyi', 'Dikkat ve aşırı yük', 'Cyber Flora nasıl çalışır?', 'Bitki çip projesi', 'Circuit game', 'How does Cyber Flora work?']
   };
-  PROJELER.forEach((p) => cards.push({id:p.id,app:'proje-'+p.id,q:[p.baslik,...projectQuestions[p.id]],answer:p.baslik+' · '+p.satir}));
-  const fold = (s) => s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  PROJELER.forEach((p) => cards.push({id:p.id, app:'proje-'+p.id,
+    q:[p.baslik, p.baslik+' nedir?', p.baslik+' hakkında bilgi ver', 'Tell me about '+p.baslik, 'What is '+p.baslik+'?', ...projectQuestions[p.id]],
+    answer:p.baslik+' · '+p.satir, answerEn:p.baslik+' · '+p.satirEn}));
+  const fold = (s) => s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
   function features(s) {
     const words=fold(s).split(/\s+/).filter((x)=>x.length>1);
     const set=new Set();
@@ -50,23 +91,25 @@
   let worker, ready=false, serial=0;
   const waiting=new Map();
   const modelButton=$('#ai-model'),status=$('#ai-durum'),log=$('#ai-sohbet');
+  let sonDurum=null;
+  function durumYaz(tr,en) {sonDurum=[tr,en];status.textContent=dilSec(tr,en);}   // dil değişince yeniden yazılır
   function modelError() {
     ready=false;
     worker?.terminate();worker=null;
     for(const resolve of waiting.values()) resolve(null);
     waiting.clear();
     modelButton.disabled=false;modelButton.hidden=false;
-    status.textContent='Model yüklenemedi. Yerel soru eşleştirmesi kullanılabilir.';
+    durumYaz('Model yüklenemedi. Yerel soru eşleştirmesi kullanılabilir.','The model could not be loaded. Local question matching still works.');
   }
   modelButton.onclick=()=>{
     if(worker)return;
     modelButton.disabled=true;
-    status.textContent='Çok dilli model ilk kullanım için indiriliyor…';
+    durumYaz('Çok dilli model ilk kullanım için indiriliyor…','Downloading the multilingual model for first use…');
     try {worker=new Worker('assets/js/ai-model.js',{type:'module'});} catch {return modelError();}
     worker.onerror=modelError;
     worker.onmessage=({data})=>{
       if(data.type==='error')return modelError();
-      if(data.type==='ready'){ready=true;modelButton.hidden=true;status.textContent='Anlamsal arama açık.';}
+      if(data.type==='ready'){ready=true;modelButton.hidden=true;durumYaz('Anlamsal arama açık.','Semantic search is on.');}
       else if(data.type==='answer'){waiting.get(data.req)?.(data.id);waiting.delete(data.req);}
     };
     worker.postMessage({type:'init',samples:samples.map(({q,id})=>({q,id}))});
@@ -93,14 +136,16 @@
     if(!q.trim()||busy)return;
     busy=true;
     $('#ai-form button').disabled=true;
-    line('Sen · '+q,'ai-soru');
+    line(dilSec('Sen · ','You · ')+q,'ai-soru');
     const c=await answer(q);
-    const row=line(c?.answer || 'Ali bu konuda portfolyosunda bilgi paylaşmamış. Eğitimi, projeleri veya araştırması hakkında sorabilirsin.','ai-yanit');
+    const row=line(c ? dilSec(c.answer,c.answerEn) : dilSec('Ali bu konuda portfolyosunda bilgi paylaşmamış. Eğitimi, projeleri veya araştırması hakkında sorabilirsin.','Ali hasn’t shared anything about that in his portfolio. You can ask about his studies, projects or research.'),'ai-yanit');
     if(c?.app) {
-      row.append(document.createElement('br'),dugme(c.app.startsWith('proje-')?'Projeyi masaüstünde aç':'İlgili pencereyi aç',(e)=>pencereAc(c.app,e.currentTarget),'metin-dugme'));
+      const etiket=c.app.startsWith('proje-') ? dilSec('Projeyi masaüstünde aç','Open the project on the desktop') : dilSec('İlgili pencereyi aç','Open the related window');
+      row.append(document.createElement('br'),dugme(etiket,(e)=>pencereAc(c.app,e.currentTarget),'metin-dugme'));
     }
     busy=false;$('#ai-form button').disabled=false;log.scrollTop=log.scrollHeight;
   }
   $('#ai-form').onsubmit=(e)=>{e.preventDefault();if(busy)return;const q=$('#ai-soru');ask(q.value.trim());q.value='';};
   $('#ai-oneriler').onclick=(e)=>{if(e.target.matches('button')) ask(e.target.textContent);};
+  document.addEventListener('dil-degisti',()=>{if(sonDurum)status.textContent=dilSec(...sonDurum);});
 })();

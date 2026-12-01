@@ -2,12 +2,17 @@
 // Ziyaretçi masaüstümü kendine göre düzenler (Agency); masaüstü bu düzeni hatırlar ve günün saatine göre değişir (Temporality).
 // Girdi: tık / dokunma / klavye / sürükleme · Kural: aç, taşı, küçült, Dock'u yeniden diz · Durum: localStorage'daki düzen + saat · Çıktı: pencereler, Dock, duvar kâğıdı, karşılama
 // Kütüphane: Interact.js (sürükleme ve boyutlandırma)
+//
+// VS Code'da bul: Cmd+P yaz, sonra "%SUNUM" (Search for Text). Bu dosyadaki bölümler:
+//   SUNUM: AYARLAR · SUNUM: PROJELER · SUNUM: KLASÖRLER · SUNUM: DURUM · SUNUM: DİL · SUNUM: PENCERELER
+//   SUNUM: SÜRÜKLEME · SUNUM: DOCK BÜYÜTME · SUNUM: SAAT VE DUVAR KÂĞIDI · SUNUM: KARŞILAMA · SUNUM: MÜZİK
 
-/* ===== AYARLAR: canlı değişiklikte yalnız burayı düzenle ===== */
+/* ===== SUNUM: AYARLAR (CONFIG). Canlı değişiklikte yalnız burayı düzenle ===== */
 const CONFIG = {
+  varsayilanDil: 'tr',       // dil düğmesine hiç basmamış ziyaretçi siteyi bu dilde görür: 'tr' ya da 'en'
   acilisSuresi: 320,         // pencere simgeden büyüyerek açılırken geçen süre (ms)
-  genieSuresi: 440,
-  genieAgirCekim: 4,
+  genieSuresi: 440,          // sarı düğmeyle Dock'a küçülme (Genie) süresi (ms)
+  genieAgirCekim: 4,         // Shift basılıyken Genie kaç kat yavaş oynar
   ziplamaSayisi: 2,          // Dock'tan açılan simge kaç kez zıplar
   dockBuyutme: 1.6,          // fare Dock'un üstündeyken simgeler kaç katına büyür
   dockEtkiAlani: 120,        // büyütmenin etkilediği mesafe (px)
@@ -23,24 +28,32 @@ const CONFIG = {
   mobilGenislik: 700,        // bu genişliğin altında telefon düzeni
 };
 
-/* ---- İçerik: projeler ve klasör yapısı ---- */
+/* ===== SUNUM: PROJELER (Portfolio). Her proje: başlık, etiket, tek satır, kapak, adres. "En" ile biten alanlar İngilizce metin ===== */
 const PROJELER = [
-  { id: 'the-guide', baslik: 'The Guide', etiket: 'Ödev 1 · Agency × Reciprocity', satir: 'Bir kurt seni ormandan çıkarmaya söz veriyor, ama kendi kapısı da var.', kapak: 'assets/img/kapak-the-guide.jpg', alt: 'Kızıl zemin üzerinde turuncu gözlü bir kurt', url: 'premise-remix/' },
-  { id: 'cockpit', baslik: 'Cockpit Sequencer', etiket: 'Feedback', satir: 'Zemin değişirken doğru lastiği tak; camdaki çatlaklar hatalarını hatırlar.', kapak: 'assets/img/kapak-cockpit.jpg', alt: 'Krem yarış şeritli kırmızı bir hot rod', url: 'cockpit-feedback-remix/' },
-  { id: 'arka-direge', baslik: 'Arka Direğe!', etiket: 'Temporality', satir: 'Korneri sen kullan, ikinci turda kendi ortana gol at.', kapak: 'assets/img/kapak-arka-direge.jpg', alt: 'Kale direğine doğru kıvrılan bir futbol topu', url: 'arka-direge/' },
-  { id: 'cyber-flora', baslik: 'Cyber Flora', etiket: 'Dikkat ve aşırı yük', satir: 'Dikkatin bir devre kartını aşırı yükler; fazla bakarsan kilitlenir.', kapak: 'assets/img/kapak-cyber-flora.jpg', alt: 'Bir mikroçipten filizlenen iki yaprak', url: 'cyber-flora/' },
+  { id: 'the-guide', baslik: 'The Guide', etiket: 'Ödev 1 · Agency × Reciprocity', etiketEn: 'Assignment 1 · Agency × Reciprocity',
+    satir: 'Bir kurt seni ormandan çıkarmaya söz veriyor, ama kendi kapısı da var.', satirEn: 'A wolf promises to lead you out of the forest, but it has a door of its own.',
+    kapak: 'assets/img/kapak-the-guide.jpg', alt: 'Kızıl zemin üzerinde turuncu gözlü bir kurt', altEn: 'A wolf with orange eyes on a red background', url: 'premise-remix/' },
+  { id: 'cockpit', baslik: 'Cockpit Sequencer', etiket: 'Feedback', etiketEn: 'Feedback',
+    satir: 'Zemin değişirken doğru lastiği tak; camdaki çatlaklar hatalarını hatırlar.', satirEn: 'Fit the right tyre as the ground changes; the cracks in the windscreen remember your mistakes.',
+    kapak: 'assets/img/kapak-cockpit.jpg', alt: 'Krem yarış şeritli kırmızı bir hot rod', altEn: 'A red hot rod with cream racing stripes', url: 'cockpit-feedback-remix/' },
+  { id: 'arka-direge', baslik: 'Arka Direğe!', etiket: 'Temporality', etiketEn: 'Temporality',
+    satir: 'Korneri sen kullan, ikinci turda kendi ortana gol at.', satirEn: 'Take the corner kick yourself, then score from your own cross in the second round.',
+    kapak: 'assets/img/kapak-arka-direge.jpg', alt: 'Kale direğine doğru kıvrılan bir futbol topu', altEn: 'A football curling toward the goalpost', url: 'arka-direge/' },
+  { id: 'cyber-flora', baslik: 'Cyber Flora', etiket: 'Dikkat ve aşırı yük', etiketEn: 'Attention and overload',
+    satir: 'Dikkatin bir devre kartını aşırı yükler; fazla bakarsan kilitlenir.', satirEn: 'Your attention overloads a circuit board; stare too long and it locks up.',
+    kapak: 'assets/img/kapak-cyber-flora.jpg', alt: 'Bir mikroçipten filizlenen iki yaprak', altEn: 'Two leaves sprouting from a microchip', url: 'cyber-flora/' },
 ];
-// Gezgin'de dolaşılan klasörler. tur: klasor (içine girilir), proje / belge (pencere açar)
+/* ===== SUNUM: KLASÖRLER (Gezgin). tur: klasor (içine girilir), proje / belge (pencere açar). ad: Türkçe, en: İngilizce ===== */
 const KLASORLER = {
   kok: { ad: 'Ali Eren HD', simge: 's-disk', ogeler: [
-    { tur: 'klasor', hedef: 'projelerim', ad: 'Projelerim' },
-    { tur: 'belge', hedef: 'hakkimda', ad: 'hakkimda.txt' },
-    { tur: 'belge', hedef: 'muzik', ad: 'Müzik', simge: 's-cd' },
-    { tur: 'belge', hedef: 'posta', ad: 'İletişim', simge: 's-posta' },
+    { tur: 'klasor', hedef: 'projelerim', ad: 'Projelerim', en: 'My Projects' },
+    { tur: 'belge', hedef: 'hakkimda', ad: 'hakkimda.txt', en: 'about.txt' },
+    { tur: 'belge', hedef: 'muzik', ad: 'Müzik', en: 'Music', simge: 's-cd' },
+    { tur: 'belge', hedef: 'posta', ad: 'İletişim', en: 'Contact', simge: 's-posta' },
   ] },
-  projelerim: { ad: 'Projelerim', ust: 'kok', ogeler: [
+  projelerim: { ad: 'Projelerim', en: 'My Projects', ust: 'kok', ogeler: [
     { tur: 'klasor', hedef: 'nmed3203', ad: 'NMED 3203 · Interactive Media Applications' },
-    { tur: 'klasor', hedef: 'nmed3201', ad: 'NMED 3201 · İletişim Araştırma Yöntemleri' },
+    { tur: 'klasor', hedef: 'nmed3201', ad: 'NMED 3201 · İletişim Araştırma Yöntemleri', en: 'NMED 3201 · Communication Research Methods' },
   ] },
   nmed3203: { ad: 'NMED 3203', ust: 'projelerim', ogeler: PROJELER.map((p) => ({ tur: 'proje', hedef: 'proje-' + p.id, ad: p.baslik, kapak: p.kapak })) },
   nmed3201: { ad: 'NMED 3201', ust: 'projelerim', ogeler: [
@@ -48,9 +61,13 @@ const KLASORLER = {
   ] },
 };
 
-/* ---- Durum (Temporality: masaüstü düzeni ziyaretler arasında saklanır) ---- */
+/* ===== SUNUM: DURUM (Temporality). Masaüstü düzeni, dil ve tercihler localStorage'da saklanır ===== */
 const ANAHTAR = 'aes-masaustu-v3';
-const durum = Object.assign({ pencereler: {}, simgeler: {}, cop: [], cdTakili: true, finderGorunum: 'sutun', masaRengi: 'oto', dockSira: null, finderKonum: 'kok', klasorDuzen: {}, takmalar: [], muzik: { sira: null, ses: 70 }, sonZiyaret: null, ziyaret: 0 }, JSON.parse(localStorage.getItem(ANAHTAR) || '{}'));
+const durum = Object.assign({ pencereler: {}, simgeler: {}, cop: [], cdTakili: true, finderGorunum: 'sutun', masaRengi: 'oto', dockSira: null, finderKonum: 'kok', klasorDuzen: {}, takmalar: [], muzik: { sira: null, ses: 70 }, sonZiyaret: null, ziyaret: 0, dil: null }, JSON.parse(localStorage.getItem(ANAHTAR) || '{}'));
+const dilParametresi = new URLSearchParams(location.search).get('lang');   // ?lang=en ya da ?lang=tr bağlantısı dili seçer
+if (dilParametresi === 'tr' || dilParametresi === 'en') durum.dil = dilParametresi;
+if (durum.dil !== 'tr' && durum.dil !== 'en') durum.dil = null;             // null: ziyaretçi dil seçmedi, CONFIG.varsayilanDil geçerli
+let aktifDil = durum.dil || (CONFIG.varsayilanDil === 'en' ? 'en' : 'tr');
 delete durum.pencereler.hosgeldin;
 const oncekiZiyaret = durum.sonZiyaret;
 durum.ziyaret += 1;
@@ -76,6 +93,37 @@ masaustu.addEventListener('scroll', () => { masaustu.scrollLeft = 0; masaustu.sc
 let enUstZ = 10, sonIsaretci = 'mouse';
 addEventListener('pointerdown', (e) => { sonIsaretci = e.pointerType; }, true);
 
+/* ===== SUNUM: DİL (TR / EN) =====
+   HTML'de: data-en="İngilizce metin" (Türkçesi etiketin kendi içinde); data-en-aria-label, data-en-title, data-en-placeholder, data-en-alt;
+   bağlantı içeren uzun metinlerde yan yana iki blok: data-dil="tr" ve data-dil="en". JS'de: dilSec('Türkçe metin', 'English text'). */
+const dilSec = (tr, en) => (aktifDil === 'en' ? en : tr);
+const adi = (o) => (o ? dilSec(o.ad, o.en || o.ad) : '');           // klasör ve dosya adının o anki dildeki hali
+const DIL_NITELIKLERI = ['aria-label', 'title', 'placeholder', 'alt'];
+function dilUygula(haberVer = true) {
+  const en = aktifDil === 'en';
+  document.documentElement.lang = aktifDil;
+  $$('[data-en]').forEach((el) => {
+    if (el.dataset.tr === undefined) el.dataset.tr = el.textContent;     // Türkçe metin ilk seferde saklanır
+    el.textContent = en ? el.dataset.en : el.dataset.tr;
+  });
+  DIL_NITELIKLERI.forEach((ad) => $$(`[data-en-${ad}]`).forEach((el) => {
+    if (!el.hasAttribute('data-tr-' + ad)) el.setAttribute('data-tr-' + ad, el.getAttribute(ad) || '');
+    el.setAttribute(ad, el.getAttribute((en ? 'data-en-' : 'data-tr-') + ad));
+  }));
+  $$('[data-dil]').forEach((el) => { el.hidden = el.dataset.dil !== aktifDil; });
+  $$('.trafik .kapat').forEach((b) => b.setAttribute('aria-label', dilSec('Kapat', 'Close')));
+  $$('.trafik .kucult').forEach((b) => b.setAttribute('aria-label', dilSec('Küçült', 'Minimize')));
+  $$('.trafik .buyut').forEach((b) => b.setAttribute('aria-label', dilSec('Büyüt', 'Zoom')));
+  if (haberVer) document.dispatchEvent(new Event('dil-degisti'));    // her bölüm kendi yazılarını yeni dilde yeniden çizer
+}
+function dilDegistir() {
+  aktifDil = aktifDil === 'en' ? 'tr' : 'en';
+  durum.dil = aktifDil;                                               // ziyaretçinin seçimi saklanır
+  kaydet();
+  dilUygula();
+  canli.textContent = dilSec('Dil Türkçe oldu.', 'Language set to English.');
+}
+
 /* ---- Proje pencereleri ve Dock simgeleri (her projenin kartı: başlık, bir satır, görsel, bağlantı) ---- */
 const trafik = '<div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div>';
 PROJELER.forEach((p) => {
@@ -84,15 +132,16 @@ PROJELER.forEach((p) => {
     <section class="pencere" id="w-proje-${p.id}" role="dialog" aria-labelledby="t-proje-${p.id}" data-uygulama="${p.baslik}" hidden>
       <header class="baslik-cubugu">${trafik}<h2 id="t-proje-${p.id}">${p.baslik}</h2></header>
       <div class="icerik metin">
-        <figure class="kapak"><img src="${p.kapak}" alt="${p.alt}" loading="lazy"></figure>
+        <figure class="kapak"><img src="${p.kapak}" alt="${p.alt}" data-en-alt="${p.altEn}" loading="lazy"></figure>
         <h3>${p.baslik}</h3>
-        <p class="ince">NMED 3203 · ${p.etiket}</p>
-        <p>${p.satir}</p>
-        <p class="dugmeler"><button class="dugme varsayilan" data-komut="calistir" data-url="${p.url}">Çalıştır</button>
-          <a class="dugme" href="${p.url}" target="_blank" rel="noopener">Yeni sekmede aç ↗</a></p>
+        <p class="ince" data-en="NMED 3203 · ${p.etiketEn}">NMED 3203 · ${p.etiket}</p>
+        <p data-en="${p.satirEn}">${p.satir}</p>
+        <p class="dugmeler"><button class="dugme varsayilan" data-komut="calistir" data-url="${p.url}" data-en="Run">Çalıştır</button>
+          <a class="dugme" href="${p.url}" target="_blank" rel="noopener" data-en="Open in new tab ↗">Yeni sekmede aç ↗</a></p>
       </div>
     </section>`);
 });
+dilUygula(false);   // açılışta kayıtlı dili HTML'ye uygula
 
 /* ---- Gezgin: klasörler arasında dolaşma ---- */
 const gecmis = [];
@@ -103,9 +152,9 @@ function finderGit(konum, geriDon = false) {
   if (!geriDon && durum.finderKonum && durum.finderKonum !== konum) gecmis.push(durum.finderKonum);
   durum.finderKonum = konum;
   kaydet();
-  $('#finder-baslik').textContent = k.ad;
+  $('#finder-baslik').textContent = adi(k);
   $('#t-finder use').setAttribute('href', '#' + (k.simge || 's-klasor'));
-  $('#finder-durum').textContent = `${ogeler.length} öğe`;
+  $('#finder-durum').textContent = dilSec(`${ogeler.length} öğe`, `${ogeler.length} ${ogeler.length === 1 ? 'item' : 'items'}`);
   $('[data-komut="geri"]').disabled = !gecmis.length && !k.ust;
   // Simgeler klasörün içinde serbestçe durur: kaydedilmiş yer yoksa ızgaraya dizilir
   const izgara = $('#finder-izgara'), sutun = Math.max(1, Math.floor(((izgara.clientWidth || 540) - 10) / 118));
@@ -117,17 +166,17 @@ function finderGit(konum, geriDon = false) {
   finderSutunlariniCiz();
 }
 const ogeGorseli = (o) => o.kapak ? `<img src="${o.kapak}" alt="">` : `<svg aria-hidden="true"><use href="#${o.simge || (o.tur === 'klasor' ? 's-klasor' : 's-belge')}"/></svg>`;
-const dosyaHTML = (o) => `<button class="dosya" data-tur="${o.tur}" data-hedef="${o.hedef}" data-ad="${o.ad}"${o.kapak ? ` data-kapak="${o.kapak}"` : ''}${o.simge ? ` data-simgeid="${o.simge}"` : ''}>${ogeGorseli(o)}<span>${o.ad}</span></button>`;
+const dosyaHTML = (o) => `<button class="dosya" data-tur="${o.tur}" data-hedef="${o.hedef}" data-ad="${adi(o)}"${o.kapak ? ` data-kapak="${o.kapak}"` : ''}${o.simge ? ` data-simgeid="${o.simge}"` : ''}>${ogeGorseli(o)}<span>${adi(o)}</span></button>`;
 const ogeBul = (hedef) => Object.values(KLASORLER).flatMap((k) => k.ogeler).find((o) => o.hedef === hedef);
 function dosyaAc(b) {
   if (b.dataset.tur === 'klasor') finderGit(b.dataset.hedef);
   else pencereAc(b.dataset.hedef, b);
 }
 
-/* ---- Pencere yöneticisi ---- */
+/* ===== SUNUM: PENCERELER (pencere yöneticisi: aç, kapat, küçült, büyüt). VARSAYILAN: ilk açılıştaki yer ve boyut (px) ===== */
 const VARSAYILAN = {
   ai: { x: 170, y: 75, w: 485, h: 440 }, renk: { x: 215, y: 75, w: 415, h: 335 },
-  hosgeldin: { w: 460, h: 250 }, finder: { x: 110, y: 40, w: 780, h: 430 }, hakkimda: { x: 60, y: 30, w: 440, h: 470 },
+  hosgeldin: { w: 460, h: 250 }, finder: { x: 110, y: 40, w: 780, h: 430 }, hakkimda: { x: 60, y: 30, w: 470, h: 266 },
   research: { x: 220, y: 30, w: 560, h: 520 }, muzik: { x: 150, y: 30, w: 780, h: 470 }, posta: { x: 280, y: 110, w: 540, h: 390 }, cop: { x: 240, y: 140, w: 420, h: 260 }, sistem: { w: 400, h: 450 },
 };
 let kademe = 0;
@@ -152,10 +201,16 @@ function pencereOlcusu(p) {
 const acikPencereler = () => $$('.pencere:not([hidden])');
 const dockOge = (id) => $(`.dock li[data-dock="${id}"]`);
 
+let ondekiPencere = null;
+function aktifUygulamaYaz() {                                         // menü çubuğu öndeki uygulamanın adını gösterir
+  const p = ondekiPencere && !ondekiPencere.hidden ? ondekiPencere : null;
+  $('#aktif-uygulama').textContent = p ? dilSec(p.dataset.uygulama, p.dataset.uygulamaEn || p.dataset.uygulama) : dilSec('Gezgin', 'Navigator');
+}
 function oneGetir(p) {
   p.style.zIndex = ++enUstZ;
   $$('.pencere').forEach((x) => x.classList.toggle('pasif', x !== p));
-  $('#aktif-uygulama').textContent = p.dataset.uygulama || 'Gezgin';     // menü çubuğu öndeki uygulamanın adını gösterir
+  ondekiPencere = p;
+  aktifUygulamaYaz();
   const d = durum.pencereler[pid(p)];
   if (d) { d.z = enUstZ; kaydet(); }
 }
@@ -224,7 +279,7 @@ function pencereAc(hedef, kaynak, sessiz = false) {
   if (sessiz) return;
   if (kaynak) { canlandir(p, kaynak.getBoundingClientRect(), false); if (kaynak.closest('.dock')) zipla(kaynak.closest('li').dataset.dock); }
   p.querySelector('.kapat').focus({ preventScroll: true });
-  canli.textContent = p.querySelector('h2').textContent + ' açıldı';
+  canli.textContent = dilSec(p.querySelector('h2').textContent + ' açıldı', p.querySelector('h2').textContent + ' opened');
 }
 function pencereKapat(p) {
   p.getAnimations().filter((a) => a.id === 'genie').forEach((a) => a.cancel());
@@ -240,9 +295,9 @@ function pencereKapat(p) {
   const d = durum.pencereler[pid(p)];
   if (d) { d.acik = false; d.kucuk = false; kaydet(); }
   dockGuncelle();
-  canli.textContent = p.querySelector('h2').textContent + ' kapandı';
+  canli.textContent = dilSec(p.querySelector('h2').textContent + ' kapandı', p.querySelector('h2').textContent + ' closed');
   const ust = acikPencereler().sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
-  if (ust) oneGetir(ust); else $('#aktif-uygulama').textContent = 'Gezgin';
+  if (ust) oneGetir(ust); else { ondekiPencere = null; aktifUygulamaYaz(); }
 }
 function pencereKucult(p, yavas = false) {
   if (p.dataset.genie || p.hidden || duzMu()) return;
@@ -262,7 +317,7 @@ function pencereKucult(p, yavas = false) {
       return;
     }
     const ust = acikPencereler().sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
-    if (ust) oneGetir(ust); else $('#aktif-uygulama').textContent = 'Gezgin';
+    if (ust) oneGetir(ust); else { ondekiPencere = null; aktifUygulamaYaz(); }
     kucukPencereSimgesi(id)?.querySelector('button')?.focus({preventScroll:true});
   });
 }
@@ -273,15 +328,15 @@ function pencereBuyut(p) {
   else { p.dataset.onceki = JSON.stringify({ x: parseFloat(p.style.left), y: parseFloat(p.style.top), w: p.offsetWidth, h: p.offsetHeight }); yerlestir(p, { x: 8, y: 8, w: W - 16, h: H - 8 }); }
   konumuKaydet(p);
 }
+let karsilamaTuru = 'yeni';                                          // karşılama penceresi: 'yeni' ziyaretçi, 'tekrar' gelen, 'bellek' uyarısı
 function bellekUyarisi() {
-  $('#t-hosgeldin').textContent = 'Çok fazla pencere';
-  $('#hosgeldin-metin').textContent = `Aynı anda en fazla ${CONFIG.enFazlaAcikPencere} pencere açılabilir.`;
-  $('#hosgeldin-ipucu').textContent = 'Yenisini açmak için bir pencereyi kapat.';
+  karsilamaTuru = 'bellek';
+  karsilamaYaz();
   pencereAc('hosgeldin');
   oneGetir($('#w-hosgeldin'));
 }
 
-/* ---- Sürükleme (Interact.js): Agency ---- */
+/* ===== SUNUM: SÜRÜKLEME (Interact.js, Agency). Pencereler, masaüstü simgeleri ve Dock ===== */
 if (window.interact) {
   interact('.pencere').draggable({
     allowFrom: '.baslik-cubugu', ignoreFrom: '.trafik, .arac-ac',
@@ -388,7 +443,7 @@ function simgeleriDiz() {
 }
 if (Array.isArray(durum.dockSira)) durum.dockSira.forEach((id) => { const li = dockOge(id); if (li) dock.insertBefore(li, $('.ayrac', dock)); });
 
-/* ---- Dock büyütme ---- */
+/* ===== SUNUM: DOCK BÜYÜTME (CONFIG.dockBuyutme, dockEtkiAlani, dockTaban) ===== */
 dock.addEventListener('mousemove', (e) => {
   if (mobil() || azHareket() || $('.dock li.surukleniyor')) return;
   $$('li[data-dock] > button', dock).forEach((b) => {
@@ -456,9 +511,15 @@ function menuleriKapat() {
   $$('.menu-baslik[aria-expanded="true"]').forEach((b) => { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.hidden = true; });
 }
 function komutCalistir(ad, el) {
+  if (ad === 'dil') return dilDegistir();                            // TR / EN düğmesi
   if (ad === 'kapat-bu') return pencereKapat(el.closest('.pencere'));
   if (ad === 'hepsini-kapat') return acikPencereler().forEach(pencereKapat);
-  if (ad === 'sifirla') { clearTimeout(kayitZamanlayici); kayitZamanlayici = null; localStorage.removeItem(ANAHTAR); location.reload(); return; }
+  if (ad === 'sifirla') {                                             // her şeyi ilk hâline döndür (dil dahil)
+    clearTimeout(kayitZamanlayici); kayitZamanlayici = null;
+    localStorage.removeItem(ANAHTAR);
+    location.reload();
+    return;
+  }
   if (ad === 'duz') return duzSayfa(true);
   if (ad === 'arac-cubugu') return el.closest('.pencere').classList.toggle('arac-gizli');
   if (ad === 'geri') {
@@ -487,7 +548,7 @@ addEventListener('keydown', (e) => {
   if (ust && !duzMu()) pencereKapat(ust);
 });
 
-/* ---- Saat ve duvar kâğıdı (Temporality) ---- */
+/* ===== SUNUM: SAAT VE DUVAR KÂĞIDI (Temporality). Ton CONFIG.gunDilimleri'ne göre, renkler sistem.css'te ===== */
 function saatiGuncelle() {
   const simdi = new Date(), saat = simdi.getHours();
   const dilim = [...CONFIG.gunDilimleri].reverse().find((d) => saat >= d.baslangic).ad;
@@ -495,19 +556,48 @@ function saatiGuncelle() {
     masaustu.dataset.dilim = dilim;
     if (durum.masaRengi === 'oto') renkOrneginiGuncelle();
   }
-  $('#saat').textContent = simdi.toLocaleDateString('tr-TR', { weekday: 'short' }) + ' ' + simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const yerel = dilSec('tr-TR', 'en-GB');
+  $('#saat').textContent = simdi.toLocaleDateString(yerel, { weekday: 'short' }) + ' ' + simdi.toLocaleTimeString(yerel, { hour: '2-digit', minute: '2-digit' });
 }
 saatiGuncelle();
 setInterval(saatiGuncelle, 20000);
 
-/* ---- Açılış: düzeni geri yükle, karşıla ---- */
+/* ===== SUNUM: KARŞILAMA (açılışta düzeni geri yükle, karşılama penceresini yaz) ===== */
 function neKadarOnce(ms) {
   const dk = Math.round(ms / 60000);
-  if (dk < 1) return 'az önce';
-  if (dk < 60) return `${dk} dakika önce`;
+  if (dk < 1) return dilSec('az önce', 'just now');
+  if (dk < 60) return dilSec(`${dk} dakika önce`, `${dk} minute${dk === 1 ? '' : 's'} ago`);
   const sa = Math.round(dk / 60);
-  if (sa < 24) return `${sa} saat önce`;
-  return `${Math.round(sa / 24)} gün önce`;
+  if (sa < 24) return dilSec(`${sa} saat önce`, `${sa} hour${sa === 1 ? '' : 's'} ago`);
+  const gun = Math.round(sa / 24);
+  return dilSec(`${gun} gün önce`, `${gun} day${gun === 1 ? '' : 's'} ago`);
+}
+function siraSayisiEn(n) {                                            // 1st, 2nd, 3rd, 4th…
+  const son = n % 100;
+  if (son >= 11 && son <= 13) return n + 'th';
+  return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+}
+function karsilamaYaz() {
+  const baslik = $('#t-hosgeldin'), metin = $('#hosgeldin-metin'), ipucu = $('#hosgeldin-ipucu');
+  if (karsilamaTuru === 'bellek') {
+    baslik.textContent = dilSec('Çok fazla pencere', 'Too many windows');
+    metin.textContent = dilSec(`Aynı anda en fazla ${CONFIG.enFazlaAcikPencere} pencere açılabilir.`, `You can have at most ${CONFIG.enFazlaAcikPencere} windows open at once.`);
+    ipucu.textContent = dilSec('Yenisini açmak için bir pencereyi kapat.', 'Close a window to open a new one.');
+    return;
+  }
+  baslik.textContent = dilSec('Hoş geldin', 'Welcome');
+  if (karsilamaTuru === 'tekrar') {
+    const once = neKadarOnce(Date.now() - oncekiZiyaret), n = geriYuklenecek.length;
+    metin.textContent = dilSec('Tekrar hoş geldin.', 'Welcome back.');
+    ipucu.textContent = dilSec(
+      `Son ziyaretin ${once}ydi. Bu ${durum.ziyaret}. gelişin. ` + (n ? `Masaüstünü ve Dock'u bıraktığın gibi korudum: ${n} pencere seni bekliyor.` : 'Masaüstün ve Dock bıraktığın gibi duruyor.'),
+      `Your last visit was ${once}. This is your ${siraSayisiEn(durum.ziyaret)} visit. ` + (n ? `I kept the desktop and the Dock as you left them: ${n} window${n === 1 ? ' is' : 's are'} waiting for you.` : 'Your desktop and Dock are just as you left them.'));
+    return;
+  }
+  metin.textContent = dilSec('Burası benim masaüstüm.', 'This is my desktop.');
+  ipucu.innerHTML = dilSec(
+    '<span class="ipucu-masa">Bir simgeye çift tıkla ya da Dock’tan bir uygulama aç. Pencereleri ve Dock’taki simgeleri istediğin gibi diz.</span><span class="ipucu-telefon">Bir simgeye dokun. Projelerimi Dock’taki Projelerim klasöründen açabilirsin.</span> Ayrıldığında masaüstün olduğu gibi kalacak, döndüğünde onu bıraktığın gibi bulacaksın.',
+    '<span class="ipucu-masa">Double-click an icon or open an app from the Dock. Arrange the windows and the Dock icons however you like.</span><span class="ipucu-telefon">Tap an icon. You can open my projects from the My Projects folder in the Dock.</span> When you leave, your desktop stays as it is, and you will find it the way you left it when you come back.');
 }
 finderGit(durum.finderKonum || 'kok', true);
 simgeleriDiz();
@@ -526,11 +616,9 @@ geriYuklenecek.forEach(([id, k]) => {
   }
 });
 dockGuncelle();
-if (oncekiZiyaret) {
-  $('#hosgeldin-metin').textContent = 'Tekrar hoş geldin.';
-  $('#hosgeldin-ipucu').textContent = `Son ziyaretin ${neKadarOnce(Date.now() - oncekiZiyaret)}ydi. Bu ${durum.ziyaret}. gelişin. `
-    + (geriYuklenecek.length ? `Masaüstünü ve Dock'u bıraktığın gibi korudum: ${geriYuklenecek.length} pencere seni bekliyor.` : 'Masaüstün ve Dock bıraktığın gibi duruyor.');
-}
+if (karsilamaTuru !== 'bellek') karsilamaTuru = oncekiZiyaret ? 'tekrar' : 'yeni';
+karsilamaYaz();
+aktifUygulamaYaz();
 kaydet();
 
 // Ekran boyutu hazır olunca karşıla (arka planda açılan sekmede boyut 0 olabilir)
@@ -557,7 +645,8 @@ function takmalariCiz() {
   $$('.simge.takma').forEach((x) => x.remove());
   durum.takmalar.filter((t) => !copteMi('masa', 'takma-' + t.hedef)).forEach((t) => {
     const ac = t.tur === 'klasor' ? 'finder:' + t.hedef : t.hedef;
-    $('.simgeler').insertAdjacentHTML('beforeend', `<button class="simge takma" data-ac="${ac}" data-simge="takma-${t.hedef}" data-hedef="${t.hedef}" data-takma="1" role="listitem" title="${t.ad} (kısayol)">${ogeGorseli(t)}<span>${t.ad}</span></button>`);
+    const ad = adi(ogeBul(t.hedef)) || t.ad;                          // kısayolun adı seçili dilde
+    $('.simgeler').insertAdjacentHTML('beforeend', `<button class="simge takma" data-ac="${ac}" data-simge="takma-${t.hedef}" data-hedef="${t.hedef}" data-takma="1" role="listitem" title="${ad} ${dilSec('(kısayol)', '(shortcut)')}">${ogeGorseli(t)}<span>${ad}</span></button>`);
   });
   simgeleriDiz();
 }
@@ -604,7 +693,7 @@ if (window.interact) {
         } else if (altindaki && (altindaki === masaustu || altindaki.closest('.simgeler')) && o) {   // masaüstüne bırakıldı: kısayol
           const mr = masaustu.getBoundingClientRect();
           takmaEkle(o, Math.round(x - mr.left - 46), Math.round(y - mr.top - 30));
-          canli.textContent = o.ad + ' için masaüstünde kısayol oluşturuldu';
+          canli.textContent = dilSec(adi(o) + ' için masaüstünde kısayol oluşturuldu', 'Shortcut to ' + adi(o) + ' created on the desktop');
         }
       },
     },
@@ -613,17 +702,22 @@ if (window.interact) {
 takmalariCiz();
 masaustuKur();
 
-/* ---- Müzik: 2000'ler Türkçe pop, YouTube üzerinden çalar ---- */
-const MUZIK = { liste: window.SARKILAR || [], sira: durum.muzik?.sira ?? null, oynatici: null, caliyor: false };
+/* ===== SUNUM: MÜZİK (2000'ler Türkçe pop, YouTube üzerinden çalar; şarkı listesi sarkilar.js'te) ===== */
+const MUZIK = { liste: window.SARKILAR || [], sira: durum.muzik?.sira ?? null, oynatici: null, caliyor: false, lcdYenile: null };
 const sureYaz = (sn) => { sn = Math.max(0, Math.floor(sn || 0)); return Math.floor(sn / 60) + ':' + String(sn % 60).padStart(2, '0'); };
 function muzikListele(filtre = '') {
   const f = filtre.toLocaleLowerCase('tr-TR');
   $('#muzik-satirlar').innerHTML = MUZIK.liste.map((s, i) => ({ s, i }))
     .filter(({ s }) => !f || (s.ad + ' ' + s.sanatci).toLocaleLowerCase('tr-TR').includes(f))
     .map(({ s, i }) => `<tr data-i="${i}" class="${i === MUZIK.sira ? 'secili caliyor' : ''}${s.yt ? '' : ' bulunamadi'}"><td class="no">${i + 1}</td><td><button class="sarki-dugme" data-i="${i}">${s.ad}</button></td><td>${s.sanatci}</td></tr>`).join('');
-  $('#muzik-durum').textContent = `${MUZIK.liste.length} şarkı · ${MUZIK.liste.filter((s) => s.yt).length} tanesi burada çalar`;
+  muzikDurumYaz();
+}
+function muzikDurumYaz() {
+  const n = MUZIK.liste.length, calan = MUZIK.liste.filter((s) => s.yt).length;
+  $('#muzik-durum').textContent = dilSec(`${n} şarkı · ${calan} tanesi burada çalar`, `${n} songs · ${calan} play here`);
 }
 function lcdYaz(ad, sanatci) { $('#lcd-ad').textContent = ad; $('#lcd-sanatci').textContent = sanatci; }
+function lcdGoster(yaz) { MUZIK.lcdYenile = yaz; yaz(); }             // dil değişince ekrandaki yazı yeniden yazılır
 function youtubeYukle(sonra) {
   if (window.YT && window.YT.Player) return sonra();
   const onceki = window.onYouTubeIframeAPIReady;
@@ -635,9 +729,9 @@ function sarkiCal(i) {
   if (!s) return;
   MUZIK.sira = i; durum.muzik.sira = i; kaydet();
   $$('#muzik-satirlar tr').forEach((tr) => { const bu = +tr.dataset.i === i; tr.classList.toggle('secili', bu); tr.classList.toggle('caliyor', bu); });
-  lcdYaz(s.ad, s.sanatci);
+  lcdGoster(() => lcdYaz(s.ad, s.sanatci));
   if (!s.yt) {
-    $('#muzik-video').innerHTML = `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.sanatci + ' ' + s.ad)}" target="_blank" rel="noopener" style="color:#9cf">YouTube'da ara ↗</a>`;
+    $('#muzik-video').innerHTML = `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.sanatci + ' ' + s.ad)}" target="_blank" rel="noopener" style="color:#9cf">${dilSec('YouTube’da ara ↗', 'Search on YouTube ↗')}</a>`;
     MUZIK.oynatici = null;
     return;
   }
@@ -650,7 +744,7 @@ function sarkiCal(i) {
       events: {
         onReady: (e) => e.target.setVolume(+$('#muzik-ses').value),
         onStateChange: (e) => { MUZIK.caliyor = e.data === 1; $('[data-muzik="oynat"]').textContent = MUZIK.caliyor ? '❚❚' : '▶'; if (e.data === 0) sonrakiSarki(1); },
-        onError: () => { lcdYaz(s.ad, 'Bu video burada oynatılamıyor, sıradakine geçiliyor…'); setTimeout(() => sonrakiSarki(1), 1800); },
+        onError: () => { lcdGoster(() => lcdYaz(s.ad, dilSec('Bu video burada oynatılamıyor, sıradakine geçiliyor…', 'This video can’t play here, skipping to the next one…'))); setTimeout(() => sonrakiSarki(1), 1800); },
       },
     });
   });
@@ -689,4 +783,23 @@ setInterval(() => {
   $('#lcd-cubuk').style.width = toplam ? (gecen / toplam * 100) + '%' : '0';
 }, 500);
 muzikListele();
-if (MUZIK.sira != null && MUZIK.liste[MUZIK.sira]) lcdYaz(MUZIK.liste[MUZIK.sira].ad, 'Kaldığın şarkı · ▶ ile devam et');
+if (MUZIK.sira != null && MUZIK.liste[MUZIK.sira]) lcdGoster(() => lcdYaz(MUZIK.liste[MUZIK.sira].ad, dilSec('Kaldığın şarkı · ▶ ile devam et', 'Where you left off · press ▶ to continue')));
+else lcdGoster(() => lcdYaz(dilSec('Bir şarkı seç', 'Pick a song'), dilSec('2000’ler Türkçe pop', '2000s Turkish pop')));
+
+/* ---- Dil değişince JS'in yazdığı metinleri yeniden çiz (HTML'deki data-en metinlerini dilUygula değiştirir) ---- */
+document.addEventListener('dil-degisti', () => {
+  finderGit(durum.finderKonum, true);
+  takmalariCiz();
+  copCiz();
+  dockGuncelle();
+  kucukPencereEtiketleri();
+  renkUygula(durum.masaRengi);
+  $$('#renk-paleti button').forEach((b) => { b.textContent = renkAdi(b.dataset.renk); });
+  saatiGuncelle();
+  karsilamaYaz();
+  aktifUygulamaYaz();
+  muzikDurumYaz();
+  MUZIK.lcdYenile?.();
+  const ytBag = $('#muzik-video > a');
+  if (ytBag) ytBag.textContent = dilSec('YouTube’da ara ↗', 'Search on YouTube ↗');
+});

@@ -73,7 +73,7 @@ body.duz #w-renk {display:none!important}
   #ai-soru {font-size:16px}
 }
 
-/* ---- Hava durumu: sol üstte Aqua tarzı cam kutu ---- */
+/* ---- SUNUM: HAVA DURUMU GÖRÜNÜMÜ. Sol üstte Aqua tarzı cam kutu ---- */
 .hava { position: absolute; left: 16px; top: 14px; width: 220px; z-index: 5; padding: 0 12px 10px; color: #12233f; touch-action: none;
   background: linear-gradient(rgba(255,255,255,.82), rgba(225,236,250,.72)); border: 1px solid rgba(255,255,255,.85); border-radius: 14px;
   box-shadow: 0 0 0 1px rgba(16,40,90,.35), 0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 #fff; backdrop-filter: blur(4px); }

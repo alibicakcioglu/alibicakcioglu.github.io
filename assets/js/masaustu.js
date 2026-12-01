@@ -1,6 +1,15 @@
 // Finder, diskler ve masaüstü tercihleri. Kalıcı veriler mevcut "durum" nesnesinde tutulur.
+// VS Code'da bul: SUNUM: GEZGİN SÜTUNLARI · SUNUM: ÇÖP KUTUSU VE CD · SUNUM: GENIE · SUNUM: MASAÜSTÜ RENGİ
 let finderSecim = null;
-const RENKLER = { Mavi: '#386ac0', Mor: '#7454a5', Pembe: '#b85180', Turuncu: '#c47437', Antrasit: '#48505c' };
+/* ===== SUNUM: MASAÜSTÜ RENGİ (hazır renkler: Türkçe ad, İngilizce ad, renk kodu) ===== */
+const RENKLER = [
+  { ad: 'Mavi', en: 'Blue', renk: '#386ac0' },
+  { ad: 'Mor', en: 'Purple', renk: '#7454a5' },
+  { ad: 'Pembe', en: 'Pink', renk: '#b85180' },
+  { ad: 'Turuncu', en: 'Orange', renk: '#c47437' },
+  { ad: 'Antrasit', en: 'Anthracite', renk: '#48505c' },
+];
+const renkAdi = (renk) => adi(RENKLER.find((r) => r.renk === renk)) || renk;
 function dugme(yazi, islev, stil = '') {
   const b = document.createElement('button');
   b.type = 'button';
@@ -15,6 +24,7 @@ function copteMi(kaynak, hedef) {
 function gorunenOgeler(konum) {
   return KLASORLER[konum].ogeler.filter((o) => !copteMi(konum, o.hedef));
 }
+/* ===== SUNUM: GEZGİN SÜTUNLARI (sütun görünümü ve önizleme) ===== */
 function finderSutunlariniCiz() {
   const alan = $('#finder-sutunlar');
   const sutunModu = durum.finderGorunum !== 'simge';
@@ -30,7 +40,7 @@ function finderSutunlariniCiz() {
   yol.forEach((id, i) => {
     const sutun = document.createElement('div');
     sutun.className = 'finder-sutun';
-    sutun.setAttribute('aria-label', KLASORLER[id].ad);
+    sutun.setAttribute('aria-label', adi(KLASORLER[id]));
     const sonraki = yol[i + 1];
     gorunenOgeler(id).forEach((o) => {
       const secili = (sonraki || (id === durum.finderKonum && finderSecim)) === o.hedef;
@@ -45,7 +55,7 @@ function finderSutunlariniCiz() {
       b.dataset.oge = o.hedef;
       b.dataset.konum = id;
       b.innerHTML = ogeGorseli(o);
-      b.append(document.createTextNode(o.ad));
+      b.append(document.createTextNode(adi(o)));
       if (o.tur === 'klasor') b.classList.add('klasor-satiri');
       b.draggable = true;
       b.addEventListener('dragstart', (e) => {
@@ -63,25 +73,26 @@ function finderSutunlariniCiz() {
     const proje = PROJELER.find((p) => 'proje-' + p.id === o.hedef);
     kutu.innerHTML = ogeGorseli(o);
     const isim = document.createElement('strong');
-    isim.textContent = o.ad;
+    isim.textContent = adi(o);
     kutu.append(isim);
     if (proje) {
       const aciklama = document.createElement('p');
-      aciklama.textContent = proje.satir;
+      aciklama.textContent = dilSec(proje.satir, proje.satirEn);
       kutu.append(aciklama);
     }
-    kutu.append(dugme(proje ? 'Çalıştır' : 'Aç', (e) => {
+    kutu.append(dugme(proje ? dilSec('Çalıştır', 'Run') : dilSec('Aç', 'Open'), (e) => {
       pencereAc(o.hedef, e.currentTarget);
       const p = $('#w-' + o.hedef);
       if (proje && p && !p.hidden) p.querySelector('[data-komut="calistir"]').click();
     }, 'dugme varsayilan'));
-    kutu.append(dugme('Kısayol oluştur', () => takmaEkle(o, 24, 92), 'metin-dugme'));
-    kutu.append(dugme('Çöpe taşı', () => dosyayiAt(durum.finderKonum, o.hedef), 'metin-dugme'));
+    kutu.append(dugme(dilSec('Kısayol oluştur', 'Make shortcut'), () => takmaEkle(o, 24, 92), 'metin-dugme'));
+    kutu.append(dugme(dilSec('Çöpe taşı', 'Move to Trash'), () => dosyayiAt(durum.finderKonum, o.hedef), 'metin-dugme'));
     alan.append(kutu);
   }
   if (odak && !alan.contains(document.activeElement)) alan.querySelector('.finder-satir')?.focus({preventScroll:true});
   alan.scrollLeft = alan.scrollWidth;
 }
+/* ===== SUNUM: ÇÖP KUTUSU VE CD (çöpe at, geri yükle, CD'yi çıkar / tak) ===== */
 function dosyayiAt(konum, hedef) {
   const o = KLASORLER[konum]?.ogeler.find((x) => x.hedef === hedef);
   if (!o || o.tur === 'klasor' || copteMi(konum, hedef)) return;
@@ -106,45 +117,60 @@ function cdDegistir(takili) {
   durum.cdTakili = takili;
   if (!takili) muzikDurdur();
   dosyaDurumunuYenile();
-  canli.textContent = takili ? 'Müzik CD’si masaüstünde.' : 'CD çıkarıldı. Müzik arşivin korunuyor.';
+  canli.textContent = takili ? dilSec('Müzik CD’si masaüstünde.', 'The music CD is on the desktop.') : dilSec('CD çıkarıldı. Müzik arşivin korunuyor.', 'CD ejected. Your music archive is kept.');
 }
 function copSurukleme(b, uzerinde) {
   const li = dockOge('cop');
   const cd = b?.dataset.simge === 'cd';
   $('use', li).setAttribute('href', cd ? '#s-eject' : durum.cop.length ? '#s-cop-dolu' : '#s-cop');
-  $('.etiket', li).textContent = cd ? 'Çıkar' : 'Çöp Kutusu';
+  $('.etiket', li).textContent = cd ? dilSec('Çıkar', 'Eject') : dilSec('Çöp Kutusu', 'Trash');
   li.classList.toggle('birak', uzerinde);
+}
+function copOgeAdi(oge) {                                             // çöpteki öğenin adı seçili dilde
+  if (oge.kaynak !== 'masa') return adi(ogeBul(oge.hedef)) || oge.ad;
+  if (oge.hedef.startsWith('takma-')) return adi(ogeBul(oge.hedef.slice(6))) || oge.ad;
+  return $(`.simge[data-simge="${oge.hedef}"] span`)?.textContent || oge.ad;
 }
 function copCiz() {
   $$('.simge').forEach((b) => {b.hidden = b.dataset.simge === 'cd' ? !durum.cdTakili : copteMi('masa', b.dataset.simge);});
-  $('#cd-islem').textContent = durum.cdTakili ? 'CD’yi çıkar' : 'CD’yi masaüstüne tak';
+  $('#cd-islem').textContent = durum.cdTakili ? dilSec('CD’yi çıkar', 'Eject CD') : dilSec('CD’yi masaüstüne tak', 'Put the CD back on the desktop');
   copSurukleme(null, false);
   const alan = $('#cop-liste');
   alan.replaceChildren();
   if (!durum.cop.length) {
     const p = document.createElement('p');
-    p.textContent = 'Çöp Kutusu boş.';
+    p.textContent = dilSec('Çöp Kutusu boş.', 'The Trash is empty.');
     alan.append(p);
   }
   for (const oge of durum.cop) {
     const satir = document.createElement('div');
     satir.className = 'cop-satir';
     const ad = document.createElement('strong');
-    ad.textContent = oge.ad;
+    ad.textContent = copOgeAdi(oge);
     const konum = document.createElement('small');
-    konum.textContent = oge.kaynak === 'masa' ? 'Masaüstü' : KLASORLER[oge.kaynak]?.ad;
+    konum.textContent = oge.kaynak === 'masa' ? dilSec('Masaüstü', 'Desktop') : adi(KLASORLER[oge.kaynak]);
     const bilgi = document.createElement('span');
     bilgi.append(ad, konum);
-    satir.append(bilgi, dugme('Geri yükle', () => {
+    satir.append(bilgi, dugme(dilSec('Geri yükle', 'Put back'), () => {
       durum.cop = durum.cop.filter((x) => x !== oge);
       dosyaDurumunuYenile();
-      canli.textContent = oge.ad + ' eski yerine geri yüklendi.';
+      canli.textContent = dilSec(copOgeAdi(oge) + ' eski yerine geri yüklendi.', copOgeAdi(oge) + ' was put back where it was.');
     }, 'dugme'));
     alan.append(satir);
   }
-  $('#w-cop .durum-cubugu').textContent = durum.cop.length + ' öğe';
+  const n = durum.cop.length;
+  $('#w-cop .durum-cubugu').textContent = dilSec(n + ' öğe', n + (n === 1 ? ' item' : ' items'));
 }
+/* ===== SUNUM: GENIE (Dock'taki küçük pencereler ve küçülme efekti) ===== */
 function kucukPencereSimgesi(id) { return dock.querySelector('[data-kucuk-id="' + id + '"]'); }
+function kucukPencereEtiketi(li, p) {
+  const ad = p.querySelector('h2').textContent.trim();
+  li.querySelector('button').setAttribute('aria-label', dilSec(ad + ' penceresini geri getir', 'Bring back the ' + ad + ' window'));
+  li.querySelector('.etiket').textContent = ad;
+}
+function kucukPencereEtiketleri() {
+  $$('[data-kucuk-id]', dock).forEach((li) => { const p = $('#w-' + li.dataset.kucukId); if (p) kucukPencereEtiketi(li, p); });
+}
 function kucukPencereEkle(p) {
   const id = pid(p);
   let li = kucukPencereSimgesi(id);
@@ -155,12 +181,12 @@ function kucukPencereEkle(p) {
   const ad = p.querySelector('h2').textContent.trim();
   const b = document.createElement('button');
   b.dataset.ac = id;
-  b.setAttribute('aria-label', ad + ' penceresini geri getir');
   const img = p.querySelector('.kapak img') || dockOge(id)?.querySelector('svg, img') || p.querySelector('h2 svg');
   if (img) b.append(img.cloneNode(true)); else b.textContent = ad.slice(0,2);
   const etiket = document.createElement('span');
-  etiket.className = 'etiket'; etiket.textContent = ad;
+  etiket.className = 'etiket';
   li.append(b, etiket);
+  kucukPencereEtiketi(li, p);
   dock.insertBefore(li, dockOge('cop'));
   return li;
 }
@@ -215,8 +241,7 @@ function renkUygula(renk) {
   masaustu.style.setProperty('--duvar-renk', oto ? '#386ac0' : renk);
   $$('#renk-paleti button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.renk === renk)));
   $('#renk-oto').setAttribute('aria-pressed', String(oto));
-  const isim = Object.keys(RENKLER).find((k) => RENKLER[k] === renk);
-  $('#renk-durum').textContent = oto ? 'Otomatik · Günün saatine göre değişir.' : 'Seçili renk · ' + (isim || renk);
+  $('#renk-durum').textContent = oto ? dilSec('Otomatik · Günün saatine göre değişir.', 'Automatic · Changes with the time of day.') : dilSec('Seçili renk · ', 'Selected color · ') + renkAdi(renk);
   renkOrneginiGuncelle();
   kaydet();
 }
@@ -234,14 +259,14 @@ function masaustuKur() {
     if (secili) dosyayiAt(durum.finderKonum,secili.dataset.hedef);
     else if (!$('#w-finder').hidden && !$('#w-finder').classList.contains('pasif') && finderSecim) dosyayiAt(durum.finderKonum,finderSecim);
     else if (masaSecim) masaOgesiniAt(masaSecim);
-    else canli.textContent='Önce bir dosya veya masaüstü kısayolu seç.';
+    else canli.textContent=dilSec('Önce bir dosya veya masaüstü kısayolu seç.', 'Select a file or a desktop shortcut first.');
     menuleriKapat();
   };
   $('#cd-islem').onclick = () => cdDegistir(!durum.cdTakili);
   copCiz();
-  Object.entries(RENKLER).forEach(([ad, renk]) => {
-    const b = dugme(ad, () => renkUygula(renk));
-    b.dataset.renk = renk; b.style.setProperty('--secim',renk); $('#renk-paleti').append(b);
+  RENKLER.forEach((r) => {
+    const b = dugme(adi(r), () => renkUygula(r.renk));
+    b.dataset.renk = r.renk; b.style.setProperty('--secim', r.renk); $('#renk-paleti').append(b);
   });
   $('#renk-ozel').oninput = (e) => renkUygula(e.target.value);
   $('#renk-oto').onclick = () => renkUygula('oto');
@@ -253,7 +278,7 @@ function masaustuKur() {
     if (duzMu() || (!b && e.target !== masaustu && !e.target.matches('.simgeler'))) return;
     if (b?.dataset.simge === 'disk' || b?.dataset.tur === 'klasor' || (b?.dataset.oge && KLASORLER[b.dataset.oge])) return;
     e.preventDefault(); menu.hidden = false;
-    islem.textContent = !b ? 'Masaüstü Rengi…' : b.dataset.simge === 'cd' ? 'CD’yi çıkar' : 'Çöpe taşı';
+    islem.textContent = !b ? dilSec('Masaüstü Rengi…', 'Desktop Color…') : b.dataset.simge === 'cd' ? dilSec('CD’yi çıkar', 'Eject CD') : dilSec('Çöpe taşı', 'Move to Trash');
     islem.onclick = () => {
       menuyuKapat();
       if (!b) pencereAc('renk');

@@ -1,54 +1,113 @@
 # Ali Eren Bıçakçıoğlu · Kişisel site
 
-2001 dönemi masaüstü arayüzleri gibi gezilen kişisel portfolyo. NMED 3203 Interactive Media Applications, Assignment 2.
+2000'lerin başındaki masaüstü arayüzleri gibi gezilen kişisel portfolyom. Görsel referans Mac OS X 10.0 Cheetah. NMED 3203 Interactive Media Applications, Assignment 2.
 
-**Canlı:** https://alibicakcioglu.github.io/
+**Canlı:** https://alibicakcioglu.github.io/ · **English:** https://alibicakcioglu.github.io/?lang=en
 
 ## Etkileşim vaadi
 
 > Masaüstüme hoş geldin: istediğini aç, istediğin yere koy. Gittiğinde masaüstün bıraktığın gibi kalır.
 
-Ziyaretçi ilk saniyede bir masaüstüyle karşılaşır. Simgeleri açar, pencereleri sürükler, boyutlandırır. Siteden ayrılıp geri döndüğünde masaüstü onu bıraktığı gibi karşılar ve son ziyaretinin ne zaman olduğunu söyler.
+Ziyaretçi ilk saniyede bir masaüstüyle karşılaşır. Simgeleri açar, pencereleri sürükler ve boyutlandırır, Dock'u yeniden dizer. Siteden ayrılıp geri döndüğünde masaüstü onu bıraktığı gibi karşılar ve son ziyaretinin ne zaman olduğunu söyler.
+
+## Altı bölüm nerede?
+
+| Yönergedeki bölüm | Sitede | Kodda |
+| --- | --- | --- |
+| Header / Navigation | Üstte menü çubuğu (Dosya, Git, Görünüm, TR \| EN) ve altta Dock | `index.html` → `SUNUM: MENÜ ÇUBUĞU`, `SUNUM: DOCK` |
+| Hero | Masaüstü ve karşılama penceresi | `SUNUM: KARŞILAMA` (`sistem.js` → `karsilamaYaz`) |
+| About | `hakkimda.txt`: fotoğrafım, adım, bölümüm, memleketim, spor | `index.html` → `SUNUM: HAKKIMDA` |
+| Portfolio | **Projelerim** klasörü → ders klasörleri → proje önizlemesi → Çalıştır | `sistem.js` → `SUNUM: PROJELER`, `SUNUM: KLASÖRLER` |
+| Contact | **Mail** penceresi: e-posta, Instagram, GitHub | `posta.js` → `POSTA_AYAR`, `index.html` → `SUNUM: İLETİŞİM` |
+| Footer | Sol altta telif, Krediler, Düz sayfa, Başa dön | `index.html` → `SUNUM: ALT BİLGİ` |
+
+Wireframe ve prototip görselleri [`process/`](process/README.md) klasöründe.
 
 ## Masaüstünü kullanma
 
-- Finder açılışta sütunları gösterir. Bir proje seçince önizlemeden çalıştırabilir veya masaüstü kısayolu oluşturabilirsin. Araç çubuğundan önceki simge görünümüne dönebilirsin.
-- Bir dosyayı veya kısayolu Çöp Kutusu’na taşı. Kutuyu açıp **Geri yükle** ile özgün yerine al. Masaüstündeki **2000’ler Pop** diski çıkarılabilir; Müzik penceresinden yeniden takılabilir. Sürüklemeye alternatif olarak bağlam menüsü, Dosya menüsü, Delete veya ⌘Backspace kullanılabilir.
-- Sarı düğme pencereyi Dock’un sağındaki küçük pencereler arasına indirir. Shift basılıyken Genie ağır çekimde oynar. Küçük pencereye tıklamak geri getirir. Hareket azaltma tercihinde geçiş anında tamamlanır.
-- **Görünüm → Masaüstü Rengi** veya masaüstünde sağ tıklama, hazır tonları, özel rengi ve saatle değişen otomatik modu açar.
-- **AI**, sınırlı bir genel portfolyo bilgisinden kısa yanıtlar ve ilgili pencereye bağlantı verir. Örnek sorulara dayalı yerel metin eşleştirmesi ilk açılışta hazırdır. İsteğe bağlı çok dilli MiniLM anlamsal araması, ilk kullanımda tarayıcıya model indirir. Sorular cihazda işlenir. AI’nın e-postaya erişimi yoktur.
+- **Gezgin** (Finder benzeri pencere) açılışta sütunları gösterir. Bir proje seçince önizlemeden çalıştırabilir ya da masaüstüne kısayol oluşturabilirsin. Araç çubuğundaki **Simgeler** düğmesi simge görünümüne geçirir. Klasördeki bir öğeyi masaüstüne sürüklemek de kısayol oluşturur.
+- Bir dosyayı veya kısayolu **Çöp Kutusu**'na taşı. Kutuyu açıp **Geri yükle** ile eski yerine al. Masaüstündeki **2000'ler Pop** diski çıkarılabilir: diski sürüklerken Çöp Kutusu çıkar (⏏) simgesine döner. Müzik penceresinden disk yeniden takılır. Sürüklemeye alternatif olarak sağ tık menüsü, Dosya menüsü, Delete veya ⌘Backspace kullanılabilir.
+- Sarı düğme pencereyi Dock'un sağındaki küçük pencereler arasına indirir (Genie). Shift basılıyken Genie ağır çekimde oynar. Küçük pencereye tıklamak onu geri getirir.
+- **Görünüm → Masaüstü Rengi** veya masaüstünde sağ tık hazır tonları, özel rengi ve saate göre değişen otomatik modu açar.
+- **Müzik** penceresi Spotify'daki bir 2000'ler Türkçe pop listesini YouTube üzerinden çalar.
+- Sol üstteki **Hava Durumu** varsayılan olarak İzmir'i gösterir. **Konumumu kullan** düğmesine basan ziyaretçinin kendi yerini gösterir.
+- **AI** penceresi Ali ve projeleri hakkındaki sorulara kısa yanıt verir, ilgili pencereyi açan bir bağlantı ekler. Sorular cihazdan çıkmaz.
+- **Düz sayfa** (alt bilgi, Görünüm menüsü veya `?duz`) bütün içeriği etkileşimsiz, alt alta gösterir. Telefonda (700 px altı) simgeler ızgaraya dizilir, pencereler tam ekran açılır. Hareket azaltma tercihinde animasyonlar kapanır.
 
-### Gmail bağlantısı
+## Dil: Türkçe / English
 
-`assets/js/posta.js` başındaki `POSTA_AYAR` herkese açık ayarları içerir. `iletisimAdresi` “Ali’ye yaz” bağlantısını belirler. Site içindeki gelen kutusu için `gelenKutuSahibi` ve bir **Web uygulaması** OAuth istemcisinin herkese açık `googleIstemciKimligi` değeri gerekir. Google Cloud’da Gmail API etkinleştirilir. İzin verilen JavaScript kaynağı `https://alibicakcioglu.github.io` olarak ayarlanır. Test modunda kutunun sahibi test kullanıcılarına eklenir. İstemci gizli anahtarı bu siteye konulmaz.
+Sağ üstteki **TR | EN** düğmesi ya da karşılama penceresindeki **English** düğmesi bütün siteyi İngilizceye çevirir. Seçim tarayıcıda saklanır. `?lang=en` veya `?lang=tr` bağlantısı dili doğrudan seçer. Dil düğmesine hiç basmamış ziyaretçi siteyi `CONFIG.varsayilanDil` dilinde görür.
 
-PIN yerel bir ön kilittir. Özel posta Google’ın hesap seçimi, salt okunur Gmail izni ve dönen profilin beklenen sahip adresiyle eşleşmesinden sonra alınır. Oturum bilgileri ve e-postalar tarayıcı depolamasına yazılmaz. Kilitlemek, pencereyi kapatmak veya sayfadan ayrılmak özel görünümü temizler. OAuth yapılandırılana kadar PIN sonrasında ayrı sekmede Gmail açılabilir.
+Metinler kodda yan yana durur, böylece ikisi de aranınca bulunur:
+
+- **HTML'de** Türkçe metin etiketin içinde, İngilizcesi `data-en` niteliğinde: `<p data-en="I’m interested in sports.">Spora ilgi duyuyorum.</p>`. Ekran okuyucu ve görsel metinleri için `data-en-aria-label`, `data-en-alt`, `data-en-placeholder` kullanılır. Bağlantı içeren uzun metinlerde (Research, Bu sistem hakkında) `data-dil="tr"` ve `data-dil="en"` blokları alt alta durur.
+- **JS'de** her metin `dilSec('Türkçe', 'English')` biçiminde yazılır.
+- Dil değişince `dilUygula()` HTML'yi çevirir. Ardından gelen `dil-degisti` olayıyla her bölüm kendi yazılarını yeniden çizer.
 
 ## İlkeler
 
-| İlke | Davranışta | Kodda (`assets/js/sistem.js`) |
+| İlke | Davranışta | Kodda |
 | --- | --- | --- |
-| **Agency** | Ziyaretçi klasörlerde dolaşıp neyi açacağını seçer; pencereleri, masaüstü simgelerini ve Dock'taki uygulamaları istediği yere taşır. | `pencereAc()`, `finderGit()`, Interact.js `draggable` / `resizable` blokları (pencere, simge, Dock) |
-| **Temporality** | Masaüstü düzeni, Dock sırası ve Gezgin'in son açık klasörü ziyaretler arasında saklanır; geri dönüşte karşılama mesajı değişir. Duvar kâğıdı günün saatine göre değişir: sabah, öğle, akşam, gece. | `durum` ve `kaydet()` (localStorage), açılıştaki geri yükleme bloğu, `saatiGuncelle()`, `CONFIG.gunDilimleri` |
+| **Agency** | Ziyaretçi klasörlerde dolaşıp neyi açacağını seçer. Pencereleri, masaüstü simgelerini, klasördeki öğeleri ve Dock'taki uygulamaları istediği yere taşır. | `sistem.js` → `SUNUM: SÜRÜKLEME` (Interact.js `draggable` / `resizable`), `pencereAc()`, `finderGit()` |
+| **Temporality** | Masaüstü düzeni, Dock sırası, son açık klasör, çöp kutusu, son şarkı ve dil ziyaretler arasında saklanır. Geri dönüşte karşılama mesajı değişir. Duvar kâğıdı günün saatine göre değişir: sabah, öğle, akşam, gece. | `sistem.js` → `SUNUM: DURUM` (`durum`, `kaydet()`, localStorage), `SUNUM: SAAT VE DUVAR KÂĞIDI`, `CONFIG.gunDilimleri` |
+| **Context** (ek) | Hava durumu kutusu ziyaretçinin ekran dışındaki dünyasını masaüstüne getirir. | `hava.js` → `HAVA_AYAR` |
 
 **Bağlantı:** Ziyaretçinin düzenlemesi (Agency) bir sonraki ziyaretin başlangıç noktası olur (Temporality).
 
-Bütün kurallar ve sayılar dosyanın başındaki `CONFIG` nesnesinde:
-- açılış süresi
-- aynı anda açılabilecek pencere sayısı
-- ızgara aralığı
-- Dock büyütme oranı
-- zıplama sayısı
-- tek tıkla açma
-- gün dilimleri
+## Kütüphaneler ve servisler
 
-## Kütüphaneler
-
-- **Interact.js** 1.10.27 (MIT): sürükleme ve boyutlandırma.
+- **Interact.js** 1.10.27 (MIT): pencere, simge, klasör öğesi, Dock ve hava kutusu sürükleme; pencere boyutlandırma.
   - **Atlas'ta başladığım küme:** Anlatı & Arayüz.
-  - **Seçme nedeni:** Sürükleme, boyutlandırma ve çok parmaklı jestleri tek bir olay katmanında veriyor. Sınırlandırma (`restrictSize`) hazır geliyor.
-  - **Düşünüp kullanmadığım:** Sortable.js. Sadece listeleri sıralıyor, serbest konumlu bir masaüstü için yetmiyor.
-  - **Önceki prototiplerde denenip elenenler:** Three.js (3B garaj) ve p5.js (2B garaj). Kodla çizilen sahneler istediğim el yapımı havayı vermedi.
+  - **Seçme nedeni:** Sürükleme, boyutlandırma ve dokunmatik jestleri tek bir olay katmanında veriyor. Boyut sınırı (`restrictSize`) hazır geliyor.
+  - **Düşünüp kullanmadığım:** Sortable.js. Yalnızca listeleri sıralıyor, serbest konumlu bir masaüstü için yetmiyor.
+  - **Önceki prototiplerde denenip elenenler:** Three.js (3B garaj) ve p5.js (2B garaj). Kodla çizilen sahneler istediğim havayı vermedi.
+- **YouTube IFrame Player API:** Müzik penceresindeki şarkılar youtube-nocookie üzerinden çalar.
+- **Open-Meteo** ve **BigDataCloud:** hava durumu ve yer adı. İkisi de anahtarsız.
+- **Transformers.js** ve çok dilli **MiniLM** (isteğe bağlı): AI penceresinde düğmeyle açılan anlamsal arama. İlk kullanımda yaklaşık 118 MB indirir.
+
+## Canlı sunum: VS Code'da her şeyi bulma
+
+1. VS Code'da **File → Open Folder** ile bu klasörü (`alibicakcioglu.github.io`) aç. Klasör açık değilse arama bir şey bulmaz.
+2. Alt çubuktaki **Go Live** ile siteyi aç. Kaydettiğin her değişiklikte sayfa kendiliğinden yenilenir.
+3. **Cmd+P** bas, `%` yazıp aradığın kelimeyi ekle (Search for Text). Ya da **Cmd+Shift+F** ile bütün dosyalarda ara.
+
+Önemli her yerin başında `SUNUM:` etiketi var. `%SUNUM` yazınca hepsi listelenir. Eski ödev klasörleri (`arka-direge/`, `cyber-flora/`, `phone-selector/`) `.vscode/settings.json` ile aramanın dışında tutuldu.
+
+| Aradığın | Yaz | Dosya |
+| --- | --- | --- |
+| Bütün sunum noktaları | `%SUNUM` | hepsi |
+| Canlı değişiklik ayarları | `%CONFIG` | `assets/js/sistem.js` |
+| Dock büyütme | `%dockBuyutme` | `assets/js/sistem.js` |
+| Aynı anda açık pencere sınırı | `%enFazlaAcikPencere` | `assets/js/sistem.js` |
+| Genie hızı ve ağır çekim | `%genieSuresi`, `%genieAgirCekim` | `assets/js/sistem.js` |
+| Duvar kâğıdı saatleri / renkleri | `%gunDilimleri` / `%DUVAR KÂĞIDI` | `sistem.js` / `sistem.css` |
+| İlk açılış dili | `%varsayilanDil` | `assets/js/sistem.js` |
+| Projeler (başlık, açıklama, adres) | `%PROJELER` | `assets/js/sistem.js` |
+| Klasörler | `%KLASORLER` | `assets/js/sistem.js` |
+| Hakkımda | `%SUNUM: HAKKIMDA` | `index.html`, `sistem.css` |
+| E-posta adresi | `%POSTA_AYAR` | `assets/js/posta.js` |
+| Instagram, GitHub | `%instagram` | `index.html` |
+| Hava durumu şehri | `%HAVA_AYAR` | `assets/js/hava.js` |
+| AI soruları ve yanıtları | `%SUNUM: AI` | `assets/js/ai.js` |
+| Dil sistemi | `%dilSec` / `%data-en` | JS / HTML |
+| Masaüstü renkleri | `%RENKLER` | `assets/js/masaustu.js` |
+| Şarkı listesi | `%SARKILAR` | `assets/js/sarkilar.js` |
+| Ekranda gördüğün herhangi bir yazı | yazının kendisi, ör. `%Spora ilgi` | `index.html` ya da ilgili `.js` |
+
+### Canlı değişiklik örnekleri
+
+Hepsi `assets/js/sistem.js` başındaki `CONFIG` nesnesinde (hava durumu `hava.js` başında):
+
+| Değiştir | Ne olur |
+| --- | --- |
+| `dockBuyutme: 1.6` → `2.4` | Fare Dock'un üstündeyken simgeler çok daha büyür. |
+| `enFazlaAcikPencere: 6` → `2` | Üçüncü pencere açılmaz, "Çok fazla pencere" uyarısı çıkar. |
+| `genieAgirCekim: 4` → `10` | Shift ile küçültünce Genie çok yavaşlar. |
+| `ziplamaSayisi: 2` → `5` | Dock'tan açılan simge beş kez zıplar. |
+| `tekTiklaAc: false` → `true` | Simgeler çift değil tek tıkla açılır. |
+| `gunDilimleri` saatleri | Başlangıç saatini şu anki saate çekince duvar kâğıdının tonu değişir. |
+| `HAVA_AYAR.varsayilan` → `{ lat: 40.84, lon: 31.16, ad: 'Düzce' }` | Hava kutusu İzmir yerine Düzce'yi gösterir. |
+| `varsayilanDil: 'tr'` → `'en'` | Dil düğmesine basmamış ziyaretçi siteyi İngilizce görür. Daha önce düğmeye bastıysan önce **AE → Masaüstünü sıfırla**. |
 
 ## Projeler
 
@@ -59,26 +118,83 @@ Masaüstündeki **Projelerim** klasöründe ders ders duruyor.
 | NMED 3203 | The Guide (Assignment 1 · Agency × Reciprocity) | https://alibicakcioglu.github.io/premise-remix/ |
 | NMED 3203 | Cockpit Sequencer (Feedback) | https://alibicakcioglu.github.io/cockpit-feedback-remix/ |
 | NMED 3203 | Arka Direğe! (Temporality) | https://alibicakcioglu.github.io/arka-direge/ |
-| NMED 3203 | Cyber Flora | https://alibicakcioglu.github.io/cyber-flora/ |
+| NMED 3203 | Cyber Flora (Dikkat ve aşırı yük) | https://alibicakcioglu.github.io/cyber-flora/ |
 | NMED 3201 | Research: X'te son dakika haberlerinin güvenilirliği | Sitede, Research belgesi |
 
 Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara verdiğim söz gereği bulgular sitede yer almaz.
 
+## Dosya yapısı
+
+```
+index.html              bütün pencereler ve metinler (Türkçe metin + data-en İngilizcesi)
+assets/css/sistem.css   Aqua görünümü, menü, pencereler, Dock, telefon ve düz sayfa
+assets/css/masaustu.css Gezgin sütunları, çöp kutusu, renk, AI, Mail, hava durumu
+assets/js/sistem.js     CONFIG, projeler, klasörler, durum, dil, pencereler, sürükleme, saat, karşılama, müzik
+assets/js/masaustu.js   Gezgin sütunları, çöp kutusu ve CD, Genie, masaüstü rengi
+assets/js/hava.js       hava durumu kutusu
+assets/js/ai.js         AI soru-cevap kartları (ai-model.js: isteğe bağlı anlamsal arama)
+assets/js/posta.js      Mail penceresi ve iletişim ayarları
+assets/js/sarkilar.js   şarkı listesi
+assets/img/             fotoğrafım ve proje kapakları
+process/                wireframe, prototipler ve açıklamaları
+```
+
+`arka-direge/`, `cyber-flora/` ve `phone-selector/` eski ödevlerimdir. Kendi README'leri var.
+
+## Gizlilik
+
+- Site çerez ve analiz aracı kullanmaz. Masaüstü düzeni ve dil seçimi yalnızca ziyaretçinin tarayıcısında (localStorage) durur. **AE → Masaüstünü sıfırla** hepsini siler.
+- Konum yalnızca **Konumumu kullan** düğmesine basılınca istenir. Yaklaşık 1 km'ye yuvarlanır, yalnızca tarayıcıda saklanır. **Konumu unut** bu kaydı siler.
+- Research bulguları yayınlanmaz.
+- Mail'deki dört haneli kod yalnızca bir ön kilittir, kodda görünür. Site içi gelen kutusu için ayrıca Google girişi ve sahip hesabı denetimi gerekir.
+
+### Gmail bağlantısı (isteğe bağlı)
+
+`assets/js/posta.js` başındaki `POSTA_AYAR` herkese açık ayarları içerir. `iletisimAdresi` "Ali'ye yaz" bölümündeki adresi belirler. Site içindeki gelen kutusu için bir **Web uygulaması** OAuth istemcisinin herkese açık `googleIstemciKimligi` değeri gerekir. Bunun için Google Cloud'da Gmail API etkinleştirilir. İzin verilen JavaScript kaynağı `https://alibicakcioglu.github.io` olarak ayarlanır. Test modunda kutunun sahibi test kullanıcılarına eklenir. İstemci gizli anahtarı bu siteye konulmaz. Kimlik boş kaldıkça kilit açılınca Gmail ayrı sekmede açılır. Oturum bilgileri ve e-postalar tarayıcı depolamasına yazılmaz.
+
 ## Krediler
 
-- **Hava durumu:** Veri [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), yer adı [BigDataCloud](https://www.bigdatacloud.com/) istemci uç noktası. Konum yalnızca ziyaretçi "Konumumu kullan" düğmesine basınca istenir, yaklaşık 1 km'ye yuvarlanır ve yalnızca ziyaretçinin tarayıcısında saklanır. "Konumu unut" bu kaydı siler. Ziyaretçinin dünyasını masaüstüne getirdiği için Context ilkesine örnek.
+- **Görsel referans:** [512 Pixels, Aqua Screenshot Library: Mac OS X 10.0 Cheetah](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/) (Stephen Hackett). Çizgili pencereler, jel düğmeler, araç çubuğu ve Dock bu ekran görüntülerine bakılarak CSS ve SVG ile yeniden çizildi. Sitede hiçbir ekran görüntüsü, logo veya özgün simge kullanılmadı.
 - **Interact.js** (MIT): https://interactjs.io/
+- **Müzik:** Şarkı listesi Spotify'daki ["Türkçe 2000's Pop Harektli"](https://open.spotify.com/playlist/3hZrruP1GlOiAX4Ko94r85) çalma listesinden (Samet Ali Fidan ve sounderland). Şarkılar sitede barındırılmaz, YouTube IFrame Player API ile YouTube'dan (youtube-nocookie) çalınır. Gömülmeye izin vermeyen videolar atlanır, bulunamayanlar için YouTube araması açılır.
+- **Hava durumu:** Veri [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), yer adı [BigDataCloud](https://www.bigdatacloud.com/) istemci uç noktası.
 - **AI:** [Transformers.js](https://huggingface.co/docs/transformers.js/) ve [çok dilli MiniLM](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2).
 - **Mail:** [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) ve [Gmail API](https://developers.google.com/workspace/gmail/api/guides).
 - **Yazı tipi:** Sistem yazı tipi (Lucida Grande, yoksa Verdana). Harici yazı tipi yüklenmiyor.
+- **Fotoğraf:** Hakkımda penceresindeki portre benim.
 - **Proje kapakları:** ChatGPT ile üretildi, seçimi ve yönlendirmesi benim.
-- **Görsel referans:** [512 Pixels, Aqua Screenshot Library: Mac OS X 10.0 Cheetah](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/) (Stephen Hackett). Çizgili pencereler, jel düğmeler, araç çubuğu ve Dock bu ekran görüntülerine bakılarak CSS ve SVG ile yeniden çizildi. Hiçbir ekran görüntüsü, logo veya özgün simge sitede kullanılmadı.
-- **Müzik:** Şarkı listesi Spotify'daki ["Türkçe 2000's Pop Harektli"](https://open.spotify.com/playlist/3hZrruP1GlOiAX4Ko94r85) çalma listesinden (Samet Ali Fidan ve sounderland). Şarkılar sitede barındırılmaz, YouTube IFrame Player API ile YouTube'dan (youtube-nocookie) çalınır. Gömülmeye izin vermeyen videolar atlanır, bulunamayanlar için YouTube araması açılır.
 
 ## AI notu
 
-<!-- TASLAK: kendi cümlelerinle düzenle -->
-- **Araçlar:**
-  - Claude: kod, depo düzeni, prototipler.
-  - ChatGPT / Codex: kapak ve konsept görselleri; Finder sütunları, Genie, disk ve çöp kutusu işlemleri, renk tercihleri, AI ve Mail geliştirmesi.
-- **Reddettiğim ya da değiştirdiğim:** Claude'un önerdiği garaj konseptini ve 3B/2B prototipleri denedim. Kodla çizilen sahneler sanal ve kalitesiz göründüğü için reddettim. ChatGPT ile ürettiğim kovboy kurbağa ve bar konseptini de mantıksız bulup bıraktım. Claude'un ilk masaüstü sürümü 1-bit, çok eski bir görünümdeydi; onu da 2000'ler arayüzüne çevirttim. Eski denemeler `process/` klasöründe.
+**Kullandığım araçlar**
+
+- **Claude (Claude Code):**
+  - Sitenin kodunun büyük kısmını yazdı: masaüstü sistemi, pencere yöneticisi, Dock, Gezgin, müzik çalar, hava durumu ve TR/EN dil sistemi.
+  - Benim tarifime göre wireframe'i çizdi.
+  - Bu README'yi ve süreç notlarını sohbet geçmişimizden yazdı.
+  - İlk prototipleri (3B ve 2B garaj) yaptı.
+  - Konuşmaları ChatGPT'ye aktarabilmem için proje brifini hazırladı.
+- **ChatGPT / Codex:**
+  - Gezgin'in sütun görünümünü, Genie efektini, Çöp Kutusu ve CD çıkarmayı, masaüstü rengini, AI soru-cevap penceresini ve kilitli Mail'i geliştirdi.
+  - Proje kapaklarını ve konsept görsellerini (bar, kurbağa) üretti.
+  - Claude bu değişiklikleri birleştirmeden önce bir ziyaretçi gibi test etti. Bulduğu altı sorunu ChatGPT düzeltti.
+- **Hakkımda metni:** Bilgiler benim (adım, bölümüm, memleketim, spora ilgim). Metni kısa tutmasını isteyip Claude'a yazdırdım.
+
+**Benim kararlarım, reddettiklerim ve değiştirdiklerim**
+
+- Hocanın örneklerini kopyalamak yerine kendi stilimde bir site istedim. Pinterest'ten beğendiğim örnekleri referans olarak verdim.
+- Claude'un önerdiği garaj konseptini ve 3B/2B prototipleri denedim. Kodla çizilen sahneler sanal ve kalitesiz göründü, yazılar okunmadı. Reddettim.
+- ChatGPT ile ürettiğim kovboy kurbağa ve bar konseptini mantıksız bulup bıraktım.
+- Claude'un ilk masaüstü sürümü 1-bit, çok eski bir görünümdeydi. Onu 2000'ler arayüzüne çevirttim. Referans olarak Mac OS X 10.0 Cheetah'ı ben seçtim.
+- Şunları ben istedim:
+  - Projelerim klasörü ve ders klasörleri, Research'ün de bu klasörün içinde olması
+  - Phone Selector'ın çıkarılması
+  - Her şeyin serbestçe sürüklenebilmesi
+  - 2000'ler Türkçe pop çalma listesi
+  - Konuma göre hava durumu
+  - Türkçe/İngilizce dil seçeneği
+  - Kodda her şeyin aranınca bulunabilmesi
+- Research bulgularını katılımcılara verdiğim söz yüzünden yayınlamadım.
+- Siteyi daha önce görmemiş birine denettim.
+
+Eski denemeler [`process/`](process/README.md) klasöründe.

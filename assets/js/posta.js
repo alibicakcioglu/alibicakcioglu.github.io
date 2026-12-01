@@ -1,8 +1,11 @@
+// Mail penceresi: herkese açık iletişim bilgileri ve kilitli gelen kutusu.
 // Only public configuration goes here. Use a Web OAuth client, never a client secret.
+
+/* ===== SUNUM: İLETİŞİM AYARLARI (POSTA_AYAR). E-posta adresi buradan değişir; GitHub ve Instagram index.html'de ===== */
 const POSTA_AYAR = {
-  iletisimAdresi: '',
-  gelenKutuSahibi: '',
-  googleIstemciKimligi: ''
+  iletisimAdresi: 'alierenbicakcioglu7@gmail.com',   // "Ali’ye yaz" bölümünde görünen adres
+  gelenKutuSahibi: 'alierenbicakcioglu7@gmail.com',  // site içi gelen kutusunu yalnız bu Google hesabı açabilir
+  googleIstemciKimligi: ''                           // boşsa kilit açılınca Gmail ayrı sekmede açılır
 };
 (() => {
   const genel=$('#posta-genel'),ozel=$('#posta-ozel'),kilit=$('#posta-kilit'),kod=$('#posta-kod');
@@ -11,16 +14,20 @@ const POSTA_AYAR = {
   const scope='https://www.googleapis.com/auth/gmail.readonly';
   const base='https://gmail.googleapis.com/gmail/v1/users/me/';
   let token='', aktif=false, nesil=0, denetim, zaman, gisHazir;
+  let sonDurum=['',''], sonGiris=['Google ile giriş yap','Sign in with Google'];
+  function durumYaz(tr,en) {sonDurum=[tr,en];dur.textContent=dilSec(tr,en);}      // dil değişince yeniden yazılır
+  function girisYaz(tr,en) {sonGiris=[tr,en];giris.textContent=dilSec(tr,en);}
   const adres=$('#posta-adres');
   if(POSTA_AYAR.iletisimAdresi) {
     const link=document.createElement('a');
     link.href='mailto:'+POSTA_AYAR.iletisimAdresi;link.textContent=POSTA_AYAR.iletisimAdresi;adres.append(link);
-  } else adres.textContent='İletişim adresi henüz eklenmedi.';
+  } else adres.textContent=dilSec('İletişim adresi henüz eklenmedi.','No contact address yet.');
+  girisYaz(...sonGiris);
   function temizle() {
     ++nesil;aktif=false;token='';
     clearTimeout(zaman);denetim?.abort();
     kod.value='';kilit.hidden=false;oturum.hidden=true;liste.replaceChildren();liste.hidden=true;
-    kilitle.hidden=true;giris.disabled=false;dur.textContent='';
+    kilitle.hidden=true;giris.disabled=false;durumYaz('','');
   }
   function sekme(privateTab) {
     temizle();genel.hidden=privateTab;ozel.hidden=!privateTab;
@@ -44,23 +51,23 @@ const POSTA_AYAR = {
   function yapilandirildi(){return Boolean(POSTA_AYAR.googleIstemciKimligi && POSTA_AYAR.gelenKutuSahibi);}
   kilit.onsubmit=async(e)=>{
     e.preventDefault();
-    if(kod.value!=='2701'){kod.value='';dur.textContent='Kod yanlış. Tekrar dene.';kod.focus();return;}
+    if(kod.value!=='2701'){kod.value='';durumYaz('Kod yanlış. Tekrar dene.','Wrong code. Try again.');kod.focus();return;}
     kod.value='';kilit.hidden=true;aktif=true;oturum.hidden=false;kilitle.hidden=false;
     if(!yapilandirildi()){
-      giris.textContent='Google’da Gmail’i aç ↗';
-      dur.textContent='Site içi gelen kutusu henüz bağlanmadı. Gmail ayrı bir sekmede açılır.';
+      girisYaz('Google’da Gmail’i aç ↗','Open Gmail on Google ↗');
+      durumYaz('Site içi gelen kutusu henüz bağlanmadı. Gmail ayrı bir sekmede açılır.','The inbox inside the site is not connected yet. Gmail opens in a separate tab.');
       giris.focus();return;
     }
     const n=nesil;
-    giris.textContent='Google ile giriş yap';giris.disabled=true;dur.textContent='Google girişi hazırlanıyor…';
-    try{await googleYukle();if(n===nesil){dur.textContent='Gelen kutusunu açmak için sahibinin Google hesabını seç.';giris.disabled=false;giris.focus();}}
-    catch{if(n===nesil){dur.textContent='Google bağlantısı kurulamadı. Kilitleyip tekrar dene.';}}
+    girisYaz('Google ile giriş yap','Sign in with Google');giris.disabled=true;durumYaz('Google girişi hazırlanıyor…','Preparing Google sign-in…');
+    try{await googleYukle();if(n===nesil){durumYaz('Gelen kutusunu açmak için sahibinin Google hesabını seç.','Choose the owner’s Google account to open the inbox.');giris.disabled=false;giris.focus();}}
+    catch{if(n===nesil){durumYaz('Google bağlantısı kurulamadı. Kilitleyip tekrar dene.','Could not connect to Google. Lock and try again.');}}
   };
   async function api(path,n) {
     if(!aktif || !token || n!==nesil)throw new Error('Oturum kapalı.');
     const res=await fetch(base+path,{headers:{Authorization:'Bearer '+token},signal:denetim.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
     if(n!==nesil)throw new Error('Oturum kapalı.');
-    if(res.status===401){sekme(true);dur.textContent='Oturum sona erdi. Tekrar giriş yap.';throw new Error('Oturum sona erdi.');}
+    if(res.status===401){sekme(true);durumYaz('Oturum sona erdi. Tekrar giriş yap.','The session ended. Sign in again.');throw new Error('Oturum sona erdi.');}
     if(!res.ok)throw new Error('Gmail isteği tamamlanamadı.');
     return res.json();
   }
@@ -75,46 +82,48 @@ const POSTA_AYAR = {
       }
       (part.parts||[]).forEach(gez);
     }
-    gez(m.payload);return parcalar.join('\n').trim() || m.snippet || 'Metin önizlemesi yok.';
+    gez(m.payload);return parcalar.join('\n').trim() || m.snippet || dilSec('Metin önizlemesi yok.','No text preview.');
   }
   function listeyiGoster(mesajlar,n) {
     liste.hidden=false;liste.replaceChildren();
     const ul=document.createElement('ul');
     for(const m of mesajlar){
       const li=document.createElement('li');
-      const ad=(baslik(m,'subject')||'(Konusuz)')+' · '+baslik(m,'from');
+      const ad=(baslik(m,'subject')||dilSec('(Konusuz)','(No subject)'))+' · '+baslik(m,'from');
       const b=dugme(ad,async()=>{
         const secim=++okuma;
-        dur.textContent='Mesaj açılıyor…';
+        durumYaz('Mesaj açılıyor…','Opening the message…');
         try{
           const belge=await api('messages/'+encodeURIComponent(m.id)+'?format=full',n);
           if(n!==nesil||secim!==okuma)return;
-          const bas=document.createElement('h3');bas.textContent=baslik(belge,'subject')||'(Konusuz)';
+          const bas=document.createElement('h3');bas.textContent=baslik(belge,'subject')||dilSec('(Konusuz)','(No subject)');
           const icerik=document.createElement('pre');icerik.textContent=metin(belge);
-          liste.replaceChildren(dugme('← Gelen Kutum',()=>listeyiGoster(mesajlar,n),'metin-dugme'),bas,icerik);dur.textContent='';
-        }catch{if(n===nesil && secim===okuma)dur.textContent='Mesaj okunamadı. Tekrar dene.';}
+          liste.replaceChildren(dugme(dilSec('← Gelen Kutum','← My Inbox'),()=>listeyiGoster(mesajlar,n),'metin-dugme'),bas,icerik);durumYaz('','');
+        }catch{if(n===nesil && secim===okuma)durumYaz('Mesaj okunamadı. Tekrar dene.','The message could not be read. Try again.');}
       });li.append(b);ul.append(li);
     }
-    liste.append(ul);dur.textContent=mesajlar.length?'Son '+mesajlar.length+' ileti.':'Gelen kutusu boş.';
+    liste.append(ul);
+    if(mesajlar.length) durumYaz('Son '+mesajlar.length+' ileti.','Latest '+mesajlar.length+' messages.');
+    else durumYaz('Gelen kutusu boş.','The inbox is empty.');
   }
   let okuma=0;
   async function yukle(yanit,n) {
     if(n!==nesil||!aktif)return;
-    if(!yanit.access_token || yanit.error){dur.textContent='Giriş tamamlanmadı.';giris.disabled=false;return;}
+    if(!yanit.access_token || yanit.error){durumYaz('Giriş tamamlanmadı.','Sign-in was not completed.');giris.disabled=false;return;}
     token=yanit.access_token;
     denetim=new AbortController();
-    zaman=setTimeout(()=>{sekme(true);dur.textContent='Oturum sona erdi.';},Math.max(1,Number(yanit.expires_in)||300)*1000);
+    zaman=setTimeout(()=>{sekme(true);durumYaz('Oturum sona erdi.','The session ended.');},Math.max(1,Number(yanit.expires_in)||300)*1000);
     try{
       const profil=await api('profile',n);
       if(n!==nesil)return;
       if(profil.emailAddress?.toLowerCase()!==POSTA_AYAR.gelenKutuSahibi.trim().toLowerCase()){
-        sekme(true);dur.textContent='Bu hesap gelen kutusunun sahibi değil.';return;
+        sekme(true);durumYaz('Bu hesap gelen kutusunun sahibi değil.','This account does not own the inbox.');return;
       }
       const ids=await api('messages?labelIds=INBOX&maxResults=10',n);
       const mesajlar=await Promise.all((ids.messages||[]).map((m)=>api('messages/'+encodeURIComponent(m.id)+'?format=metadata&metadataHeaders=From&metadataHeaders=Subject',n)));
       if(n!==nesil)return;
       oturum.hidden=true;listeyiGoster(mesajlar,n);
-    }catch{if(n===nesil){sekme(true);dur.textContent='Gelen kutusu açılamadı. Hesap ve izinleri kontrol edip tekrar dene.';}}
+    }catch{if(n===nesil){sekme(true);durumYaz('Gelen kutusu açılamadı. Hesap ve izinleri kontrol edip tekrar dene.','The inbox could not be opened. Check the account and permissions, then try again.');}}
   }
   giris.onclick=()=>{
     if(!aktif)return;
@@ -127,8 +136,9 @@ const POSTA_AYAR = {
     const istemci=google.accounts.oauth2.initTokenClient({
       client_id:POSTA_AYAR.googleIstemciKimligi,scope,hint:POSTA_AYAR.gelenKutuSahibi,
       callback:(yanit)=>yukle(yanit,n),
-      error_callback:()=>{if(n===nesil){giris.disabled=false;dur.textContent='Google girişi kapatıldı. Tekrar deneyebilirsin.';}}
+      error_callback:()=>{if(n===nesil){giris.disabled=false;durumYaz('Google girişi kapatıldı. Tekrar deneyebilirsin.','Google sign-in was closed. You can try again.');}}
     });
     istemci.requestAccessToken({prompt:'select_account'});
   };
+  document.addEventListener('dil-degisti',()=>{dur.textContent=dilSec(...sonDurum);giris.textContent=dilSec(...sonGiris);});
 })();

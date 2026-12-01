@@ -1,0 +1,10 @@
+{
+  "search.exclude": {
+    "arka-direge/**": true,
+    "cyber-flora/**": true,
+    "phone-selector/**": true,
+    "process/*.png": true,
+    "process/*.jpg": true,
+    "process/*.svg": true
+  }
+}
