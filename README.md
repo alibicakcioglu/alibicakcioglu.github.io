@@ -179,6 +179,7 @@ process/                wireframe, prototipler ve açıklamaları
   - Proje kapaklarını ve konsept görsellerini (bar, kurbağa) üretti.
   - Claude bu değişiklikleri birleştirmeden önce bir ziyaretçi gibi test etti. Bulduğu altı sorunu ChatGPT düzeltti.
 - **Hakkımda metni:** Bilgiler benim (adım, bölümüm, memleketim, spora ilgim). Metni kısa tutmasını isteyip Claude'a yazdırdım.
+- **PROJECT-NOTE.md:** Claude, kararlarımdan ve sohbetimizden yazdı.
 
 **Benim kararlarım, reddettiklerim ve değiştirdiklerim**
 

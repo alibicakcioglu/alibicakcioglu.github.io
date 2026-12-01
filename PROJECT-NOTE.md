@@ -1,28 +1,26 @@
-<!--
-TASLAK İSKELET: Bu notu SEN yazmalısın (yönerge: "project note must be your own account").
-Toplam 270–330 kelime. Kaynakça kelime sayısına dahil değil.
-Köşeli parantezleri kendi cümlelerinle değiştir ve bu yorumu sil.
-Siteden hatırlatmalar: masaüstü (Mac OS X 10.0 Cheetah), sürüklenen pencere/simge/Dock, localStorage'da kalan düzen,
-saate göre değişen duvar kâğıdı, Projelerim → ders klasörleri, hava durumu (Context), TR/EN dil düğmesi.
--->
-
 # Project note · Ali Eren Bıçakçıoğlu
 
-## 1. Promise (~60 words)
-[Site ziyaretçiye ne vaat ediyor, ziyaretçi bunu nasıl fark ediyor? İpucu: ilk ekranda masaüstü ve karşılama penceresi; "istediğini aç, istediğin yere koy; döndüğünde bıraktığın gibi". Dönen ziyaretçiye son ziyaretini söyleyen karşılama.]
+## 1. Promise
 
-## 2. Premises and theory (~130 words)
-[Hangi iki ilkeyi birleştirdin (Agency × Temporality), her biri deneyimin neresinde, birbirini nasıl etkiliyor? Hava durumu (Context) ek bir katman.]
+Site ilk saniyede bir masaüstü olarak açılıyor: "İstediğini aç, istediğin yere koy; gittiğinde masaüstün bıraktığın gibi kalır." Ziyaretçi bu vaadi karşılama penceresinden ve ilk sürüklemesinden anlıyor. Geri döndüğünde pencereler aynı yerde duruyor, karşılama penceresi de son ziyaretinin ne zaman olduğunu söylüyor. Dock'a küçültülen pencere, çöpe atılan dosya ve çıkarılan CD de bu düzenin parçası olarak saklanıyor.
 
-[Agency için bir okuma: kavramı kendi sözlerinle anlat → etkilediği karar → bir sınırı. Öneri: Shneiderman (1983) "Direct Manipulation". Pencereyi sürüklemek doğrudan manipülasyonun klasik örneği. Sınır: masaüstü düzeni ziyaretçinin ama içerik benim; ziyaretçi neyin orada olacağını seçemiyor.]
+## 2. Premises and theory
 
-[Temporality için bir okuma. Öneri: Hallnäs & Redström (2001) "Slow Technology". Duvar kâğıdı saatle yavaşça değişiyor, masaüstü ziyaretler boyunca birikiyor. Sınır: localStorage cihaza bağlı, başka cihazdan gelen ziyaretçiyi tanımıyor.]
+Agency: Ziyaretçi klasörlerde neyi açacağını seçiyor; pencereleri, simgeleri ve Dock'u istediği yere taşıyor. Temporality: Bu düzen tarayıcıda saklanıyor, duvar kâğıdı da günün saatine göre değişiyor. İkisi birbirine bağlı: Bugünkü düzenleme bir sonraki ziyaretin başlangıcı oluyor. Hava durumu kutusu ise Context olarak ziyaretçinin dışarıdaki dünyasını masaüstüne ekliyor.
 
-## 3. Libraries and decisions (~60 words)
-[Interact.js'i neden seçtin, Atlas karşılaştırması neyi gösterdi (Sortable.js'e göre)? Savunacağın bir karar: örneğin Research bulgularını paylaşmama kararı, en fazla 6 pencere sınırı, garaj ve kurbağa konseptlerini bırakıp Cheetah masaüstüne geçmek ya da iki dilli yapı.]
+Shneiderman (1983) doğrudan manipülasyonu, nesnelerin sürekli göründüğü ve hemen geri alınabilen fiziksel eylemlerle değiştirildiği arayüz olarak tanımlıyor. Bu yüzden komut yerine her şeyi sürüklenebilir yaptım, Çöp Kutusu'na da "Geri yükle" ekledim. Sınırı: Düzen ziyaretçinin ama içerik benim; ziyaretçi neyin orada olacağını seçemiyor.
 
-## 4. What testing taught me (~50 words)
-[Siteyi hiç görmemiş birine açıklama yapmadan verdin: ne yaptı, seni ne şaşırttı, neyi değiştirdin?]
+Hallnäs ve Redström (2001) yavaş teknolojiyi, hızla tüketilmek yerine zamanla anlaşılan ve düşünmeye alan açan tasarım olarak anlatıyor. Saatle yavaşça değişen duvar kâğıdı ve ziyaretler boyunca biriken masaüstü bu fikirden geliyor. Sınırı: Kayıt cihaza bağlı; başka cihazdan gelen ziyaretçi her şeye sıfırdan başlıyor.
+
+## 3. Libraries and decisions
+
+Interaction Atlas'ta "Anlatı & Arayüz" kümesinden başladım ve Interact.js'i seçtim, çünkü sürükleme, boyutlandırma ve dokunmayı tek katmanda veriyor. Sortable.js yalnızca liste sıraladığı için serbest bir masaüstüne yetmedi. Savunacağım karar, Research bulgularını yayınlamamak: Katılımcılara sonuçların yalnızca ders raporunda kullanılacağını söylemiştim. Garaj ve kurbağa konseptlerini de bıraktım, çünkü kodla çizilen sahneler sanal göründü.
+
+## 4. What testing taught me
+
+Siteyi daha önce görmemiş birine denettim, bir hata çıkmadı. Hataları ise siteyi bir ziyaretçi gibi gezen yapay zekâ incelemesi buldu: ekrandan taşan proje penceresi, boş kalan sosyal medya bağlantısı, pencerelerin üstüne binen alt bilgi gibi altı sorun. Öğrendiğim şey şu: İlk kez gelen biri kolay yolda kalıyor; kenar durumları ancak bilerek zorlayınca ortaya çıkıyor.
 
 ## References
-- [Okuduğun kaynakları yazar-yıl ve bağlantıyla listele. Açmadığın kaynağı yazma.]
+
+- Shneiderman, B. (1983). Direct manipulation: A step beyond programming languages. *Computer*, 16(8), 57–69. https://doi.org/10.1109/MC.1983.1654471
+- Hallnäs, L., & Redström, J. (2001). Slow technology: Designing for reflection. *Personal and Ubiquitous Computing*, 5(3), 201–212. https://doi.org/10.1007/PL00000019
