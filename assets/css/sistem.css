@@ -51,10 +51,10 @@ a { color: #1a55c4; }
   background: radial-gradient(closest-side, rgba(170,210,255,.55), rgba(120,175,255,.25) 55%, rgba(120,175,255,0)); }
 .masaustu::after { width: 120vw; height: 55vh; left: -30vw; top: 46vh; transform: rotate(14deg);
   background: radial-gradient(closest-side, rgba(200,230,255,.4), rgba(150,200,255,.15) 60%, rgba(150,200,255,0)); }
-.masaustu[data-dilim="sabah"] { background: radial-gradient(ellipse at 15% 55%, #8cc0ff, #4f8fe6 35%, #2d66c9 65%, #1a479f); }
-.masaustu[data-dilim="öğle"] { background: radial-gradient(ellipse at 15% 55%, #7fb6ff, #3a7fe0 35%, #1f58c0 65%, #12398f); }
-.masaustu[data-dilim="akşam"] { background: radial-gradient(ellipse at 15% 55%, #9aa8f0, #5866c9 35%, #33399a 65%, #1c1f5f); }
-.masaustu[data-dilim="gece"] { background: radial-gradient(ellipse at 15% 55%, #3e62b8, #1f3d8a 40%, #112660 70%, #070f30); }
+.masaustu[data-dilim="sabah"] { --saat-rengi: #4f8fe6; background: radial-gradient(ellipse at 15% 55%, #8cc0ff, var(--saat-rengi) 35%, #2d66c9 65%, #1a479f); }
+.masaustu[data-dilim="öğle"] { --saat-rengi: #3a7fe0; background: radial-gradient(ellipse at 15% 55%, #7fb6ff, var(--saat-rengi) 35%, #1f58c0 65%, #12398f); }
+.masaustu[data-dilim="akşam"] { --saat-rengi: #5866c9; background: radial-gradient(ellipse at 15% 55%, #9aa8f0, var(--saat-rengi) 35%, #33399a 65%, #1c1f5f); }
+.masaustu[data-dilim="gece"] { --saat-rengi: #1f3d8a; background: radial-gradient(ellipse at 15% 55%, #3e62b8, var(--saat-rengi) 40%, #112660 70%, #070f30); }
 
 /* ---- Masaüstü simgeleri ---- */
 .simge { position: absolute; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 3px;
@@ -217,7 +217,7 @@ a { color: #1a55c4; }
 @keyframes zipla { 40% { transform: translateY(-22px); } 70% { transform: translateY(0); } }
 
 /* Alt bilgi */
-.alt-bilgi { position: fixed; left: 10px; bottom: calc(var(--dock-h) + 6px); z-index: 50; margin: 0; color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000; }
+.alt-bilgi { position: fixed; left: 10px; bottom: calc(var(--dock-h) + 6px); z-index: 1; margin: 0; color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000; }
 .alt-bilgi p { margin: 0; }
 .alt-bilgi a, .baglanti { color: #fff; }
 .baglanti { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }

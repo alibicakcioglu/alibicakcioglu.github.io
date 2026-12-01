@@ -202,21 +202,30 @@ function genieOynat(p, hedef, kucult, yavas, bitir) {
   a.onfinish = () => { delete p.dataset.genie; bitir?.(); kucukPencereleriCiz(); };
   a.oncancel = () => { delete p.dataset.genie; kucukPencereleriCiz(); };
 }
+function renkOrneginiGuncelle() {
+  const stil = getComputedStyle(masaustu);
+  $('#renk-ozel').value = durum.masaRengi === 'oto' ? stil.getPropertyValue('--saat-rengi').trim() : durum.masaRengi;
+  $('#renk-ornek').style.backgroundImage = stil.backgroundImage;
+}
 function renkUygula(renk) {
   if (renk !== 'oto' && !/^#[0-9a-f]{6}$/i.test(renk)) renk = 'oto';
   durum.masaRengi = renk;
   const oto = renk === 'oto';
   masaustu.classList.toggle('ozel-renk', !oto);
   masaustu.style.setProperty('--duvar-renk', oto ? '#386ac0' : renk);
-  if (!oto) $('#renk-ozel').value = renk;
   $$('#renk-paleti button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.renk === renk)));
   $('#renk-oto').setAttribute('aria-pressed', String(oto));
   const isim = Object.keys(RENKLER).find((k) => RENKLER[k] === renk);
   $('#renk-durum').textContent = oto ? 'Otomatik · Günün saatine göre değişir.' : 'Seçili renk · ' + (isim || renk);
-  $('#renk-ornek').style.backgroundImage = getComputedStyle(masaustu).backgroundImage;
+  renkOrneginiGuncelle();
   kaydet();
 }
 function masaustuKur() {
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--mobil-dock-yuksekligi', dock.offsetHeight + 'px');
+    }).observe(dock);
+  }
   $('#sutun-modu').onclick = () => { durum.finderGorunum='sutun'; finderGit(durum.finderKonum,true); };
   $('#simge-modu').onclick = () => { durum.finderGorunum='simge'; finderGit(durum.finderKonum,true); };
   $('#dosya-cop').onclick = () => {
