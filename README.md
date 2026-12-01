@@ -66,6 +66,7 @@ Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara ve
 
 ## Krediler
 
+- **Hava durumu:** Veri [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), yer adı [BigDataCloud](https://www.bigdatacloud.com/) istemci uç noktası. Konum yalnızca ziyaretçi "Konumumu kullan" düğmesine basınca istenir, yaklaşık 1 km'ye yuvarlanır ve yalnızca ziyaretçinin tarayıcısında saklanır. "Konumu unut" bu kaydı siler. Ziyaretçinin dünyasını masaüstüne getirdiği için Context ilkesine örnek.
 - **Interact.js** (MIT): https://interactjs.io/
 - **AI:** [Transformers.js](https://huggingface.co/docs/transformers.js/) ve [çok dilli MiniLM](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2).
 - **Mail:** [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) ve [Gmail API](https://developers.google.com/workspace/gmail/api/guides).

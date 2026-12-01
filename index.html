@@ -76,6 +76,7 @@
           <button class="menu-baslik" aria-haspopup="true" aria-expanded="false">Görünüm</button>
           <ul class="menu-liste" hidden>
             <li><button data-ac="renk">Masaüstü Rengi…</button></li>
+            <li><button id="hava-goster">Hava Durumu</button></li>
             <li><button data-komut="duz">Düz sayfa olarak göster</button></li>
           </ul>
         </li>
@@ -96,6 +97,39 @@
     </div>
 
     <div id="masa-menu" hidden><button type="button" id="masa-menu-eylem"></button></div>
+    <!-- ===== HAVA DURUMU (ziyaretçinin bulunduğu yerin havası; konum yalnızca istenirse) ===== -->
+    <section class="hava" id="hava" aria-labelledby="hava-baslik">
+      <svg width="0" height="0" class="ortak-tanimlar" aria-hidden="true" focusable="false">
+        <symbol id="h-gunes" viewBox="0 0 64 64"><g stroke="#f0a315" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g><circle cx="32" cy="32" r="13" fill="url(#g-gunes)" stroke="#d98a0b" stroke-width="2"/></symbol>
+        <symbol id="h-ay" viewBox="0 0 64 64"><path d="M40 8a24 24 0 1 0 16 36A20 20 0 0 1 40 8Z" fill="#f3efd2" stroke="#b9b18a" stroke-width="2"/></symbol>
+        <symbol id="h-bulut" viewBox="0 0 64 64"><path d="M18 50h30a11 11 0 0 0 0-22 15 15 0 0 0-29-3 12 12 0 0 0-1 25Z" fill="url(#g-bulut)" stroke="#8796a8" stroke-width="2"/></symbol>
+        <symbol id="h-parcali" viewBox="0 0 64 64"><circle cx="24" cy="22" r="11" fill="url(#g-gunes)" stroke="#d98a0b" stroke-width="2"/><path d="M22 54h26a10 10 0 0 0 0-20 13 13 0 0 0-25-2 11 11 0 0 0-1 22Z" fill="url(#g-bulut)" stroke="#8796a8" stroke-width="2"/></symbol>
+        <symbol id="h-yagmur" viewBox="0 0 64 64"><path d="M18 40h30a11 11 0 0 0 0-22 15 15 0 0 0-29-3 12 12 0 0 0-1 25Z" fill="url(#g-bulut)" stroke="#8796a8" stroke-width="2"/><path d="M22 46l-4 10M34 46l-4 10M46 46l-4 10" stroke="#3d86e0" stroke-width="4" stroke-linecap="round"/></symbol>
+        <symbol id="h-kar" viewBox="0 0 64 64"><path d="M18 40h30a11 11 0 0 0 0-22 15 15 0 0 0-29-3 12 12 0 0 0-1 25Z" fill="url(#g-bulut)" stroke="#8796a8" stroke-width="2"/><g fill="#fff" stroke="#8fb3d9" stroke-width="1.5"><circle cx="22" cy="50" r="3.5"/><circle cx="34" cy="55" r="3.5"/><circle cx="46" cy="50" r="3.5"/></g></symbol>
+        <symbol id="h-simsek" viewBox="0 0 64 64"><path d="M18 38h30a11 11 0 0 0 0-22 15 15 0 0 0-29-3 12 12 0 0 0-1 25Z" fill="#9aa6b5" stroke="#6c7889" stroke-width="2"/><path d="M34 38l-8 12h8l-4 10 12-15h-8l4-7Z" fill="#ffd23b" stroke="#c99a00" stroke-width="1.5"/></symbol>
+        <symbol id="h-sis" viewBox="0 0 64 64"><path d="M10 26h44M6 36h52M12 46h40" stroke="#a9b4c2" stroke-width="5" stroke-linecap="round"/></symbol>
+        <linearGradient id="g-gunes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#f5b324"/></linearGradient>
+        <linearGradient id="g-bulut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6dee8"/></linearGradient>
+      </svg>
+      <header class="hava-ust">
+        <h2 id="hava-baslik">Hava Durumu</h2>
+        <button class="hava-gizle" id="hava-gizle" aria-label="Hava durumunu gizle">×</button>
+      </header>
+      <div class="hava-govde">
+        <svg class="hava-simge" aria-hidden="true"><use id="hava-simge" href="#h-gunes"/></svg>
+        <div>
+          <p class="hava-derece"><span id="hava-derece">–</span>°</p>
+          <p class="hava-yer" id="hava-yer">İzmir</p>
+        </div>
+      </div>
+      <p class="hava-durum" id="hava-durum" role="status">Yükleniyor…</p>
+      <ol class="hava-gunler" id="hava-gunler" aria-label="Önümüzdeki günler"></ol>
+      <div class="hava-alt">
+        <button class="dugme hava-konum" id="hava-konum">Konumumu kullan</button>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+      </div>
+    </section>
+
     <!-- ===== PENCERELER (JS sürüklenebilir yapar; düz sayfada alt alta dizilir) ===== -->
     <div id="duz" class="pencereler">
 
@@ -223,7 +257,7 @@
           <p class="buyuk">Ali Eren Sistem</p>
           <p class="ince">Sürüm 10.0</p>
           <p>2000'lerin başındaki masaüstü arayüzlerinden esinlenen kişisel bir site. Pencereleri ve Dock'taki simgeleri sürükleyip masaüstünü kendine göre düzenleyebilirsin. Masaüstü bu düzeni hatırlar, duvar kâğıdı da günün saatine göre değişir.</p>
-          <p class="ince"><strong>Krediler:</strong> Sürükleme <a href="https://interactjs.io/">Interact.js</a> (MIT). Görsel referans: <a href="https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/">512 Pixels, Aqua Screenshot Library</a> (Stephen Hackett). Simgeler ve arayüz bu site için CSS ve SVG ile yeniden çizildi. Proje kapakları ChatGPT ile üretildi, seçimi benim. Kod Claude ve ChatGPT/Codex ile geliştirildi. AI için isteğe bağlı anlamsal arama Transformers.js ve çok dilli MiniLM kullanır.</p>
+          <p class="ince"><strong>Krediler:</strong> Sürükleme <a href="https://interactjs.io/">Interact.js</a> (MIT). Görsel referans: <a href="https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/">512 Pixels, Aqua Screenshot Library</a> (Stephen Hackett). Simgeler ve arayüz bu site için CSS ve SVG ile yeniden çizildi. Proje kapakları ChatGPT ile üretildi, seçimi benim. Hava durumu verisi <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), konum adı <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; konum yalnızca istenirse kullanılır ve sunucuya kaydedilmez. Kod Claude ve ChatGPT/Codex ile geliştirildi. AI için isteğe bağlı anlamsal arama Transformers.js ve çok dilli MiniLM kullanır.</p>
         </div>
       </section>
     </div>
@@ -253,6 +287,7 @@
   <script src="assets/js/sarkilar.js"></script>
   <script src="assets/js/masaustu.js"></script>
   <script src="assets/js/sistem.js"></script>
+  <script src="assets/js/hava.js"></script>
   <script src="assets/js/ai.js"></script>
   <script src="assets/js/posta.js"></script>
 </body>

@@ -72,3 +72,32 @@ body.duz #w-renk {display:none!important}
   #w-ai .icerik,#w-posta .icerik {padding:12px}
   #ai-soru {font-size:16px}
 }
+
+/* ---- Hava durumu: sol üstte Aqua tarzı cam kutu ---- */
+.hava { position: absolute; left: 16px; top: 14px; width: 220px; z-index: 5; padding: 0 12px 10px; color: #12233f; touch-action: none;
+  background: linear-gradient(rgba(255,255,255,.82), rgba(225,236,250,.72)); border: 1px solid rgba(255,255,255,.85); border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(16,40,90,.35), 0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 #fff; backdrop-filter: blur(4px); }
+.hava[hidden] { display: none; }
+.hava-ust { display: flex; align-items: center; justify-content: space-between; margin: 0 -12px 6px; padding: 4px 10px; cursor: grab; border-radius: 13px 13px 0 0;
+  background: repeating-linear-gradient(rgba(255,255,255,.7) 0 1px, rgba(225,225,225,.55) 1px 2px); border-bottom: 1px solid rgba(16,40,90,.2); }
+.hava-ust h2 { margin: 0; font-size: 11px; font-weight: 700; color: #33465f; letter-spacing: .02em; }
+.hava-gizle { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 0; font-size: 12px; line-height: 16px; color: transparent; cursor: default;
+  background: radial-gradient(circle at 50% 75%, #ff8f88, #e0261c 70%); box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+.hava-gizle:hover, .hava-gizle:focus-visible { color: #5a0d08; }
+.hava-govde { display: flex; align-items: center; gap: 10px; }
+.hava-simge { width: 58px; height: 58px; flex: 0 0 58px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+.hava-derece { margin: 0; font-size: 34px; font-weight: 300; line-height: 1; }
+.hava-yer { margin: 2px 0 0; font-size: 12px; font-weight: 700; max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hava-durum { margin: 6px 0 8px; font-size: 11px; color: #3c4d66; }
+.hava-gunler { list-style: none; margin: 0 0 8px; padding: 6px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(16,40,90,.15); }
+.hava-gunler li { display: flex; flex-direction: column; align-items: center; font-size: 11px; gap: 1px; }
+.hava-gunler svg { width: 22px; height: 22px; }
+.hava-gunler small { color: #4d5d75; }
+.hava-alt { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.hava-konum { font-size: 11px; padding: 2px 10px; }
+.hava-alt a { font-size: 10px; color: #33465f; }
+body.duz .hava { display: none !important; }
+@media (max-width: 700px) {
+  .hava { position: relative !important; left: auto !important; top: auto !important; width: auto; margin: 0 12px 12px; z-index: 1; }
+  .hava-ust { cursor: default; }
+}
