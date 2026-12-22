@@ -11,10 +11,10 @@
   const ink = '#132d23', paper = '#fff6d6', orange = '#ff753c', ice = '#a8e8df';
   const pathKeys = new Set();
   const copy = {
-    ready: ['Korner senin', 'Hedefe basıp bırak. Beklemek için basılı tut.'],
-    corner: ['Ortanı aç', 'Sürükleyip bırak veya oklarla nişan alıp boşluğa bas.'],
+    ready: ['Korner senin', 'Hedefe bas, sürükle, bırak. Klavyede WASD ile nişan al, boşlukla vur.'],
+    corner: ['Ortanı aç', 'Acele etme, nişan alırken süre işlemez. Bırakınca ya da boşluğa basınca top gelir.'],
     flight: ['Top havada', 'Düşüş noktasını izle. Birazdan oraya koşacaksın.'],
-    review: ['Şimdi sıra forvette', 'WASD ile koşuya başla veya gideceğin yere dokun.'],
+    review: ['Şimdi sıra forvette', 'İlk adımınla birlikte geçmişteki sen de vurur. WASD ile koş veya gideceğin yere dokun.'],
     run: ['Ortana yetiş', 'WASD ile koş, boşlukla vur. Telefonda dokunarak koş.'],
     shot: ['Tek vuruş!', 'Top kaleye gidiyor.'],
     goal: ['Gooool!', 'Asist de senin, gol de.'],
@@ -97,8 +97,8 @@
         y: mix(corner.y, aim.y, p) + 22 * bend + 8 * u,
         z: p < 1 ? 57 * 4 * p * (1 - p) : 11 * Math.abs(Math.sin(2 * Math.PI * u)) * (1 - u) });
     }
-    record = { aim: { ...aim }, kick: time, arrival: time + flight, duration, samples };
-    tone(); setPhase('flight');
+    record = { aim: { ...aim }, kick: 0, arrival: flight, duration, samples }; // vuruş her zaman saatin 0 anı
+    tone(); setPhase('flight', true);
   }
 
   function ballAt(clock) {
@@ -115,7 +115,7 @@
     attempts++;
     runner = { ...spawn }; shot = null; target = null; moving = false;
     pathKeys.clear(); heldShotUntil = -1; dragging = null;
-    setPhase('run', true); tone(true); focus();
+    setPhase('run', true); tone(); focus(); // ilk adım ile geçmişteki vuruş aynı anda: önceden koşmak yok
   }
 
   function hittable(ball) {
@@ -202,8 +202,7 @@
 
   function update(dt) {
     if (!['corner','flight','run','shot'].includes(phase)) return;
-    const prevTime = time;
-    time += dt;
+    if (phase !== 'corner') time += dt; // KURAL: saat vuruşla başlar. Nişan alırken geçen süre koşuya eklenmez.
     let dx = 0, dy = 0;
     pathKeys.forEach(key => { dx += directions[key][0]; dy += directions[key][1]; });
     if (phase === 'corner') {
@@ -212,7 +211,6 @@
     } else if (phase === 'flight') {
       if (time >= record.kick + record.duration) setPhase('review');
     } else if (phase === 'run') {
-      if (prevTime < record.kick && time >= record.kick) tone();
       if (target) { dx = target.x - runner.x; dy = target.y - runner.y; }
       const len = Math.hypot(dx, dy);
       moving = len > 0.05;

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f6f4eb">
   <title>Arka Direğe! · Kendi ortana gol at</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23172d23'/%3E%3Cpath d='M12 48C18 20 36 14 52 15M36 11l16 4-7 14' fill='none' stroke='%23d6ef90' stroke-width='6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="game.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="game.js?v=3"></script>
 </head>
 <body>
   <header class="mast wrap">
@@ -29,7 +29,7 @@
         <div class="stage" aria-live="polite" aria-atomic="true">
           <span id="phase-label" class="phase">01 / KORNER</span>
           <h2 id="phase-title">Korner senin</h2>
-          <p id="instruction">Sahada hedefe bas, bekle ve bırak.</p>
+          <p id="instruction">Hedefe bas, sürükle, bırak.</p>
         </div>
         <div class="actions">
           <button id="action" class="primary" type="button" hidden><span id="action-label">Koşuya başla</span><span aria-hidden="true">→</span></button>
@@ -47,8 +47,8 @@
       </dl>
     </section>
     <section class="guide" id="controls-text" aria-label="Oyun kılavuzu">
-      <p><b>01 · Korner</b> Hedefe tıkla veya sürükleyip bırak. Basılı tuttuğun süre ikinci turda koşmak için kazandığın süredir. Klavyede oklarla nişan alıp boşlukla vurabilirsin.</p>
-      <p><b>02 · Koşu</b> Forvete geçince W, A, S, D ile koş. Telefonda koşmak istediğin yere dokun. Köşedeki oyuncu ortanı aynı anda tekrarlar.</p>
+      <p><b>01 · Korner</b> Hedefe tıkla veya sürükleyip bırak. Klavyede WASD ya da oklarla nişan alıp boşlukla vur. Nişan alırken süre işlemez: koşmak için elindeki tek süre, topun havada kaldığı süre.</p>
+      <p><b>02 · Koşu</b> Forvete geçince W, A, S, D ile koş. Telefonda koşmak istediğin yere dokun. İlk adımını attığın anda köşedeki geçmişin de vurur; ondan önce koşamazsın.</p>
       <p><b>03 · Şut</b> Top yaklaşınca boşluk tuşuna bas veya sahadaki şut düğmesine dokun. Dilersen aynı ortaya tekrar koş.</p>
     </section>
     <noscript>Oynamak için tarayıcında JavaScript’i etkinleştir.</noscript>
@@ -86,7 +86,7 @@
         set('now-time', seconds(time) + ' sn');
         set('kick-time', kickTime == null ? '—' : seconds(kickTime) + ' sn');
         set('arrival-time', arrivalTime == null ? '—' : seconds(arrivalTime) + ' sn');
-        const duration = Math.max(4, time || 0, arrivalTime || 0);
+        const duration = Math.max(2, time || 0, arrivalTime || 0);
         for (const [id, t] of [['now-marker', time || 0], ['kick-marker', kickTime], ['arrival-marker', arrivalTime]]) {
           const marker = byId(id);
           marker.hidden = t == null;
