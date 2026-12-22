@@ -24,6 +24,10 @@ The rule is in `rules.js`: `tireMatches()`, `advanceDrive()` and `getFrame()`. `
 
 Space pauses, `R` resets.
 
+## Test
+
+I had other people try it on 22 December 2026. They liked the new view from the driver's seat a lot.
+
 ## AI note
 
 - **ChatGPT:** wrote the first version of the project with me.

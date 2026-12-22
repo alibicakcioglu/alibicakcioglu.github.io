@@ -22,6 +22,10 @@ In the original, every key already has a musician. Here all twelve are asleep an
 4. On a phone, use the keys on the screen.
 5. Open **CODE** to change the settings live. Esc starts again.
 
+## Test
+
+I had other people try it on 22 December 2026. They found it easy to understand.
+
 ## AI note
 
 - **Claude (Anthropic), 22 December 2026:** wrote the code, this README and `notes.html`, based on the choices I made in our conversation.

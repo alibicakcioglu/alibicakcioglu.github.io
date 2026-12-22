@@ -24,6 +24,10 @@ The rule is in `rules.js`: `gestureOf()`, `slowNeeded()`, `step()`, `scare()`, `
 
 Arrow keys move the lantern (hold Shift to rush), Space blinks, `G` says good night, `R` resets.
 
+## Test
+
+I had other people try it on 22 December 2026. They liked it a lot.
+
 ## AI note
 
 - **ChatGPT:** wrote Cyber Flora with me, my first answer to this premise. It is still at [/cyber-flora/](https://alibicakcioglu.github.io/cyber-flora/).
