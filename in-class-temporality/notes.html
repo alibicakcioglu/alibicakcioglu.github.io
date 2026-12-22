@@ -1,21 +1,52 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arka Direğe! · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flow li{background:#fff;border:1px solid #cfccbf;border-radius:8px;padding:14px}.flow b{display:block;color:#8a4318}</style></head><body><main>
+<title>Arka Direğe! · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.scroll{overflow-x:auto}.scroll svg{min-width:720px;background:#fff}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}.num td,.num th{white-space:nowrap}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.k{display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:3px;vertical-align:-1px}</style></head><body><main>
 <p><a href="./">← Open the project</a> · <a href="../?in-class">In Class Assignments</a></p>
-<p class="p">NMED 3203 · In Class Assignment · Premise 04 · Temporality</p><h1>Arka Direğe!</h1><p class="lead">You take the corner, then play the striker who has to reach it. Your own past is your teammate.</p>
+<p class="p">NMED 3203 · In Class Assignment · Premise 04 · Temporality</p><h1>Arka Direğe!</h1>
+<p class="lead">You take the corner, then play the striker who has to reach it. Your own past is your teammate.</p>
+<figure><img src="screenshot.jpg" alt="A rainy pitch at night. The striker in orange runs to a ring on the ground. An ice-blue figure stands at the corner and the ball is in the air."><figcaption>Round two. Orange is me now. The ice-blue figure at the corner is me a moment ago, and the ball is still flying the way I sent it.</figcaption></figure>
 
-<h2>Present action and stored history</h2>
-<figure><div class="scroll"><svg viewBox="0 0 860 300" style="min-width:640px;background:#fff" role="img" aria-label="Timing diagram: while you aim the clock is stopped. The kick is second zero. In round two the recorded ball path replays from your first step, so the kick and the run start together."><g font-family="system-ui,sans-serif" font-size="17" fill="#1e2622"><text x="20" y="62" font-weight="700">Round 1</text><text x="20" y="84" font-size="15">you record</text><text x="20" y="152" font-weight="700">Round 2</text><text x="20" y="174" font-size="15">history replays</text><text x="20" y="232" font-weight="700">Round 2</text><text x="20" y="254" font-size="15">you act now</text>
-<g stroke-width="26"><path d="M160 66H330M160 156H330M160 236H330" stroke="#d9d5c5"/><path d="M330 66H720" stroke="#f0a27c"/><path d="M330 156H720" stroke="#f0a27c"/><path d="M330 236H720" stroke="#9fd3bd"/></g>
-<text x="172" y="72">aim</text><text x="346" y="72">ball flies (recorded)</text><text x="172" y="162">clock stopped</text><text x="346" y="162">same ball path</text><text x="172" y="242">you stand</text><text x="346" y="242">run to where the ball will land</text>
-<path d="M330 40V256M720 40V256" stroke="#1e2622" stroke-dasharray="5 5"/><text x="330" y="30" text-anchor="middle">0 s: kick = your first step</text><text x="720" y="30" text-anchor="middle">ball lands</text><path d="M330 92V136" stroke="#8a4318" stroke-width="3"/><path d="M323 128l7 11 7-11" fill="#8a4318"/><text x="732" y="242">shoot</text></g></svg></div><figcaption>The clock starts with the kick in both rounds. The only time you have in round two is the flight you chose in round one. The project page draws the same timeline live with your own times.</figcaption></figure>
-<h2>What changed after testing</h2><p>In the first version the clock already ran while I was aiming. People who tried it moved the target with W A S D first, and all that time became extra running time in round two. Reaching the ball was too easy. Now aiming costs no time, and the recorded kick happens together with your first step.</p>
-<h2>Try it</h2><p>Cross to a point close to the striker, then to the far post. The far cross stays in the air longer, but you also have further to run. What you decided earlier is all the time you get now.</p>
-<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>game.js</code></th><th>What it does</th><th>If you change it</th></tr>
-<tr><td><code>update()</code></td><td>The clock runs in every phase except while you aim</td><td>Remove the exception and waiting becomes running time again</td></tr>
-<tr><td><code>cross()</code></td><td>Stores the ball path in <code>record</code>; the kick is second 0</td><td>Without it there is no history to use</td></tr>
-<tr><td><code>replay()</code></td><td>Sets the clock back to 0 with your first step but keeps <code>record</code></td><td>Clearing <code>record</code> here would erase your past</td></tr>
-<tr><td><code>ballAt()</code></td><td>Reads the stored path at the present time</td><td>Adding a delay here would make history late</td></tr>
-<tr><td><code>hittable()</code></td><td>Checks that you and the ball meet in time and place</td><td>Raising <code>44</code> makes the shot easier</td></tr></table></div>
-<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Premise and brief: Interactive Media Applications lab., Mert Seven, PhD.</p>
+<h2>Present action, stored history, replay offset</h2>
+<figure><div class="scroll"><svg viewBox="0 0 900 432" role="img" aria-label="Timing diagram with three rounds. Round one: the clock is stopped while I aim, then the ball flies for 1.8 seconds and its path is stored. Round two: the stored path replays from my first step; my run takes 1.3 seconds and 0.5 seconds are left. After a goal the stored path starts 0.1 seconds before my first step, so only 0.4 seconds are left.">
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f7d3cb"/><rect width="4" height="8" fill="#c8402a"/></pattern></defs>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#1e2622">
+<g font-weight="700"><text x="20" y="84">Round 1</text><text x="20" y="180">Round 2</text><text x="20" y="318">After a goal</text></g>
+<g font-size="15" fill="#4b544f"><text x="20" y="104">I record</text><text x="20" y="200">the past replays,</text><text x="20" y="219">I act now</text><text x="20" y="338">the past starts</text><text x="20" y="357">0.1 s earlier</text></g>
+<rect x="170" y="72" width="90" height="32" rx="4" fill="#e4e0d2"/><text x="182" y="93">I aim</text>
+<rect x="260" y="72" width="540" height="32" rx="4" fill="#8fd6e6"/><text x="274" y="93">the ball flies for 1.8 s and its path is stored</text>
+<rect x="260" y="166" width="540" height="32" rx="4" fill="#8fd6e6"/><text x="274" y="187">stored history: the same path</text>
+<rect x="260" y="206" width="381" height="32" rx="4" fill="#f0a27c"/><text x="274" y="227">present action: my run, 1.3 s</text><rect x="641" y="206" width="159" height="32" rx="4" fill="#fff" stroke="#8a4318" stroke-dasharray="4 4"/><text x="653" y="227">0.5 s to spare</text>
+<rect x="230" y="302" width="30" height="32" fill="url(#h)"/><rect x="260" y="302" width="510" height="32" rx="4" fill="#8fd6e6"/><text x="274" y="323">stored history: the same path</text>
+<rect x="260" y="342" width="381" height="32" rx="4" fill="#f0a27c"/><text x="274" y="363">present action: the same run, 1.3 s</text><rect x="641" y="342" width="129" height="32" rx="4" fill="#fff" stroke="#8a4318" stroke-dasharray="4 4"/><text x="653" y="363">0.4 s to spare</text>
+<path d="M260 48V396M800 48V254" stroke="#1e2622" stroke-dasharray="5 5"/><path d="M770 284V396" stroke="#1e2622" stroke-dasharray="5 5"/>
+<g text-anchor="middle"><text x="260" y="36">0 s: the kick = my first step</text><text x="800" y="36">the ball lands</text><text x="770" y="416">it lands 0.1 s earlier</text><text x="253" y="291" fill="#a5301c" text-anchor="end">replay offset</text></g>
+</g></svg></div><figcaption>The clock is stopped while I aim, so the only time I get in round two is the flight I chose in round one. The two bars at the bottom of the game draw the same thing live, with your own times.</figcaption></figure>
+<div class="scroll"><table><tr><th></th><th>In the game</th><th>In <code>rules.js</code></th></tr>
+<tr><td><span class="k" style="background:#8fd6e6"></span>Stored history</td><td>The path of my cross. My past self at the corner is ice blue. From the second try my last run is there too, in violet.</td><td><code>record()</code> writes it once, <code>ballAt()</code> reads it</td></tr>
+<tr><td><span class="k" style="background:#f0a27c"></span>Present action</td><td>My run and my shot, in orange</td><td><code>advance()</code>, <code>strike()</code></td></tr>
+<tr><td><span class="k" style="background:repeating-linear-gradient(45deg,#c8402a 0 3px,#f7d3cb 3px 6px)"></span>Replay offset</td><td>0 s in round two. After each goal the past is 0.1 s further ahead of me, up to 0.4 s.</td><td><code>aheadOf()</code></td></tr></table></div>
+
+<h2>Same cross, same run, different offset</h2>
+<p>The cross stays in the air for 1.8 seconds and the run is the same straight run every time. Only the offset changes. The numbers come from running <code>rules.js</code> without the picture.</p>
+<div class="scroll"><table class="num"><tr><th>The past is ahead by</th><th>Time I have</th><th>My run takes</th><th>To spare</th></tr>
+<tr><td>0 s</td><td>1.8 s</td><td>1.3 s</td><td>0.5 s</td></tr><tr><td>0.1 s</td><td>1.7 s</td><td>1.3 s</td><td>0.4 s</td></tr><tr><td>0.2 s</td><td>1.6 s</td><td>1.3 s</td><td>0.3 s</td></tr><tr><td>0.3 s</td><td>1.5 s</td><td>1.3 s</td><td>0.2 s</td></tr><tr><td>0.4 s</td><td>1.4 s</td><td>1.3 s</td><td>0.1 s</td></tr></table></div>
+
+<h2>Seeing the past arrive</h2>
+<p>A large ring closes around the landing point, driven by the stored ball. When it meets the inner ring, the ball is there. So I can watch the ground while I run and still know how much time is left. The rain shows the clock too: it hangs in the air while time stands still and rises while time rewinds.</p>
+
+<h2>What changes when the past becomes part of the rule?</h2>
+<p>The target is no longer a place but a moment. Holding longer gives the ball more time in the air, but it gives the defender the same time. What I chose freely in round one is the limit I play against in round two.</p>
+
+<h2>What changed after testing</h2>
+<p>In the first version the clock already ran while I was aiming. People who tried it moved the target with W A S D first, and all that time became extra running time in round two. Reaching the ball was too easy. Now aiming costs no time, and the recorded kick happens together with the first step. I also wanted the game itself to look better, so the pitch, the players and the light were built again in 3D.</p>
+
+<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>rules.js</code></th><th>What it does</th><th>If you change it</th></tr>
+<tr><td><code>release()</code></td><td>The kick. The clock starts here, not while I aim</td><td>Start it in <code>hold()</code> and waiting becomes running time again</td></tr>
+<tr><td><code>record()</code></td><td>Stores the ball path with a time stamp on every sample</td><td>Without it there is no history to use</td></tr>
+<tr><td><code>ballAt()</code></td><td>Reads the stored path at the present time</td><td>Read it at <code>clock - 0.5</code> and the past arrives late</td></tr>
+<tr><td><code>begin()</code></td><td>My first step makes my past self kick</td><td>Without it neither of us moves. Past and present only run together</td></tr>
+<tr><td><code>aheadOf()</code></td><td>The replay offset after each goal</td><td><code>aheadStep: 0</code> and every try is the same</td></tr>
+<tr><td><code>strike()</code></td><td>Are the ball from the past and I in the same place at the same time?</td><td>Raise <code>reach</code> and the shot gets easier</td></tr></table></div>
+<p><code>main.js</code> reads the mouse, keys and fingers. <code>view.js</code>, <code>pitch.js</code> and <code>player.js</code> draw, <code>sound.js</code> makes the sound. None of them changes the rule.</p>
+<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Premise and brief: Interactive Media Applications lab., Mert Seven, PhD. three.js (MIT) and Space Grotesk (OFL) are in <code>licenses/</code>.</p>
 </main></body></html>
