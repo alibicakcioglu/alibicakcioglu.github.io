@@ -111,14 +111,14 @@ Hepsi `assets/js/sistem.js` başındaki `CONFIG` nesnesinde (hava durumu `hava.j
 
 ## Projeler
 
-Masaüstündeki **Projelerim** klasöründe ders ders duruyor.
+Masaüstündeki **Projelerim** klasöründe ders ders duruyor. Ders içi ödevlerin klasörü doğrudan https://alibicakcioglu.github.io/?in-class adresinde açılır.
 
 | Klasör | Proje | Adres |
 | --- | --- | --- |
 | NMED 3203 | The Guide (Assignment 1 · Agency × Reciprocity) | https://alibicakcioglu.github.io/premise-remix/ |
-| NMED 3203 | Cockpit Sequencer (Feedback) | https://alibicakcioglu.github.io/cockpit-feedback-remix/ |
-| NMED 3203 | Arka Direğe! (Temporality) | https://alibicakcioglu.github.io/arka-direge/ |
-| NMED 3203 | Cyber Flora (Dikkat ve aşırı yük) | https://alibicakcioglu.github.io/cyber-flora/ |
+| NMED 3203 · In Class Assignments | Cyber Flora (Reciprocity) | https://alibicakcioglu.github.io/in-class-reciprocity/ |
+| NMED 3203 · In Class Assignments | Cockpit Sequencer (Feedback) | https://alibicakcioglu.github.io/in-class-feedback/ |
+| NMED 3203 · In Class Assignments | Arka Direğe! (Temporality) | https://alibicakcioglu.github.io/in-class-temporality/ |
 | NMED 3201 | Research: X'te son dakika haberlerinin güvenilirliği | Sitede, Research belgesi |
 
 Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara verdiğim söz gereği bulgular sitede yer almaz.

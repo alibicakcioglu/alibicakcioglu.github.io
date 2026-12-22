@@ -33,17 +33,21 @@ const PROJELER = [
   { id: 'the-guide', baslik: 'The Guide', etiket: 'Ödev 1 · Agency × Reciprocity', etiketEn: 'Assignment 1 · Agency × Reciprocity',
     satir: 'Bir kurt seni ormandan çıkarmaya söz veriyor, ama kendi kapısı da var.', satirEn: 'A wolf promises to lead you out of the forest, but it has a door of its own.',
     kapak: 'assets/img/kapak-the-guide.jpg', alt: 'Kızıl zemin üzerinde turuncu gözlü bir kurt', altEn: 'A wolf with orange eyes on a red background', url: 'premise-remix/' },
-  { id: 'cockpit', baslik: 'Cockpit Sequencer', etiket: 'Feedback', etiketEn: 'Feedback',
-    satir: 'Zemin değişirken doğru lastiği tak; camdaki çatlaklar hatalarını hatırlar.', satirEn: 'Fit the right tyre as the ground changes; the cracks in the windscreen remember your mistakes.',
-    kapak: 'assets/img/kapak-cockpit.jpg', alt: 'Krem yarış şeritli kırmızı bir hot rod', altEn: 'A red hot rod with cream racing stripes', url: 'cockpit-feedback-remix/' },
-  { id: 'arka-direge', baslik: 'Arka Direğe!', etiket: 'Temporality', etiketEn: 'Temporality',
-    satir: 'Korneri sen kullan, ikinci turda kendi ortana gol at.', satirEn: 'Take the corner kick yourself, then score from your own cross in the second round.',
-    kapak: 'assets/img/kapak-arka-direge.jpg', alt: 'Kale direğine doğru kıvrılan bir futbol topu', altEn: 'A football curling toward the goalpost', url: 'arka-direge/' },
-  { id: 'cyber-flora', baslik: 'Cyber Flora', etiket: 'Dikkat ve aşırı yük', etiketEn: 'Attention and overload',
+  { id: 'cyber-flora', baslik: 'Cyber Flora', etiket: 'In Class · Reciprocity', etiketEn: 'In Class · Reciprocity',
     satir: 'Dikkatin bir devre kartını aşırı yükler; fazla bakarsan kilitlenir.', satirEn: 'Your attention overloads a circuit board; stare too long and it locks up.',
-    kapak: 'assets/img/kapak-cyber-flora.jpg', alt: 'Bir mikroçipten filizlenen iki yaprak', altEn: 'Two leaves sprouting from a microchip', url: 'cyber-flora/' },
+    kapak: 'assets/img/kapak-cyber-flora.jpg', alt: 'Bir mikroçipten filizlenen iki yaprak', altEn: 'Two leaves sprouting from a microchip', url: 'in-class-reciprocity/',
+    dersIci: true, kart: 'Reciprocity · Cyber Flora', ekran: 'in-class-reciprocity/screenshot.jpg', ekranAlt: 'Aşırı yüklenip kilitlenen kırmızı çip', ekranAltEn: 'A red chip locked by overload' },
+  { id: 'cockpit', baslik: 'Cockpit Sequencer', etiket: 'In Class · Feedback', etiketEn: 'In Class · Feedback',
+    satir: 'Zemin değişirken doğru lastiği tak; camdaki çatlaklar hatalarını hatırlar.', satirEn: 'Fit the right tyre as the ground changes; the cracks in the windscreen remember your mistakes.',
+    kapak: 'assets/img/kapak-cockpit.jpg', alt: 'Krem yarış şeritli kırmızı bir hot rod', altEn: 'A red hot rod with cream racing stripes', url: 'in-class-feedback/',
+    dersIci: true, kart: 'Feedback · Cockpit Sequencer', ekran: 'in-class-feedback/screenshot.jpg', ekranAlt: 'Çatlamış ön camdan ıslak yol', ekranAltEn: 'A wet road through a cracked windscreen' },
+  { id: 'arka-direge', baslik: 'Arka Direğe!', etiket: 'In Class · Temporality', etiketEn: 'In Class · Temporality',
+    satir: 'Korneri sen kullan, ikinci turda kendi ortana gol at.', satirEn: 'Take the corner kick yourself, then score from your own cross in the second round.',
+    kapak: 'assets/img/kapak-arka-direge.jpg', alt: 'Kale direğine doğru kıvrılan bir futbol topu', altEn: 'A football curling toward the goalpost', url: 'in-class-temporality/',
+    dersIci: true, kart: 'Temporality · Arka Direğe!', ekran: 'in-class-temporality/screenshot.jpg', ekranAlt: 'Forvet kendi ortasına koşuyor', ekranAltEn: 'The striker runs to his own cross' },
 ];
 /* ===== SUNUM: KLASÖRLER (Gezgin). tur: klasor (içine girilir), proje / belge (pencere açar). ad: Türkçe, en: İngilizce ===== */
+const projeOgesi = (p) => ({ tur: 'proje', hedef: 'proje-' + p.id, ad: p.baslik, kapak: p.kapak });
 const KLASORLER = {
   kok: { ad: 'Ali Eren HD', simge: 's-disk', ogeler: [
     { tur: 'klasor', hedef: 'projelerim', ad: 'Projelerim', en: 'My Projects' },
@@ -55,7 +59,11 @@ const KLASORLER = {
     { tur: 'klasor', hedef: 'nmed3203', ad: 'NMED 3203 · Interactive Media Applications' },
     { tur: 'klasor', hedef: 'nmed3201', ad: 'NMED 3201 · İletişim Araştırma Yöntemleri', en: 'NMED 3201 · Communication Research Methods' },
   ] },
-  nmed3203: { ad: 'NMED 3203', ust: 'projelerim', ogeler: PROJELER.map((p) => ({ tur: 'proje', hedef: 'proje-' + p.id, ad: p.baslik, kapak: p.kapak })) },
+  nmed3203: { ad: 'NMED 3203', ust: 'projelerim', ogeler: [
+    { tur: 'klasor', hedef: 'dersici', ad: 'NMED 3203 · In Class Assignments' },
+    ...PROJELER.filter((p) => !p.dersIci).map(projeOgesi),
+  ] },
+  dersici: { ad: 'NMED 3203 · In Class Assignments', ust: 'nmed3203', ogeler: PROJELER.filter((p) => p.dersIci).map(projeOgesi) },
   nmed3201: { ad: 'NMED 3201', ust: 'projelerim', ogeler: [
     { tur: 'belge', hedef: 'research', ad: 'Research', kapak: 'assets/img/kapak-research.jpg' },
   ] },
@@ -132,8 +140,8 @@ PROJELER.forEach((p) => {
     <section class="pencere" id="w-proje-${p.id}" role="dialog" aria-labelledby="t-proje-${p.id}" data-uygulama="${p.baslik}" hidden>
       <header class="baslik-cubugu">${trafik}<h2 id="t-proje-${p.id}">${p.baslik}</h2></header>
       <div class="icerik metin">
-        <figure class="kapak"><img src="${p.kapak}" alt="${p.alt}" data-en-alt="${p.altEn}" loading="lazy"></figure>
-        <h3>${p.baslik}</h3>
+        <figure class="kapak"><img src="${p.ekran || p.kapak}" alt="${p.ekranAlt || p.alt}" data-en-alt="${p.ekranAltEn || p.altEn}" loading="lazy"></figure>
+        <h3>${p.kart || p.baslik}</h3>
         <p class="ince" data-en="NMED 3203 · ${p.etiketEn}">NMED 3203 · ${p.etiket}</p>
         <p data-en="${p.satirEn}">${p.satir}</p>
         <p class="dugmeler"><button class="dugme varsayilan" data-komut="calistir" data-url="${p.url}" data-en="Run">Çalıştır</button>
@@ -613,6 +621,7 @@ addEventListener('resize', () => {                                 // ekran değ
     yerlestir(p, sinirla(kayit && kayit.w >= 300 && kayit.h >= 150 && !p.querySelector('.calisma') ? kayit : pencereOlcusu(p)));
   });
 });
+$('#w-proje-' + PROJELER.find((p) => p.dersIci).id).insertAdjacentHTML('beforebegin', '<h2 class="duz-baslik">NMED 3203 · In Class Assignments</h2>');
 if (new URLSearchParams(location.search).has('duz')) duzSayfa(true);
 
 const geriYuklenecek = Object.entries(durum.pencereler).filter(([, k]) => k.acik).sort((a, b) => (a[1].z || 0) - (b[1].z || 0));
@@ -634,6 +643,7 @@ function karsila() {
   if (duzMu()) return;
   if (!masaustu.clientWidth || !masaustu.clientHeight) return setTimeout(karsila, 300);
   simgeleriDiz();
+  if (new URLSearchParams(location.search).has('in-class')) { pencereAc('finder:dersici'); const s = $('#finder-sutunlar'); s.scrollLeft = s.scrollWidth; return; }   // ?in-class: ders içi ödev klasörünü doğrudan açar
   pencereAc('hosgeldin');
 }
 setTimeout(karsila, CONFIG.karsilamaGecikmesi);

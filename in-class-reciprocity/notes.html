@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Flora · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flow li{background:#fff;border:1px solid #cfccbf;border-radius:8px;padding:14px}.flow b{display:block;color:#8a4318}</style></head><body><main>
+<p><a href="./">← Open the project</a> · <a href="../?in-class">In Class Assignments</a></p>
+<p class="p">NMED 3203 · In Class Assignment · Premise 02 · Reciprocity</p><h1>Cyber Flora</h1><p class="lead">You give a chip attention and it answers. Give it too much and it holds on to you: for four seconds the machine decides, not you.</p>
+
+<h2>The response state: thermal lockout</h2>
+<ol class="flow"><li><b>1 · Your turn</b>Hover, focus or press a chip. Its load rises.</li><li><b>2 · Entry rule</b>Load reaches 100% (3 seconds from empty) in Overload Trap mode.</li><li><b>3 · Its answer</b>The chip turns red and holds your cursor and focus for 4 seconds.</li><li><b>4 · Next turn</b>It lets go, turns grey and empties. Leave it and come back to start again, or press Esc to be released early.</li></ol>
+<p>If you leave before 100%, the chip keeps the load and cools slowly (a full load takes 6 seconds). Coming back early continues from what is left, so the chip’s answer depends on what you did before.</p>
+<h2>Compare the two modes</h2><div class="scroll"><table><tr><th>Mode</th><th>What the chip does with your attention</th></tr><tr><td>Infinite Capacity</td><td>It glows. It never holds you.</td></tr><tr><td>Overload Trap</td><td>It counts your attention and answers with the lockout.</td></tr></table></div>
+<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>engine.mjs</code></th><th>What it does</th><th>If you change it</th></tr>
+<tr><td><code>ABSORPTION_MS = 3000</code></td><td>Time to fill an empty chip</td><td>Smaller: it traps you sooner</td></tr>
+<tr><td><code>LOCK_MS = 4000</code></td><td>How long it holds you</td><td>Larger: the machine’s turn lasts longer</td></tr>
+<tr><td><code>FADE_MS = 6000</code></td><td>Cooling time while you are away</td><td>Larger: it remembers you for longer</td></tr>
+<tr><td><code>tick()</code></td><td>Entry rule: checks the load and starts the lock</td><td>Without this check there is no lockout</td></tr>
+<tr><td><code>_release()</code></td><td>Ends the lock and empties the chip</td><td>Decides what the next turn starts from</td></tr></table></div>
+<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Premise and brief: Interactive Media Applications lab., Mert Seven, PhD.</p>
+</main></body></html>

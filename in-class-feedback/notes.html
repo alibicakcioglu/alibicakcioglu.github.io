@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cockpit Sequencer · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flow li{background:#fff;border:1px solid #cfccbf;border-radius:8px;padding:14px}.flow b{display:block;color:#8a4318}</style></head><body><main>
+<p><a href="./">← Open the project</a> · <a href="../?in-class">In Class Assignments</a></p>
+<p class="p">NMED 3203 · In Class Assignment · Premise 03 · Feedback</p><h1>Cockpit Sequencer</h1><p class="lead">A car hides one thing from you: how long it has been driving on the wrong tyre. The windscreen makes that readable.</p>
+
+<h2>Before and after</h2><p>Both pictures show the same moment: 5 seconds of total mismatch, Slick tyres on a wet road. For the first picture only the feedback was switched off; the rule keeps counting.</p>
+<div class="two"><figure><img src="before.jpg" alt="Clear windscreen over a wet road"><figcaption><b>Before.</b> You can infer: the road is wet. You cannot infer: that the tyre is wrong, or that half of the 10-second limit is used.</figcaption></figure>
+<figure><img src="after.jpg" alt="Windscreen with cracks, dirt, spray and blur over the same wet road"><figcaption><b>After.</b> <b>Spray and blur:</b> the tyre is wrong right now. <b>Dirt and cracks:</b> how much damage has built up.</figcaption></figure></div>
+<div class="scroll"><table><tr><th>Signal</th><th>What a driver can infer</th><th>When it goes away</th></tr><tr><td>Spray, smoke, dust, stones</td><td>This tyre does not match this road</td><td>As soon as the right tyre is on</td></tr><tr><td>Chips and cracks</td><td>Total time spent on the wrong tyre</td><td>Only with Reset</td></tr><tr><td>Warning lamp</td><td>Which surface comes next</td><td>At the boundary</td></tr></table></div>
+<h2>Immediate or gradual</h2><p>In condition A the hazard starts at full strength. In B it grows over 1.5 seconds, so a wrong tyre is harder to notice at first. The damage count is the same in both.</p>
+<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>script.js</code></th><th>What it does</th><th>If you change it</th></tr>
+<tr><td><code>tireMatches()</code></td><td>Compares the tyre with the road</td><td>Decides what counts as wrong</td></tr>
+<tr><td><code>advanceDrive()</code></td><td>Adds mismatch time to <code>damageUs</code></td><td>This is the hidden state</td></tr>
+<tr><td><code>getFrame()</code></td><td>Turns that state into <code>intensity</code> and <code>stage</code></td><td>This is the feedback; at zero you get the “before” picture</td></tr>
+<tr><td><code>damageStages: [1, 4, 8]</code></td><td>Seconds at which the glass gets worse</td><td>Smaller: earlier warning</td></tr>
+<tr><td><code>rampSeconds: 1.5</code></td><td>Build-up time in condition B</td><td>Larger: the problem stays hidden longer</td></tr></table></div>
+<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Premise and brief: Interactive Media Applications lab., Mert Seven, PhD.</p>
+</main></body></html>
