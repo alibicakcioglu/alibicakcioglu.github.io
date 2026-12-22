@@ -24,7 +24,7 @@ In the original, every key already has a musician. Here all twelve are asleep an
 
 ## Test
 
-I had other people try it on 22 December 2026. They found it easy to understand.
+I had other people try it on 22 December 2026. They found it easy to understand. They said it is easier when you can press the keys, so a letter can be given from the keyboard: press it, then click the musician it should wake.
 
 ## AI note
 

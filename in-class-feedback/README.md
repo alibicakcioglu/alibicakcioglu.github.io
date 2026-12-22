@@ -26,7 +26,7 @@ Space pauses, `R` resets.
 
 ## Test
 
-I had other people try it on 22 December 2026. They liked the new view from the driver's seat a lot.
+I had other people try it on 22 December 2026. They said two things: it was not clear which weather stood for what, and they wanted to change tyres with keys. In this version every tyre button names its ground (Rain is for wet road, Off-road for sand), the amber lamp names the ground that comes next, and keys `1`–`4` change the tyre. They liked the new view from the driver's seat a lot.
 
 ## AI note
 
