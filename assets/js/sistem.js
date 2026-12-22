@@ -44,7 +44,7 @@ const PROJELER = [
   { id: 'cockpit', baslik: 'Cockpit Sequencer', etiket: 'In Class · Feedback', etiketEn: 'In Class · Feedback',
     satir: 'Zemin değişirken doğru lastiği tak; camdaki çatlaklar hatalarını hatırlar.', satirEn: 'Fit the right tyre as the ground changes; the cracks in the windscreen remember your mistakes.',
     kapak: 'assets/img/kapak-cockpit.jpg', alt: 'Krem yarış şeritli kırmızı bir hot rod', altEn: 'A red hot rod with cream racing stripes', url: 'in-class-feedback/',
-    dersIci: true, kart: 'Feedback · Cockpit Sequencer', ekran: 'in-class-feedback/screenshot.jpg', ekranAlt: 'Çatlamış ön camdan ıslak yol', ekranAltEn: 'A wet road through a cracked windscreen' },
+    dersIci: true, kart: 'Feedback · Cockpit Sequencer', ekran: 'in-class-feedback/screenshot.jpg', ekranAlt: 'Kırmızı hot rod’un içinden gece yolu; yanlış lastik kıvılcım çıkarıyor', ekranAltEn: 'A night road from inside a red hot rod; the wrong tyre throws sparks' },
   { id: 'arka-direge', baslik: 'Arka Direğe!', etiket: 'In Class · Temporality', etiketEn: 'In Class · Temporality',
     satir: 'Korneri sen kullan, ikinci turda kendi ortana gol at.', satirEn: 'Take the corner kick yourself, then score from your own cross in the second round.',
     kapak: 'assets/img/kapak-arka-direge.jpg', alt: 'Kale direğine doğru kıvrılan bir futbol topu', altEn: 'A football curling toward the goalpost', url: 'in-class-temporality/',
