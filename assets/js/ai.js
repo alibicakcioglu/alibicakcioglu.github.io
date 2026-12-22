@@ -53,6 +53,7 @@
     'arka-direge':['Futbolla ilgili ne yaptı?', 'Futbol', 'Korner oyunu hangisi?', 'Futbol topu', 'Arka Direğe nasıl oynanır?', 'Football game', 'How do you play Arka Direğe?'],
     cockpit:['Yarış', 'Araba lastik oyunu', 'Cockpit Sequencer nasıl oynanır?', 'Feedback projesi hangisi?', 'Race car game', 'How do you play Cockpit Sequencer?'],
     'the-guide':['Orman hikâyesi', 'Kurtlu oyunu aç', 'The Guide ne anlatıyor?', 'Hikâyeli bir oyun', 'Premise remix ilk ödev nedir?', 'Wolf game', 'What is The Guide about?'],
+    'wake-the-band':['Müzik oyunu', 'Orkestra', 'Agency ödevi hangisi?', 'Wake the Band nasıl oynanır?', 'Music game', 'How do you play Wake the Band?'],
     'cyber-flora':['Devre kartı deneyi', 'Dikkat ve aşırı yük', 'Cyber Flora nasıl çalışır?', 'Bitki çip projesi', 'Circuit game', 'How does Cyber Flora work?']
   };
   PROJELER.forEach((p) => cards.push({id:p.id, app:'proje-'+p.id,

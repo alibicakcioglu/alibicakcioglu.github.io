@@ -1,0 +1,39 @@
+/* Wake the Band: lab arayüzüne eklenen tuş takımı */
+.tabs a { display: flex; align-items: center; padding: 7px 14px; color: var(--fg); font: 700 13px 'Silkscreen', monospace; text-decoration: none; }
+.pads { position: fixed; z-index: 11; left: 50%; bottom: 92px; translate: -50% 0; width: min(980px, calc(100vw - 24px)); }
+#ask { width: fit-content; max-width: 100%; margin: 0 auto 8px; padding: 4px 16px 6px; background: var(--fg); color: var(--bg); border-radius: 99px; font: 20px/1.2 'Pixelify Sans', monospace; text-align: center; }
+.pad-row { display: flex; gap: 12px; align-items: center; justify-content: center; }
+#padKeys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+#padKeys button { width: 54px; height: 56px; padding: 4px 2px; border: 2px solid var(--fg); border-bottom-width: 6px; border-radius: 10px; background: var(--bg); color: var(--fg); cursor: pointer; touch-action: manipulation; display: grid; align-content: center; justify-items: center; font-family: 'Pixelify Sans', monospace; }
+#padKeys b { font: 700 18px/1 'Silkscreen', monospace; }
+#padKeys span { min-height: 14px; font-size: 14px; line-height: 14px; }
+#padKeys button:not(.has) { border-style: dashed; border-bottom-style: solid; }
+#padKeys .has { background: color-mix(in srgb, var(--fam) 45%, var(--bg)); }
+#padKeys .armed { background: var(--accent); color: #0e0f10; }
+#padKeys .wait { animation: ask 0.8s infinite alternate; }
+#padKeys .down { transform: translateY(3px); border-bottom-width: 3px; }
+#whoBtn { padding: 10px 14px; white-space: nowrap; }
+.tag.zz { background: none; border: 0; box-shadow: none; color: var(--mute); font-size: 17px; }
+#padKeys button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@keyframes ask { to { background: color-mix(in srgb, var(--accent) 40%, var(--bg)); } }
+@media (prefers-reduced-motion: reduce) { #padKeys .wait { animation: none; } }
+body:not([data-tab="play"]) .pads { display: none !important; }
+/* alt satır: solda girdi → kural → durum → çıktı, sağda kontroller */
+.anat { bottom: 14px !important; max-width: calc(100vw - 190px) !important; }
+.anat div { flex: 0 1 auto !important; }
+.bottom-dock { left: auto !important; right: 18px !important; translate: none !important; display: block !important; }
+.bottom-dock .caption { display: none !important; }
+.controls-popover { left: auto !important; right: 0; translate: none !important; }
+@media (max-width: 900px) {
+  .pads { bottom: 62px; }
+  .pad-row { flex-direction: column; gap: 8px; }
+  #padKeys { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; max-width: 460px; }
+  #padKeys button { width: 100%; height: 50px; }
+  #whoBtn { padding: 8px 14px; }
+  #ask { font-size: 18px; }
+}
+@media (max-width: 600px) {
+  .pause-tools label { display: none; }
+  .game-toolbar { max-height: none; }
+  .bar small { display: none; }
+}

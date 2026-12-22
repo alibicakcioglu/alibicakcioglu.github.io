@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wake the Band · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flow li{background:#fff;border:1px solid #cfccbf;border-radius:8px;padding:14px}.flow b{display:block;color:#8a4318}</style></head><body><main>
+<p><a href="./">← Open the project</a> · <a href="../?in-class">In Class Assignments</a></p>
+<p class="p">NMED 3203 · In Class Assignment · Premise 01 · Agency</p><h1>Wake the Band</h1>
+<p class="lead">In Key Orchestra the system decides which key plays which musician. Here you decide. Until you do, everyone sleeps.</p>
+<h2>Input → rule → response</h2>
+<ol class="flow"><li><b>Input</b>Press a key, then click a musician. Or click first and press after.</li><li><b>Rule</b>That key now belongs to the musician you chose.</li><li><b>Response</b>The musician wakes up, shows your letter and plays. The same key plays them from now on.</li></ol>
+<figure><img src="screenshot.jpg" alt="Five of twelve musicians awake with the letters B, D, R, M and Q"><figcaption>Five musicians are awake because the player gave them a key. Seven are asleep because nobody chose them.</figcaption></figure>
+<h2>Who decides?</h2><p>Press Space, or the button next to the keys, to compare. The key stays the same; only the person who made the rule changes.</p>
+<div class="scroll"><table><tr><th>Mode</th><th>Who made the rule</th><th>What the player controls</th></tr><tr><td>You decide</td><td>The player, while playing</td><td>Which key wakes whom, and when to play</td></tr><tr><td>System decides</td><td>The designer, in advance</td><td>Only when to play</td></tr></table></div>
+<h2>What the new rule makes possible</h2><p>I can play by name: <b>do</b> on D, <b>re</b> on R, <b>mi</b> on M and <b>boom</b> on B. With the system’s keys this is impossible, because <b>do</b> is stuck on F.</p>
+<h2>What the system still decides</h2><p>Which twelve sounds exist, and that one key wakes one musician.</p>
+<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>script.js</code></th><th>What it does</th><th>If you change it</th></tr>
+<tr><td><code>ruleFor(key)</code></td><td>Finds who answers a key</td><td>Reading <code>m.fixed</code> instead of <code>m.mine</code> gives control back to the system</td></tr>
+<tr><td><code>give(key, m)</code></td><td>Writes the player’s choice: <code>m.mine = key</code></td><td>Without this line nobody ever wakes up</td></tr>
+<tr><td><code>who: 'me'</code></td><td>Who hands out the keys</td><td><code>'system'</code>: everyone is awake, nothing can be chosen</td></tr>
+<tr><td><code>perKey: 1</code></td><td>How many musicians one key can wake</td><td>3: one key can play a chord you chose</td></tr>
+<tr><td><code>CAST</code></td><td>The twelve musicians and their notes</td><td>New sounds, but still the designer’s choice</td></tr></table></div>
+<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Built on Key Orchestra. Characters, stage and engine: Interactive Media Applications lab., Mert Seven, PhD. three.js (MIT) and fonts (OFL) are in <code>licenses/</code>.</p>
+</main></body></html>
