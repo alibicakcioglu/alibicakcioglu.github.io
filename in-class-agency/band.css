@@ -1,7 +1,7 @@
 /* Wake the Band: lab arayüzüne eklenen tuş takımı */
 .tabs a { display: flex; align-items: center; padding: 7px 14px; color: var(--fg); font: 700 13px 'Silkscreen', monospace; text-decoration: none; }
 .pads { position: fixed; z-index: 11; left: 50%; bottom: 92px; translate: -50% 0; width: min(980px, calc(100vw - 24px)); }
-#ask { width: fit-content; max-width: 100%; margin: 0 auto 8px; padding: 4px 16px 6px; background: var(--fg); color: var(--bg); border-radius: 99px; font: 20px/1.2 'Pixelify Sans', monospace; text-align: center; }
+#ask { width: fit-content; max-width: 100%; margin: 0 auto 8px; padding: 4px 16px 6px; background: var(--fg); color: var(--bg); border-radius: 99px; font: 20px/1.2 'Pixelify Sans', monospace; text-align: center; font-variant-ligatures: none; }
 .pad-row { display: flex; gap: 12px; align-items: center; justify-content: center; }
 #padKeys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 #padKeys button { width: 54px; height: 56px; padding: 4px 2px; border: 2px solid var(--fg); border-bottom-width: 6px; border-radius: 10px; background: var(--bg); color: var(--fg); cursor: pointer; touch-action: manipulation; display: grid; align-content: center; justify-items: center; font-family: 'Pixelify Sans', monospace; }
@@ -37,3 +37,5 @@ body:not([data-tab="play"]) .pads { display: none !important; }
   .game-toolbar { max-height: none; }
   .bar small { display: none; }
 }
+/* başlangıç kartı açıkken yönerge satırı düğmenin üstüne binmesin */
+body:not(.playing) #ask { visibility: hidden; }

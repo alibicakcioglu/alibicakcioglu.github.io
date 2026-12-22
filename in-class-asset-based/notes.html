@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Island Derby · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flow li{background:#fff;border:1px solid #cfccbf;border-radius:8px;padding:14px}.flow b{display:block;color:#8a4318}</style></head><body><main>
+<p><a href="./">← Open the project</a> · <a href="../?in-class">In Class Assignments</a></p>
+<p class="p">NMED 3203 · In Class Assignment · Asset Based · Premise 07 Emergence</p><h1>Island Derby</h1>
+<p class="lead">Ten islanders play football. I never wrote a formation or a passing plan. I only wrote what one player does.</p>
+<p><b>Design decision:</b> the participant cannot move anyone; they can only change the rule all players share.</p>
+<h2>Same players, one rule changed</h2>
+<div class="two"><figure><img src="everyone.jpg" alt="All players crowded around the ball"><figcaption><b>Everyone runs to the ball.</b> A crowd appears and the ball gets stuck in it.</figcaption></figure>
+<figure><img src="nearest.jpg" alt="Players spread over the pitch, connected by lines"><figcaption><b>Only the nearest one runs.</b> The others keep their distance, so triangles and passes appear.</figcaption></figure></div>
+<h2>Three matches with each rule</h2><p>I ran the rules three times for three minutes each, from random starting positions, with personal space at 1.0.</p>
+<div class="scroll"><table><tr><th>Rule</th><th>Passes</th><th>Goals</th><th>Teammates apart</th></tr><tr><td>Everyone runs</td><td>49 · 1 · 3</td><td>1 · 1 · 0</td><td>0.36 · 0.40 · 0.40</td></tr><tr><td>The nearest one runs</td><td>100 · 88 · 94</td><td>8 · 7 · 8</td><td>1.21 · 1.23 · 1.20</td></tr></table></div>
+<p>The scores change every time. The shape comes back every time. That is the emergent part.</p>
+<h2>What I did with the assets</h2><div class="scroll"><table><tr><th>From the lab</th><th>What it became</th></tr>
+<tr><td>Bear, Fox, Baker, Clown, Bee, Snowman, Frog, Captain, Box Bot, Snowy Owl</td><td>Two teams. I edited their recipes: striped shirt, scarf in the team colour, nothing in the hands. Goalkeepers wear checks.</td></tr>
+<tr><td>Lighthouse, Beach, Town Square</td><td>Parts of three places on one new island: the lighthouse, the umbrella and chair, the lamps and flags</td></tr>
+<tr><td>Keeper, Crowned, Old Moon, Mushroom, Yarn Cat, Librarian</td><td>The crowd. They jump when someone scores.</td></tr>
+<tr><td>New, made for this piece</td><td>The pitch, goals, ball and all the rules of play</td></tr></table></div>
+<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>rules.js</code></th><th>What it does</th><th>If you change it</th></tr>
+<tr><td><code>runsToBall(p)</code></td><td>Asks one player: should I run?</td><td>Always <code>true</code>: everyone crowds the ball</td></tr>
+<tr><td><code>keepSpace()</code></td><td>Moves a player away from a teammate closer than <code>D.space</code></td><td>0: teammates bunch up. 2: they spread to the edges</td></tr>
+<tr><td><code>stayUseful()</code></td><td>Keeps the others within reach of the ball</td><td>Without it they drift away from play</td></tr>
+<tr><td><code>touch(p)</code></td><td>Shoot if close, pass if someone is free, else dribble</td><td>Remove passing and only solo runs remain</td></tr></table></div>
+<p>The squads and the island are in <code>island.js</code>.</p>
+<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Characters, places and engine: Interactive Media Applications lab., Mert Seven, PhD. three.js (MIT) and fonts (OFL) are in <code>licenses/</code>.</p>
+</main></body></html>

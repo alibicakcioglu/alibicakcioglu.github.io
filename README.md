@@ -120,6 +120,7 @@ Masaüstündeki **Projelerim** klasöründe ders ders duruyor. Ders içi ödevle
 | NMED 3203 · In Class Assignments | Cyber Flora (Reciprocity) | https://alibicakcioglu.github.io/in-class-reciprocity/ |
 | NMED 3203 · In Class Assignments | Cockpit Sequencer (Feedback) | https://alibicakcioglu.github.io/in-class-feedback/ |
 | NMED 3203 · In Class Assignments | Arka Direğe! (Temporality) | https://alibicakcioglu.github.io/in-class-temporality/ |
+| NMED 3203 · In Class Assignments | Island Derby (Asset Based · Emergence) | https://alibicakcioglu.github.io/in-class-asset-based/ |
 | NMED 3201 | Research: X'te son dakika haberlerinin güvenilirliği | Sitede, Research belgesi |
 
 Research, NMED 3201 dersindeki anket çalışmamı özetler. Katılımcılara verdiğim söz gereği bulgular sitede yer almaz.

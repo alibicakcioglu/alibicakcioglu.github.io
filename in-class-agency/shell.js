@@ -180,6 +180,7 @@ function createGameShell(THREE, env) {
     document.body.dataset.tab = next;
     env.shift(next === 'code' ? 1.2 : next === 'notes' ? -1.3 : 0);
     updatePause();
+    if (next === 'code') syncCode(); // ekrandan değişen ayar CODE'da da güncel görünsün
     if (next !== 'play') {
       const panel = $(next === 'code' ? 'codeWin' : 'notesWin'); panel.tabIndex = -1; panel.focus({ preventScroll: true });
     } else if (previous !== 'play') env.out.focus({ preventScroll: true });

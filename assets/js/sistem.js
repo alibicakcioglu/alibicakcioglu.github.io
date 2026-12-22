@@ -49,6 +49,10 @@ const PROJELER = [
     satir: 'Korneri sen kullan, ikinci turda kendi ortana gol at.', satirEn: 'Take the corner kick yourself, then score from your own cross in the second round.',
     kapak: 'assets/img/kapak-arka-direge.jpg', alt: 'Kale direğine doğru kıvrılan bir futbol topu', altEn: 'A football curling toward the goalpost', url: 'in-class-temporality/',
     dersIci: true, kart: 'Temporality · Arka Direğe!', ekran: 'in-class-temporality/screenshot.jpg', ekranAlt: 'Forvet kendi ortasına koşuyor', ekranAltEn: 'The striker runs to his own cross' },
+  { id: 'island-derby', baslik: 'Island Derby', etiket: 'In Class · Asset Based · Emergence', etiketEn: 'In Class · Asset Based · Emergence',
+    satir: 'On ada sakini kendi kendine maç yapıyor. Sen sadece uydukları kuralı değiştiriyorsun.', satirEn: 'Ten islanders play football by themselves. You only change the rule they share.',
+    kapak: 'assets/img/kapak-island-derby.jpg', alt: 'Kırmızı ve mavi formalı ada sakinleri sahada', altEn: 'Islanders in red and blue shirts on a pitch', url: 'in-class-asset-based/',
+    dersIci: true, kart: 'Asset Based · Island Derby', ekran: 'in-class-asset-based/screenshot.jpg', ekranAlt: 'Takım arkadaşlarını birleştiren çizgilerle ada maçı', ekranAltEn: 'The island match with lines between teammates' },
 ];
 /* ===== SUNUM: KLASÖRLER (Gezgin). tur: klasor (içine girilir), proje / belge (pencere açar). ad: Türkçe, en: İngilizce ===== */
 const projeOgesi = (p) => ({ tur: 'proje', hedef: 'proje-' + p.id, ad: p.baslik, kapak: p.kapak });
