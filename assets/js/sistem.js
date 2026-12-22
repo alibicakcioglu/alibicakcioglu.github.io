@@ -760,7 +760,7 @@ takmalariCiz();
 masaustuKur();
 
 /* ===== SUNUM: MÜZİK (2000'ler Türkçe pop, YouTube üzerinden çalar; şarkı listesi sarkilar.js'te) ===== */
-const MUZIK = { liste: window.SARKILAR || [], sira: durum.muzik?.sira ?? null, oynatici: null, caliyor: false, lcdYenile: null };
+const MUZIK = { liste: window.SARKILAR || [], sira: durum.muzik?.sira ?? null, oynatici: null, caliyor: false, lcdYenile: null, hal: null, istek: 0, hata: 0 };
 const sureYaz = (sn) => { sn = Math.max(0, Math.floor(sn || 0)); return Math.floor(sn / 60) + ':' + String(sn % 60).padStart(2, '0'); };
 function muzikListele(filtre = '') {
   const f = filtre.toLocaleLowerCase('tr-TR');
@@ -775,6 +775,14 @@ function muzikDurumYaz() {
 }
 function lcdYaz(ad, sanatci) { $('#lcd-ad').textContent = ad; $('#lcd-sanatci').textContent = sanatci; }
 function lcdGoster(yaz) { MUZIK.lcdYenile = yaz; yaz(); }             // dil değişince ekrandaki yazı yeniden yazılır
+const MUZIK_HALI = {                                                 // şarkı başlamadan önce ekranda ne yazar
+  reklam: ['Önce reklam var, “Geç”e bas', 'Ad first, press “Skip”'],
+  bekliyor: ['Başlatmak için videoya bas', 'Press the video to start'],
+};
+function muzikHali(hal) {                                            // reklam sürerken video büyür, "Geç" düğmesi görünür
+  if (MUZIK.hal === hal) return;
+  MUZIK.hal = hal; $('#w-muzik').classList.toggle('reklamda', hal === 'reklam'); MUZIK.lcdYenile?.();
+}
 function youtubeYukle(sonra) {
   if (window.YT && window.YT.Player) return sonra();
   const onceki = window.onYouTubeIframeAPIReady;
@@ -786,7 +794,8 @@ function sarkiCal(i) {
   if (!s) return;
   MUZIK.sira = i; durum.muzik.sira = i; kaydet();
   $$('#muzik-satirlar tr').forEach((tr) => { const bu = +tr.dataset.i === i; tr.classList.toggle('secili', bu); tr.classList.toggle('caliyor', bu); });
-  lcdGoster(() => lcdYaz(s.ad, s.sanatci));
+  MUZIK.istek = Date.now(); muzikHali(null);
+  lcdGoster(() => lcdYaz(s.ad, MUZIK.hal ? dilSec(...MUZIK_HALI[MUZIK.hal]) : s.sanatci));
   if (!s.yt) {
     $('#muzik-video').innerHTML = `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.sanatci + ' ' + s.ad)}" target="_blank" rel="noopener" style="color:#9cf">${dilSec('YouTube’da ara ↗', 'Search on YouTube ↗')}</a>`;
     MUZIK.oynatici = null;
@@ -796,12 +805,16 @@ function sarkiCal(i) {
     if (MUZIK.oynatici && MUZIK.oynatici.loadVideoById) return MUZIK.oynatici.loadVideoById(s.yt);
     $('#muzik-video').innerHTML = '<div id="muzik-yt"></div>';
     MUZIK.oynatici = new YT.Player('muzik-yt', {
-      host: 'https://www.youtube-nocookie.com', videoId: s.yt, width: 184, height: 104,
+      host: 'https://www.youtube-nocookie.com', videoId: s.yt, width: 236, height: 200,
       playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
       events: {
         onReady: (e) => e.target.setVolume(+$('#muzik-ses').value),
-        onStateChange: (e) => { MUZIK.caliyor = e.data === 1; $('[data-muzik="oynat"]').textContent = MUZIK.caliyor ? '❚❚' : '▶'; if (e.data === 0) sonrakiSarki(1); },
-        onError: () => { lcdGoster(() => lcdYaz(s.ad, dilSec('Bu video burada oynatılamıyor, sıradakine geçiliyor…', 'This video can’t play here, skipping to the next one…'))); setTimeout(() => sonrakiSarki(1), 1800); },
+        onStateChange: (e) => { MUZIK.caliyor = e.data === 1; $('[data-muzik="oynat"]').textContent = MUZIK.caliyor ? '❚❚' : '▶'; if (MUZIK.caliyor) { MUZIK.hata = 0; muzikHali(null); } if (e.data === 0) sonrakiSarki(1); },
+        onError: (e) => {
+          const ad = MUZIK.liste[MUZIK.sira]?.ad || s.ad; muzikHali(null);
+          if (e.data === 153 || ++MUZIK.hata > 4) return lcdGoster(() => lcdYaz(ad, dilSec('YouTube burada açılmıyor. Müzik sitenin kendi adresinde çalar.', 'YouTube does not open here. Music plays on the site’s own address.')));   // 153: sayfa bir önizlemenin ya da dosyanın içinde
+          lcdGoster(() => lcdYaz(ad, dilSec('Bu video burada oynatılamıyor, sıradakine geçiliyor…', 'This video can’t play here, skipping to the next one…'))); setTimeout(() => sonrakiSarki(1), 1800);
+        },
       },
     });
   });
@@ -834,7 +847,8 @@ $('#muzik-ses').addEventListener('input', (e) => { durum.muzik.ses = +e.target.v
 setInterval(() => {
   const o = MUZIK.oynatici;
   if (!o || !o.getCurrentTime) return;
-  const gecen = o.getCurrentTime(), toplam = o.getDuration() || 0;
+  let gecen = o.getCurrentTime() || 0; const toplam = o.getDuration() || 0;
+  if (o.getPlayerState?.() === -1) { muzikHali(gecen > .3 ? 'reklam' : Date.now() - MUZIK.istek > 5000 ? 'bekliyor' : MUZIK.hal); gecen = 0; }   // -1: şarkı daha başlamadı; süre yine de ilerliyorsa reklam oynuyor
   $('#lcd-gecen').textContent = sureYaz(gecen);
   $('#lcd-kalan').textContent = '-' + sureYaz(toplam - gecen);
   $('#lcd-cubuk').style.width = toplam ? (gecen / toplam * 100) + '%' : '0';

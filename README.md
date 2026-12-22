@@ -31,7 +31,7 @@ Wireframe ve prototip görselleri [`process/`](process/README.md) klasöründe.
 - **Saat kadranı:** Menü çubuğundaki saate tıklayınca açılır. Güneşi halkada çevirince duvar kâğıdı o saate gider, **Şimdiki saate dön** gerçek saate geri getirir.
 - **Duvar kâğıdı** canlıdır: yavaşça akar, tıklanan yerde ve sürüklenen pencerenin arkasında halkalanır. Bir proje çalışırken durur.
 - **Görünüm → Masaüstü Rengi** veya masaüstünde sağ tık hazır tonları, özel rengi ve saate göre değişen otomatik modu açar.
-- **Müzik** penceresi Spotify'daki bir 2000'ler Türkçe pop listesini YouTube üzerinden çalar.
+- **Müzik** penceresi Spotify'daki bir 2000'ler Türkçe pop listesini YouTube üzerinden çalar. YouTube şarkıdan önce reklam gösterirse video büyür, **Geç** düğmesi görünür olur.
 - Sol üstteki **Hava Durumu** varsayılan olarak İzmir'i gösterir. **Konumumu kullan** düğmesine basan ziyaretçinin kendi yerini gösterir.
 - **AI** penceresi Ali ve projeleri hakkındaki sorulara kısa yanıt verir, ilgili pencereyi açan bir bağlantı ekler. Sorular cihazdan çıkmaz.
 - **Düz sayfa** (alt bilgi, Görünüm menüsü veya `?duz`) bütün içeriği etkileşimsiz, alt alta gösterir. Telefonda (700 px altı) simgeler ızgaraya dizilir, pencereler tam ekran açılır. Hareket azaltma tercihinde animasyonlar kapanır.
