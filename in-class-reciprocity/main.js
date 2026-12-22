@@ -7,10 +7,11 @@ let talk = K.newTalk(), view = null, last = 0, slow = 0, frames = 0, shown = '',
 window.slowlight = { get talk() { return talk; }, get lamp() { return lamp; }, get view() { return view; }, advance: (dt) => advance(dt) };
 
 // ---- FENER: hedefi yumuşakça izler. Kuralın gördüğü tek şey bu hızdır. ----
-const lamp = { x: 0, y: -0.06, vx: 0, vy: 0, speed: 0 }, goal = { x: 0, y: -0.06 }, keys = new Set(); let guard = 0;
+const lamp = { x: 0, y: -0.06, vx: 0, vy: 0, speed: 0 }, goal = { x: 0, y: -0.06 }, keys = new Set(); let guard = 0, taps = [];
 function moveLamp(dt) {
   const kx = (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0), ky = (keys.has('ArrowUp') || keys.has('KeyW') ? 1 : 0) - (keys.has('ArrowDown') || keys.has('KeyS') ? 1 : 0);
-  if (kx || ky) { const v = keys.has('Shift') ? 3.6 : 0.42; Object.assign(goal, view.clampLamp(goal.x + kx * v * dt, goal.y + ky * v * dt)); }
+  taps = taps.filter((t) => clock - t < 0.75); // TUŞLAR: sakin basılı tutmak yavaş ışıktır; telaşla art arda basmak (0.75 saniyede 4 kez) acele sayılır
+  if (kx || ky) { const v = taps.length >= 4 ? 16 : 0.42; Object.assign(goal, view.clampLamp(goal.x + kx * v * dt, goal.y + ky * v * dt)); }
   guard = Math.max(0, guard - dt); const k = 15, most = guard > 0 ? 1.2 : 9; // pencereye yeni giren imleç feneri fırlatmasın
   for (let n = 0; n < 4; n++) { const h = dt / 4; lamp.vx += ((goal.x - lamp.x) * k * k - 2 * k * lamp.vx) * h; lamp.vy += ((goal.y - lamp.y) * k * k - 2 * k * lamp.vy) * h; const v = Math.hypot(lamp.vx, lamp.vy); if (v > most) { lamp.vx *= most / v; lamp.vy *= most / v; } lamp.x += lamp.vx * h; lamp.y += lamp.vy * h; }
   lamp.speed += (Math.hypot(lamp.vx, lamp.vy) - lamp.speed) * (1 - Math.exp(-dt * 11));
@@ -28,12 +29,12 @@ const release = (e) => { if (!finger || finger.id !== e.pointerId) return; if (e
 stage.addEventListener('pointerup', release); stage.addEventListener('pointercancel', release);
 document.addEventListener('pointerleave', () => { guard = 1; }); stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') guard = Math.max(guard, 0.7); });
 addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Shift') keys.add('Shift');
-  if (/^(Arrow(Up|Down|Left|Right)|Key[WASD])$/.test(e.code)) { keys.add(e.code); e.preventDefault(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^(Arrow(Up|Down|Left|Right)|Key[WASD])$/.test(e.code)) { if (!e.repeat) taps.push(clock); keys.add(e.code); e.preventDefault(); return; }
   if (e.repeat) return; if (e.code === 'KeyG') goodNight(); if (e.code === 'KeyR') reset();
   if ((e.code === 'Space' || e.code === 'Enter') && !e.target.closest('button, a')) { e.preventDefault(); if (talk.phase === 'open') blink(); else begin(); }
 });
-addEventListener('keyup', (e) => { keys.delete(e.code); if (e.key === 'Shift') keys.delete('Shift'); }); addEventListener('blur', () => keys.clear());
+addEventListener('keyup', (e) => { keys.delete(e.code); }); addEventListener('blur', () => keys.clear());
 document.addEventListener('visibilitychange', () => sound.rest(document.hidden));
 
 function begin() { sound.wake(); if (talk.phase === 'closed') { talk = K.newTalk(); } K.open(talk); sound.light(); guard = 1.2; endAt = 0; log.replaceChildren(); stage.focus({ preventScroll: true }); }

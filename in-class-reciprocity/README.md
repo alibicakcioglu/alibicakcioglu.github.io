@@ -22,11 +22,11 @@ The rule is in `rules.js`: `gestureOf()`, `slowNeeded()`, `step()`, `scare()`, `
 2. Move slowly until an owl comes closer. Then stop and wait.
 3. Click or tap to blink the light. Then rush once, and try the same slow light again.
 
-Arrow keys move the lantern (hold Shift to rush), Space blinks, `G` says good night, `R` resets.
+W A S D or the arrow keys move the lantern: hold a key calmly for a slow light, hit the keys fast one after another to rush. Space blinks, `G` says good night, `R` resets.
 
 ## Test
 
-I had other people try it on 22 December 2026. They liked it a lot.
+I had other people try it on 22 December 2026. They liked it a lot. One thing they noticed: with W A S D the lantern could never rush, however fast they went back and forth. Now hitting the keys fast counts as rushing.
 
 ## AI note
 
