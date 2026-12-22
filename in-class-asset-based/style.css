@@ -303,8 +303,8 @@ body[data-tab="notes"] .overlay { left: 66%; }
 .code .ln.changed i { color: #fff; border-color: #fff; }
 .code .ln.changed input { background: #ff6648; color: #000; border-color: #000; }
 .code .ln.changed .c { color: #ff6648; }
-.code .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 12px; border-top: 2px solid #000; font-size: 19px; }
-.code .run { padding: 2px 12px; border: 2px solid #000; border-radius: 10px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; background: #fff; font: 700 11px 'Silkscreen', monospace; cursor: pointer; }
+.code .foot, .squad .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 12px; border-top: 2px solid #000; font-size: 19px; }
+.code .run, .squad .run { padding: 2px 12px; border: 2px solid #000; border-radius: 10px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; background: #fff; font: 700 11px 'Silkscreen', monospace; cursor: pointer; }
 
 /* NOTES penceresi */
 .notes { left: 18px; top: 92px; width: min(460px, 92vw); }

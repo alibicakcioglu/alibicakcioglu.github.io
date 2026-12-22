@@ -5,10 +5,13 @@
   const SPEED = { run: 0.95, pass: 2.3, shot: 3.1, dribble: 1.25 };
   const len = Math.hypot, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 
-  function createMatch(D, rand = Math.random) {
+  // PUANLAR — 100 üzerinden. speed 75 = normal koşu · shot 82 = 100 şutun 82'si kaleyi bulur · kalecide shot = kurtarış oranı
+  const pace = (p) => 0.4 + 0.8 * p.speed / 100;
+
+  function createMatch(D, rand = Math.random, ratings = []) {
     const players = [], ball = { x: 0, z: 0, vx: 0, vz: 0 };
-    const m = { players, ball, goals: [0, 0], passes: 0, time: 0, rest: 0, last: null, scorer: null, events: [] };
-    for (let team = 0; team < 2; team++) for (let n = 0; n < 5; n++) players.push({ team, n, keeper: n === 0, dir: team ? -1 : 1, x: 0, z: 0, vx: 0, vz: 0, cool: 0, near: false });
+    const m = { players, ball, goals: [0, 0], passes: 0, time: 0, rest: 0, last: null, scorer: null, holder: null, held: 0, events: [] };
+    for (let team = 0; team < 2; team++) for (let n = 0; n < 5; n++) players.push({ team, n, keeper: n === 0, dir: team ? -1 : 1, x: 0, z: 0, vx: 0, vz: 0, cool: 0, near: false, ...(ratings[team * 5 + n] || { speed: 75, shot: 75 }) });
 
     // Başlangıç: herkes kendi yarı sahasında RASTGELE bir yerde. Diziliş yok.
     function kickOff() {
@@ -16,7 +19,7 @@
         p.x = -p.dir * (p.keeper ? PITCH.x - 0.12 : 0.35 + rand() * 1.5); p.z = p.keeper ? 0 : (rand() * 2 - 1) * (PITCH.z - 0.15);
         p.vx = p.vz = 0; p.cool = 0;
       });
-      Object.assign(ball, { x: 0, z: (rand() - 0.5) * 0.4, vx: 0, vz: 0 }); m.last = null; m.scorer = null;
+      Object.assign(ball, { x: 0, z: (rand() - 0.5) * 0.4, vx: 0, vz: 0 }); m.last = m.holder = null; m.scorer = null;
     }
     const mates = (p) => players.filter((q) => q.team === p.team && q !== p && !q.keeper);
     const rivals = (p) => players.filter((q) => q.team !== p.team);
@@ -48,7 +51,7 @@
         const ax = ball.x + ball.vx * 0.22 - p.dir * 0.05 - p.x, az = ball.z + ball.vz * 0.22 - p.z, d = len(ax, az) || 0.01;
         want.x = ax / d * 1.3; want.z = az / d * 1.3; keepSpace(p, want, 0.45);
       } else { keepSpace(p, want, 1.7); stayUseful(p, want); }
-      const w = len(want.x, want.z), top = SPEED.run * (p.keeper ? 0.8 : p.near ? 1.08 : 0.92), k = w > 1 ? 1 / w : 1;
+      const w = len(want.x, want.z), top = SPEED.run * pace(p) * (p.keeper ? 0.9 : p.near ? 1.08 : 0.92), k = w > 1 ? 1 / w : 1;
       p.vx += (want.x * k * top - p.vx) * Math.min(1, dt * 6); p.vz += (want.z * k * top - p.vz) * Math.min(1, dt * 6);
       p.x = clamp(p.x + p.vx * dt, -PITCH.x + 0.06, PITCH.x - 0.06); p.z = clamp(p.z + p.vz * dt, -PITCH.z + 0.04, PITCH.z - 0.04);
       p.cool = Math.max(0, p.cool - dt);
@@ -67,15 +70,28 @@
     function kick(p, x, z, speed, kind) {
       const dx = x - ball.x, dz = z - ball.z, d = len(dx, dz) || 0.01;
       ball.vx = dx / d * speed; ball.vz = dz / d * speed; p.cool = kind === 'dribble' ? 0.16 : 0.45;
-      m.last = { team: p.team, p, kind }; if (kind !== 'dribble') m.events.push(kind);
+      m.last = { team: p.team, p, kind }; if (kind !== 'dribble') { m.events.push(kind); m.holder = null; }
     }
+    // KURAL 5 — Topu D.passIn saniyeden uzun tutamazsın: süre dolunca en uygun arkadaşına vermek zorundasın.
+    function mustPass(p) { return D.mustPass && !p.keeper && m.holder === p && m.held >= D.passIn; }
+    function forcedPass(p) {
+      let best = null, score = -9;
+      mates(p).forEach((q) => { const d = len(q.x - p.x, q.z - p.z), s = Math.min(openness(p, q), 0.6) * 1.6 + (q.x - p.x) * p.dir * 0.2 - Math.abs(d - 1) * 0.2; if (s > score) { score = s; best = q; } });
+      give(p, best);
+    }
+    function give(p, q) { const d = len(q.x - p.x, q.z - p.z); kick(p, q.x + q.vx * 0.35, q.z + q.vz * 0.35, Math.min(SPEED.shot, SPEED.pass * (0.55 + d * 0.4)), 'pass'); }
     function touch(p) {
+      if (p.keeper && m.last && m.last.kind === 'shot' && m.last.team !== p.team && rand() * 100 >= p.shot) { p.cool = 0.5; return; } // kurtaramadı
+      if (m.holder !== p) { m.holder = p; m.held = 0; }
       if (m.last && m.last.kind === 'pass' && m.last.team === p.team && m.last.p !== p) { m.passes++; m.events.push('received'); }
       const gx = p.dir * PITCH.x, far = len(gx - p.x, p.z), pressed = Math.min(...rivals(p).map((r) => len(r.x - p.x, r.z - p.z)));
-      if (!p.keeper && far < 1.05) return kick(p, gx + p.dir * 0.2, (rand() * 2 - 1) * 0.5, SPEED.shot, 'shot');
+      if (!p.keeper && far < 1.05) {
+        const onTarget = rand() * 100 < p.shot, side = rand() < 0.5 ? -1 : 1;   // şut puanı = isabet yüzdesi
+        return kick(p, gx, side * (onTarget ? rand() * (PITCH.goal - 0.08) : PITCH.goal + 0.12 + rand() * 0.35), SPEED.shot, 'shot');
+      }
       let best = null, score = 0.2;
       mates(p).forEach((q) => { const d = len(q.x - p.x, q.z - p.z), o = openness(p, q); if (d < 0.4 || o < 0.2) return; const s = o + (q.x - p.x) * p.dir * 0.35 - Math.abs(d - 1) * 0.15; if (s > score) { score = s; best = q; } });
-      if (best && (p.keeper || pressed < 0.55 || rand() < 0.12)) { const d = len(best.x - p.x, best.z - p.z); return kick(p, best.x + best.vx * 0.35, best.z + best.vz * 0.35, Math.min(SPEED.shot, SPEED.pass * (0.55 + d * 0.4)), 'pass'); }
+      if (best && (p.keeper || pressed < 0.4 || rand() < 0.05)) return give(p, best);
       if (p.keeper) return kick(p, 0, (rand() * 2 - 1) * PITCH.z, SPEED.shot, 'clear');
       kick(p, p.x + p.dir, p.z * 0.6 + (rand() - 0.5) * 0.7, SPEED.dribble, 'dribble');
     }
@@ -86,6 +102,7 @@
       players.forEach((p) => move(p, dt)); bodies();
       const drag = Math.exp(-0.95 * dt); ball.vx *= drag; ball.vz *= drag; ball.x += ball.vx * dt; ball.z += ball.vz * dt;
       if (Math.abs(ball.z) > PITCH.z) { ball.z = Math.sign(ball.z) * PITCH.z; ball.vz *= -0.6; }
+      if (m.holder) { m.held += dt; if (toBall(m.holder) > 0.6) m.holder = null; else if (mustPass(m.holder)) forcedPass(m.holder); }
       const free = players.filter((p) => p.cool === 0 && toBall(p) < 0.2).sort((a, b) => toBall(a) - toBall(b))[0];
       if (free) touch(free);
       if (Math.abs(ball.x) > PITCH.x) {
@@ -96,7 +113,7 @@
     }
     // Ortaya çıkan düzeni ölçer: takım arkadaşları ortalama ne kadar uzak?
     m.apart = () => { let s = 0, n = 0; players.forEach((p) => { if (!p.keeper) mates(p).forEach((q) => { s += len(p.x - q.x, p.z - q.z); n++; }); }); return s / n; };
-    m.drop = (x, z) => { if (m.rest > 0) return; Object.assign(ball, { x: clamp(x, -PITCH.x + 0.1, PITCH.x - 0.1), z: clamp(z, -PITCH.z, PITCH.z), vx: 0, vz: 0 }); m.last = null; };
+    m.drop = (x, z) => { if (m.rest > 0) return; Object.assign(ball, { x: clamp(x, -PITCH.x + 0.1, PITCH.x - 0.1), z: clamp(z, -PITCH.z, PITCH.z), vx: 0, vz: 0 }); m.last = m.holder = null; };
     m.reset = () => { m.goals = [0, 0]; m.passes = 0; m.time = 0; m.rest = 0; kickOff(); };
     m.step = step; kickOff(); return m;
   }

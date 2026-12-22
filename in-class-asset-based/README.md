@@ -14,8 +14,11 @@ A new island where the lab's characters play football by themselves. No formatio
 2. Is a teammate too close? Then move away. (`keepSpace`)
 3. Not running? Stay within reach of the ball. (`stayUseful`)
 4. Got the ball? Shoot, pass or dribble. (`touch`)
+5. Held it for too long? You must pass. (`mustPass`, 1 second by default)
 
-Change the first rule from "everyone" to "the nearest one" and a crowd turns into a team that passes.
+Every player also has a **speed** and a **shot** rating out of 100. Shot 82 means 82 of 100 shots are on target; for goalkeepers it is the share of shots saved.
+
+Change the first rule from "the nearest one" to "everyone" and a team that passes turns into a crowd.
 
 ## How I used the assets
 
@@ -27,12 +30,15 @@ Change the first rule from "everyone" to "the nearest one" and a crowd turns int
 ## How to use it
 
 - Choose who runs to the ball, and move the **personal space** slider.
+- Switch **must pass** on or off and choose the number of seconds.
+- Open **PLAYERS** to change each islander's ratings.
 - Click the pitch to drop a new ball. **Lines** shows the shape teammates make.
-- Keys: `1` everyone, `2` nearest, `←` `→` space, `L` lines, Esc restart.
+- Keys: `1` everyone, `2` nearest, `←` `→` space, `P` must pass, `L` lines, Esc restart.
 
 ## AI note
 
 - **Claude (Anthropic), 22 December 2026:** suggested the idea, wrote the code, this README and `notes.html`, and ran the test matches in the notes.
+- **What I changed:** in Claude's first version all players were equal and could keep the ball as long as they liked. I asked for a must-pass time limit that is on by default, and for speed and shot ratings out of 100 for each player. I also made "the nearest one" the opening rule, so the match starts with the lines and the passing shape visible.
 
 ## Credits
 

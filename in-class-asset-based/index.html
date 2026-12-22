@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Island Derby · Asset Based</title>
 <meta name="description" content="Ten islanders play football by themselves. You only change the rule they share.">
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="derby.css"></head>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="derby.css?v=2"></head>
 <body class="day" data-experiment="07">
 <canvas id="fx" aria-label="Island Derby"></canvas>
 <section id="loadStatus" class="card load-status" role="status"><strong id="loadTitle">Warming up…</strong><p id="loadMessage">Loading the players.</p></section>
@@ -46,12 +46,19 @@
   <section class="pads game-only" id="rules" aria-label="Rules">
     <p id="ask" role="status" aria-live="polite"></p>
     <div class="rule-row">
-      <fieldset><legend>WHO RUNS TO THE BALL?</legend><div class="seg"><button type="button" data-chase="everyone" aria-pressed="true">EVERYONE</button><button type="button" data-chase="nearest" aria-pressed="false">THE NEAREST ONE</button></div></fieldset>
+      <fieldset><legend>WHO RUNS TO THE BALL?</legend><div class="seg"><button type="button" data-chase="everyone" aria-pressed="false">EVERYONE</button><button type="button" data-chase="nearest" aria-pressed="true">THE NEAREST ONE</button></div></fieldset>
       <fieldset><legend>PERSONAL SPACE <output id="spaceOut" for="space">1.0</output></legend><input id="space" type="range" min="0" max="2" step="0.1" value="1" aria-label="Personal space between teammates"></fieldset>
-      <button type="button" id="linesBtn" class="btn" aria-pressed="true">LINES</button>
+      <fieldset><legend>MUST PASS WITHIN <output id="passOut" for="passIn">1.0 s</output></legend><div class="seg"><button type="button" id="mustBtn" aria-pressed="true" aria-label="Must pass">ON</button><input id="passIn" type="range" min="0.5" max="3" step="0.5" value="1" aria-label="Seconds a player may keep the ball"></div></fieldset>
+      <div class="side"><button type="button" id="squadBtn" class="btn" aria-pressed="false" aria-controls="squad">PLAYERS</button><button type="button" id="linesBtn" class="btn" aria-pressed="true">LINES</button></div>
     </div>
+  </section>
+  <section class="win squad" id="squad" aria-label="Player ratings" hidden>
+    <div class="title"><button class="close" type="button" id="squadClose" aria-label="Close players">×</button><span>PLAYERS / 100</span></div>
+    <div class="pl head"><b></b><span>SPEED</span><span>SHOT ON TARGET</span></div>
+    <div id="plRows"></div>
+    <div class="foot"><span>Goalkeepers (GK): the second number is saves.</span><button class="run" type="button" id="squadReset">↺ RESET</button></div>
   </section>
   <div class="card anat game-only" id="gAnat"></div>
   <div class="toast" id="toast"></div>
-<script src="engine.js"></script><script src="shell.js"></script><script src="rules.js"></script><script src="island.js"></script><script src="script.js"></script><script type="module" src="runner.js"></script>
+<script src="engine.js"></script><script src="shell.js?v=2"></script><script src="rules.js?v=2"></script><script src="island.js?v=2"></script><script src="script.js?v=2"></script><script type="module" src="runner.js"></script>
 </body></html>

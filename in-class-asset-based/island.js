@@ -5,9 +5,10 @@
   const all = LIB.karakterler, find = (id) => all.find((c) => c.id === id), place = (id) => LIB.mekanlar.find((p) => p.id === id);
 
   // 1) KADRO — ada sakinleri futbolcu olur: gövde forma desenine boyanır, eldeki eşya bırakılır, atkı takılır. Kafa, şapka ve huy aynı kalır.
+  // Her satır: tarif, ad, hız /100, şut isabeti /100 (kalecide kurtarış oranı). İlk sıradaki kaleci.
   const TEAMS = [
-    { name: 'RED', color: 'hot', cast: ['char.bear', 'char.fox', 'char.baker', 'char.clown', 'char.bee'] },
-    { name: 'BLUE', color: 'cool', cast: ['char.snowman', 'char.frog', 'char.captain', 'char.robot', 'char.owl.snow'] }
+    { name: 'RED', color: 'hot', cast: [['char.bear', 'Bear', 55, 78], ['char.fox', 'Fox', 91, 74], ['char.baker', 'Baker', 62, 82], ['char.clown', 'Clown', 78, 69], ['char.bee', 'Bee', 94, 58]] },
+    { name: 'BLUE', color: 'cool', cast: [['char.snowman', 'Snowman', 48, 80], ['char.frog', 'Frog', 88, 66], ['char.captain', 'Captain', 64, 85], ['char.robot', 'Box Bot', 70, 90], ['char.owl.snow', 'Snowy Owl', 83, 72]] }
   ];
   function jersey(id, team, keeper) {
     const c = copy(find(id)); c.id = 'derby.' + id; c.scale = 1;
@@ -18,7 +19,7 @@
     c.parts.extras = (c.parts.extras || []).filter((e) => e.type === 'tail').concat({ type: 'scarf', paint: { color: team.color } });
     all.push(c); return c.id;
   }
-  TEAMS.forEach((t) => { t.squad = t.cast.map((id, i) => jersey(id, t, i === 0)); });
+  TEAMS.forEach((t) => { t.squad = t.cast.map(([id], i) => jersey(id, t, i === 0)); t.ratings = t.cast.map(([, name, speed, shot]) => ({ name, speed, shot })); });
 
   // 2) ADA — üç mekândan parçalar tek adada: fener (Lighthouse), şemsiye ve şezlong (Beach), bayraklar ve lambalar (Town Square)
   const box = (size, at, color, extra) => Object.assign({ type: 'box', size, at, paint: { color }, shadow: false }, extra);

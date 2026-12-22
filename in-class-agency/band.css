@@ -40,3 +40,5 @@ body:not([data-tab="play"]) .pads { display: none !important; }
 /* başlangıç kartı açıkken yönerge satırı düğmenin üstüne binmesin */
 body:not(.playing) #ask { visibility: hidden; }
 .overlay .credit { margin: 14px 0 0; font: 15px/1.3 'Pixelify Sans', monospace; font-variant-ligatures: none; }
+.pads { pointer-events: none; }
+.pads button { pointer-events: auto; }
