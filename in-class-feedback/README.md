@@ -16,6 +16,8 @@ Choose condition A (immediate) or B (gradual) and press **Start engine**. Match 
 
 ## AI note
 
+- **ChatGPT:** wrote the project’s code with me.
+- **What I changed:** in the first version the scene did not fill the screen and the terrains were not different enough. I had it changed so each terrain has its own landscape, the cockpit fills the window and the next surface is announced by a separate warning lamp.
 - **Claude (Anthropic), 22 December 2026:** prepared this folder from my existing project, wrote this README and `notes.html`, and took the screenshots.
 
 ## Credits

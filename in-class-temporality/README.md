@@ -16,6 +16,8 @@ Press on the pitch, hold to wait, release to cross. Then run with W A S D (or ta
 
 ## AI note
 
+- **ChatGPT:** wrote the project’s code with me.
+- **What I changed:** in the first version the controls were outside the pitch. I had them moved onto a larger pitch, and the corner and the run now start directly with your first click or key.
 - **Claude (Anthropic), 22 December 2026:** prepared this folder from my existing project, wrote this README and `notes.html`, and took the screenshots.
 
 ## Credits
