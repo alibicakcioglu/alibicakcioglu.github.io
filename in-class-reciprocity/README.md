@@ -1,4 +1,4 @@
-# Cyber Flora
+# Slow Light
 
 **NMED 3203 · In Class Assignment · Premise 02 Reciprocity**
 
@@ -6,26 +6,32 @@
 
 ## What I made
 
-A motherboard whose chips answer your attention. New response state: **thermal lockout**.
+A night forest where six owls answer the way you move a lantern. It is a remix of the lab’s Eye Field. New response state: **curious**.
 
-- **Entry rule:** a chip reaches 100% load (3 seconds of attention from empty).
-- **Visible behaviour:** it turns red and holds your cursor and focus for 4 seconds.
-- **Next turn:** it lets go, turns grey and empties. If you leave before 100%, it keeps the load and cools slowly.
+- **Entry rule:** the lantern moves slowly for 1.2 seconds.
+- **Visible behaviour:** the boldest owl tilts its head, asks “hoo?” and flies to a nearer branch. The others follow.
+- **Next turn:** stop, and it lands on your lantern. Rush, and they all leave.
 
-The rule is in `engine.mjs`: `tick()`, `_release()`, `ABSORPTION_MS`, `LOCK_MS`, `FADE_MS`.
+They remember. After a scare the same slow light needs 1.4 seconds more, and wary owls do not blink back. Each landing repairs one scare. If you do nothing, one of them calls you. **Good night** ends the talk.
+
+The rule is in `rules.js`: `gestureOf()`, `slowNeeded()`, `step()`, `scare()`, `blink()`. `main.js` measures the lantern, `view.js`, `owl.js` and `forest.js` draw, `sound.js` plays.
 
 ## How to use it
 
-Hover over a chip, use Tab, or press and hold on a phone. Leave before 100% to let it cool. Esc releases you early. Switch between **Infinite Capacity** and **Overload Trap** to compare.
+1. Press **Light the lantern**. Move the mouse, or drag with a finger.
+2. Move slowly until an owl comes closer. Then stop and wait.
+3. Click or tap to blink the light. Then rush once, and try the same slow light again.
+
+Arrow keys move the lantern (hold Shift to rush), Space blinks, `G` says good night, `R` resets.
 
 ## AI note
 
-- **ChatGPT:** wrote the project’s code with me.
-- **What I changed:** in the first version a chip forgot me as soon as I left, and every chip had a label. I had it changed so a chip keeps its load, cools slowly while I am away and continues where I left off. The labels were removed, so you learn a chip by touching it.
-- **Claude (Anthropic), 22 December 2026:** prepared this folder from my existing project, wrote this README and `notes.html`, and took the screenshots.
+- **ChatGPT:** wrote Cyber Flora with me, my first answer to this premise. It is still at [/cyber-flora/](https://alibicakcioglu.github.io/cyber-flora/).
+- **Claude (Anthropic), 22 December 2026:** coded Slow Light from the lab’s brief (rule, owls, forest, sound) and wrote this README and `notes.html`.
+- **What I rejected:** Cyber Flora. It did not make sense for this premise, so I had it replaced with a piece built on the lab’s task “Add a curious mood for slow movement”.
 
 ## Credits
 
 - Ali Eren Bıçakçıoğlu
-- Premise and brief: Interactive Media Applications lab., Mert Seven, PhD
-- Google Fonts (system fonts are used if they do not load)
+- Premise, brief and the Eye Field example: Interactive Media Applications lab., Mert Seven, PhD
+- three.js (MIT) and Space Grotesk (OFL), see `licenses/`

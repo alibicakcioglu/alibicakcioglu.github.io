@@ -16,13 +16,13 @@
     {id:'projects', app:'finder:nmed3203',
       q:['Projeleri göster', 'Ali hangi oyunları yaptı?', 'Projeler neler?', 'Portfolyoda neler var?',
         'Show the projects', 'Show me the projects', 'What projects did he make?', 'Which games did he make?', 'What is in the portfolio?'],
-      answer:'NMED 3203 klasöründe The Guide, Cockpit Sequencer, Arka Direğe! ve Cyber Flora var. NMED 3201 klasöründe Research duruyor.',
-      answerEn:'The NMED 3203 folder has The Guide, Cockpit Sequencer, Arka Direğe! and Cyber Flora. The NMED 3201 folder has Research.'},
+      answer:'NMED 3203 klasöründe The Guide ve ders içi ödevler var: Wake the Band, Slow Light, Cockpit Sequencer, Arka Direğe! ve Island Derby. NMED 3201 klasöründe Research duruyor.',
+      answerEn:'The NMED 3203 folder has The Guide and the in class assignments: Wake the Band, Slow Light, Cockpit Sequencer, Arka Direğe! and Island Derby. The NMED 3201 folder has Research.'},
     {id:'start',
       q:['Nereden başlayayım?', 'Bana bir proje öner', 'Ne tavsiye edersin?', 'Hangi oyunu önerirsin?',
         'Where should I start?', 'Recommend a project', 'What do you recommend?', 'Which game do you recommend?'],
-      answer:'Hangisi ilgini çeker: futbol, yarış, bir orman hikâyesi, yoksa bir devre kartı deneyi mi?',
-      answerEn:'Which one sounds interesting: football, racing, a forest story or a circuit board experiment?'},
+      answer:'Hangisi ilgini çeker: futbol, yarış, kurtlu bir hikâye, yoksa gece ormanındaki baykuşlar mı?',
+      answerEn:'Which one sounds interesting: football, racing, a story with a wolf or owls in a night forest?'},
     {id:'music', app:'muzik',
       q:['Müzik', 'Şarkılar', 'Müzik dinleyebilir miyim?', 'Müzik listesinde hangi şarkılar var?', 'Türkçe pop', 'Şarkıları aç',
         'Music', 'Songs', 'Can I listen to music?', 'Which songs are in the music list?', 'Turkish pop', 'music player', 'Play some songs'],
@@ -55,7 +55,7 @@
     'the-guide':['Orman hikâyesi', 'Kurtlu oyunu aç', 'The Guide ne anlatıyor?', 'Hikâyeli bir oyun', 'Premise remix ilk ödev nedir?', 'Wolf game', 'What is The Guide about?'],
     'island-derby':['Ada maçı', 'Asset Based ödevi hangisi?', 'Emergence projesi', 'Island Derby nasıl oynanır?', 'Island football', 'How does Island Derby work?'],
     'wake-the-band':['Müzik oyunu', 'Orkestra', 'Agency ödevi hangisi?', 'Wake the Band nasıl oynanır?', 'Music game', 'How do you play Wake the Band?'],
-    'cyber-flora':['Devre kartı deneyi', 'Dikkat ve aşırı yük', 'Cyber Flora nasıl çalışır?', 'Bitki çip projesi', 'Circuit game', 'How does Cyber Flora work?']
+    'slow-light':['Baykuşlu oyun', 'Reciprocity ödevi hangisi?', 'Gece ormanı ve fener', 'Slow Light nasıl oynanır?', 'Owl game', 'How do you play Slow Light?']
   };
   PROJELER.forEach((p) => cards.push({id:p.id, app:'proje-'+p.id,
     q:[p.baslik, p.baslik+' nedir?', p.baslik+' hakkında bilgi ver', 'Tell me about '+p.baslik, 'What is '+p.baslik+'?', ...projectQuestions[p.id]],

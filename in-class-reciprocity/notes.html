@@ -1,18 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber Flora · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flow li{background:#fff;border:1px solid #cfccbf;border-radius:8px;padding:14px}.flow b{display:block;color:#8a4318}</style></head><body><main>
+<title>Slow Light · notes</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1e2622;font:17px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 18px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:.3em 0}h2{margin:2em 0 .5em;font-size:22px}a{color:#0b6150}.p{font-weight:700;color:#8a4318;margin:0}.lead{font-size:20px;max-width:38em}figure{margin:20px 0}img,svg{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:15px;color:#4b544f;margin-top:8px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.scroll{overflow-x:auto}.scroll svg{min-width:680px}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #cfccbf}code{background:#e9e6da;padding:1px 5px;border-radius:4px;font-size:.9em}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flow li{background:#fff;border:1px solid #cfccbf;border-radius:8px;padding:14px}.flow b{display:block;color:#8a4318}</style></head><body><main>
 <p><a href="./">← Open the project</a> · <a href="../?in-class">In Class Assignments</a></p>
-<p class="p">NMED 3203 · In Class Assignment · Premise 02 · Reciprocity</p><h1>Cyber Flora</h1><p class="lead">You give a chip attention and it answers. Give it too much and it holds on to you: for four seconds the machine decides, not you.</p>
+<p class="p">NMED 3203 · In Class Assignment · Premise 02 · Reciprocity</p><h1>Slow Light</h1>
+<p class="lead">Six owls watch your lantern. How you move it is what you say. What they do next is their answer, and it changes what you can do after that.</p>
+<figure><img src="screenshot.jpg" alt="A night forest. A white owl sits on the visitor’s lantern staff and looks out; other owls tilt their heads on the branches."><figcaption>The visitor moved slowly, then stopped. Snow landed on the lantern; the others are curious.</figcaption></figure>
 
-<h2>The response state: thermal lockout</h2>
-<ol class="flow"><li><b>1 · Your turn</b>Hover, focus or press a chip. Its load rises.</li><li><b>2 · Entry rule</b>Load reaches 100% (3 seconds from empty) in Overload Trap mode.</li><li><b>3 · Its answer</b>The chip turns red and holds your cursor and focus for 4 seconds.</li><li><b>4 · Next turn</b>It lets go, turns grey and empties. Leave it and come back to start again, or press Esc to be released early.</li></ol>
-<p>If you leave before 100%, the chip keeps the load and cools slowly (a full load takes 6 seconds). Coming back early continues from what is left, so the chip’s answer depends on what you did before.</p>
-<h2>Compare the two modes</h2><div class="scroll"><table><tr><th>Mode</th><th>What the chip does with your attention</th></tr><tr><td>Infinite Capacity</td><td>It glows. It never holds you.</td></tr><tr><td>Overload Trap</td><td>It counts your attention and answers with the lockout.</td></tr></table></div>
-<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>engine.mjs</code></th><th>What it does</th><th>If you change it</th></tr>
-<tr><td><code>ABSORPTION_MS = 3000</code></td><td>Time to fill an empty chip</td><td>Smaller: it traps you sooner</td></tr>
-<tr><td><code>LOCK_MS = 4000</code></td><td>How long it holds you</td><td>Larger: the machine’s turn lasts longer</td></tr>
-<tr><td><code>FADE_MS = 6000</code></td><td>Cooling time while you are away</td><td>Larger: it remembers you for longer</td></tr>
-<tr><td><code>tick()</code></td><td>Entry rule: checks the load and starts the lock</td><td>Without this check there is no lockout</td></tr>
-<tr><td><code>_release()</code></td><td>Ends the lock and empties the chip</td><td>Decides what the next turn starts from</td></tr></table></div>
-<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Premise and brief: Interactive Media Applications lab., Mert Seven, PhD.</p>
+<h2>The new response state: curious</h2>
+<ol class="flow"><li><b>1 · Your turn</b>You move the lantern slowly.</li><li><b>2 · Entry rule</b>The light stays slow for 1.2 seconds.</li><li><b>3 · Their answer</b>The boldest owl tilts its head, asks “hoo?” and flies to a nearer branch. The others follow one by one.</li><li><b>4 · Next turn</b>Stop, and it lands on your lantern. Rush, and they all leave.</li></ol>
+
+<div class="scroll"><svg viewBox="0 0 900 372" role="img" aria-label="State diagram. Watching becomes curious after slow light, curious becomes visiting when you stop, any mood becomes away when you rush, away becomes wary, wary becomes curious again but needs longer. Watching becomes bored when nothing happens, and then one owl calls you.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1e2622"/></marker></defs>
+<g fill="none" stroke="#1e2622" stroke-width="2" marker-end="url(#a)"><path d="M222 90H366"/><path d="M534 90H678"/><path d="M770 122V248"/><path d="M686 280H534"/><path d="M450 248V122"/><path d="M118 122V248"/><path d="M158 248V122"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle"><g fill="#fff" stroke="#8a4318" stroke-width="2"><rect x="54" y="58" width="168" height="64" rx="12"/><rect x="366" y="58" width="168" height="64" rx="12" fill="#ffe9c9"/><rect x="678" y="58" width="184" height="64" rx="12"/><rect x="54" y="248" width="168" height="64" rx="12"/><rect x="366" y="248" width="168" height="64" rx="12"/><rect x="686" y="248" width="168" height="64" rx="12"/></g>
+<g font-size="19" font-weight="700" fill="#1e2622"><text x="138" y="96">watching</text><text x="450" y="96">curious</text><text x="770" y="96">visiting</text><text x="138" y="286">bored</text><text x="450" y="286">wary</text><text x="770" y="286">away</text></g>
+<g font-size="15" fill="#4b544f"><text x="294" y="74">slow light</text><text x="294" y="112">1.2 s</text><text x="606" y="74">you stop</text><text x="606" y="112">1.3 s</text><text x="610" y="268">3.2 s</text><text x="610" y="304">they come back</text></g>
+<g font-size="15" fill="#4b544f" text-anchor="start"><text x="782" y="180">you rush</text><text x="782" y="200">(any mood)</text><text x="462" y="172">slow light again,</text><text x="462" y="192">but +1.4 s for each</text><text x="462" y="212">scare they remember</text><text x="170" y="180">one owl</text><text x="170" y="200">calls you</text></g><text x="106" y="180" font-size="15" fill="#4b544f" text-anchor="end">nothing</text><text x="106" y="200" font-size="15" fill="#4b544f" text-anchor="end">for 6 s</text></g></svg></div>
+
+<h2>Three turns</h2><div class="scroll"><table><tr><th></th><th>You</th><th>They</th><th>What it needs from before</th></tr>
+<tr><td>1</td><td>Move slowly</td><td>Snow gets curious and comes closer</td><td>No scare: 1.2 s. After a scare: longer</td></tr>
+<tr><td>2</td><td>Stop and wait</td><td>Snow lands on your lantern</td><td>Someone must already be curious. If nobody is, the same stop only makes them bored</td></tr>
+<tr><td>3</td><td>Blink the light</td><td>They blink back, one by one</td><td>Wary owls do not answer. They stare</td></tr></table></div>
+
+<h2>The rule that uses an earlier state</h2>
+<p>The owls remember up to three scares. The same slow light then needs 2.6, 4.0 or 5.4 seconds instead of 1.2. Each landing repairs one scare. An owl on your lantern also vouches for you: the others follow 1.7 times faster.</p>
+<div class="scroll"><table><tr><th>What the system remembers</th><th>What you read as an attitude</th></tr>
+<tr><td>A number: <code>state.memory</code></td><td>Trust, or the lack of it: a thin body, narrow eyes, a longer wait</td></tr>
+<tr><td>Which owl is near, and for how long</td><td>Curiosity: a tilted head, wide pupils</td></tr>
+<tr><td>Which owl is on the lantern</td><td>Friendship: it sits down and looks at you</td></tr></table></div>
+
+<h2>When the visitor does nothing, is the conversation over?</h2>
+<p>No. After 6 seconds they look away. After another 4.5 seconds one of them calls you, so the next turn starts on their side. Only the visitor can end the talk, with <b>Good night</b>: the light goes down, they answer once and close their eyes.</p>
+
+<h2>What changed from Eye Field</h2>
+<p>The lab’s example has owls that watch a lantern, get bored when it stands still and are startled by a click. I kept the lantern, the owls and the patience. New: <b>curious</b>, <b>visiting</b> and <b>wary</b>, the memory of scares, the blink, the call and the good night. The owls and the forest were drawn again.</p>
+
+<h2>Where the rule lives</h2><div class="scroll"><table><tr><th>In <code>rules.js</code></th><th>What it does</th><th>If you change it</th></tr>
+<tr><td><code>gestureOf()</code></td><td>Turns the speed of the lantern into still, slow, walk or rush</td><td>Decides what counts as a slow light</td></tr>
+<tr><td><code>slowNeeded()</code></td><td>1.2 s + 1.4 s for each remembered scare</td><td>Remove the second part and they forgive at once</td></tr>
+<tr><td><code>step()</code>, part 2</td><td>Slow light long enough → the next owl becomes curious</td><td>This is the entry rule of the new state</td></tr>
+<tr><td><code>step()</code>, part 3</td><td>Someone near + you stop → it lands on the lantern, one scare is repaired</td><td>Without it, curiosity leads nowhere</td></tr>
+<tr><td><code>scare()</code></td><td>Everyone leaves, <code>state.memory</code> goes up</td><td>This is the earlier state the next turn depends on</td></tr>
+<tr><td><code>blink()</code></td><td>Asks who trusts you enough to answer</td><td>Same gesture, two different answers</td></tr></table></div>
+<p><code>main.js</code> measures the lantern and writes the conversation. <code>view.js</code>, <code>owl.js</code> and <code>forest.js</code> draw, <code>sound.js</code> makes the sound. None of them changes the rule.</p>
+<h2>Credits</h2><p>Ali Eren Bıçakçıoğlu. Premise, brief and the Eye Field example: Interactive Media Applications lab., Mert Seven, PhD. three.js (MIT) and Space Grotesk (OFL) are in <code>licenses/</code>.</p>
 </main></body></html>

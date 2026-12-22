@@ -117,7 +117,7 @@ Masaüstündeki **Projelerim** klasöründe ders ders duruyor. Ders içi ödevle
 | --- | --- | --- |
 | NMED 3203 | The Guide (Assignment 1 · Agency × Reciprocity) | https://alibicakcioglu.github.io/premise-remix/ |
 | NMED 3203 · In Class Assignments | Wake the Band (Agency) | https://alibicakcioglu.github.io/in-class-agency/ |
-| NMED 3203 · In Class Assignments | Cyber Flora (Reciprocity) | https://alibicakcioglu.github.io/in-class-reciprocity/ |
+| NMED 3203 · In Class Assignments | Slow Light (Reciprocity) | https://alibicakcioglu.github.io/in-class-reciprocity/ |
 | NMED 3203 · In Class Assignments | Cockpit Sequencer (Feedback) | https://alibicakcioglu.github.io/in-class-feedback/ |
 | NMED 3203 · In Class Assignments | Arka Direğe! (Temporality) | https://alibicakcioglu.github.io/in-class-temporality/ |
 | NMED 3203 · In Class Assignments | Island Derby (Asset Based · Emergence) | https://alibicakcioglu.github.io/in-class-asset-based/ |
