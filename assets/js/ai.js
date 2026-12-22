@@ -131,7 +131,7 @@
     return cards.find((c)=>c.id===id);
   }
   function line(text,klass) {
-    const p=document.createElement('p');p.className=klass;p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p;
+    const p=document.createElement('p');p.className=klass;p.textContent=text;log.append(p);log.scrollTop=klass==='ai-yanit'?Math.max(0,p.offsetTop-log.offsetTop-44):log.scrollHeight;return p;
   }
   let busy=false;
   async function ask(q) {
@@ -145,7 +145,7 @@
       const etiket=c.app.startsWith('proje-') ? dilSec('Projeyi masaüstünde aç','Open the project on the desktop') : dilSec('İlgili pencereyi aç','Open the related window');
       row.append(document.createElement('br'),dugme(etiket,(e)=>pencereAc(c.app,e.currentTarget),'metin-dugme'));
     }
-    busy=false;$('#ai-form button').disabled=false;log.scrollTop=log.scrollHeight;
+    busy=false;$('#ai-form button').disabled=false;
   }
   $('#ai-form').onsubmit=(e)=>{e.preventDefault();if(busy)return;const q=$('#ai-soru');ask(q.value.trim());q.value='';};
   $('#ai-oneriler').onclick=(e)=>{if(e.target.matches('button')) ask(e.target.textContent);};

@@ -49,7 +49,7 @@ const HAVA_AYAR = {
     $('#hava-simge').setAttribute('href', '#h-' + (gece ? 'ay' : simge));
     $('#hava-derece').textContent = Math.round(v.current.temperature_2m);
     const hissedilen = Math.round(v.current.apparent_temperature), ruzgar = Math.round(v.current.wind_speed_10m);
-    $('#hava-durum').textContent = dilSec(`${aciklama} · Hissedilen ${hissedilen}° · Rüzgâr ${ruzgar} km/s`, `${aciklama} · Feels like ${hissedilen}° · Wind ${ruzgar} km/h`);
+    $('#hava-durum').textContent = dilSec(`${aciklama}\nHissedilen ${hissedilen}° · Rüzgâr ${ruzgar} km/s`, `${aciklama}\nFeels like ${hissedilen}° · Wind ${ruzgar} km/h`);
     $('#hava-gunler').innerHTML = v.daily.time.slice(1, 4).map((gun, i) => {
       const [ad, s] = kodBilgi(v.daily.weather_code[i + 1]);
       const kisa = new Date(gun + 'T12:00').toLocaleDateString(dilSec('tr-TR', 'en-GB'), { weekday: 'short' });

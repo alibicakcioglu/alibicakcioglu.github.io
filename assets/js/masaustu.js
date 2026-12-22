@@ -71,7 +71,7 @@ function finderSutunlariniCiz() {
     const kutu = document.createElement('div');
     kutu.className = 'finder-onizleme';
     const proje = PROJELER.find((p) => 'proje-' + p.id === o.hedef);
-    kutu.innerHTML = ogeGorseli(o);
+    kutu.innerHTML = o.kapak ? `<img src="${o.kapak}" alt="" draggable="false">` : ogeGorseli(o);
     const isim = document.createElement('strong');
     isim.textContent = adi(o);
     kutu.append(isim);
@@ -197,41 +197,65 @@ function kucukPencereleriCiz() {
     if (!p?.dataset.kucuk && !p?.dataset.genie) li.remove();
   });
 }
-// The lower edge narrows toward the Dock before the top edge follows it.
+// Genie: pencere yatay şeritlere bölünür. Önce alt kenar Dock'a uzanıp bir huni oluşturur, sonra bütün şeritler o huninin içinden akar.
+const genieIptal = (p) => p.genieDurdur?.();
+function genieKopyasi(p) {                                            // pencerenin hafif bir kopyası: çalışan proje ve video yerine düz görsel, yalnızca görünen satırlar
+  const k = p.cloneNode(true), asil = $$('*', p), kopya = $$('*', k);
+  k.removeAttribute('hidden');
+  asil.forEach((a, i) => {
+    const c = kopya[i];
+    if (/auto|scroll/.test(getComputedStyle(a).overflow)) c.style.overflow = 'hidden';   // kaydırılan alan ayrı katman olmasın, şeritlerin arasında çizgi görünür
+    if (a.tagName === 'CANVAS') { const g = document.createElement('img'); g.id = a.id; try { g.src = a.toDataURL(); } catch { /* boş kalsın */ } c.replaceWith(g); }
+    if (a.tagName === 'IFRAME') { const g = document.createElement('div'), kapak = p.querySelector('.kapak img'); g.style.cssText = 'width:100%;height:100%;background:#0b1428 center/cover' + (kapak && a.closest('.calisma') ? ` url("${kapak.currentSrc || kapak.src}")` : ''); c.replaceWith(g); }
+  });
+  const liste = $('.muzik-liste', p);
+  if (liste) { const ust = liste.getBoundingClientRect(), satir = $$('tbody tr', p); $$('tbody tr', k).forEach((tr, i) => { const r = satir[i].getBoundingClientRect(); if (r.bottom < ust.top + 24 || r.top > ust.bottom) tr.remove(); }); }
+  return k;
+}
 function genieOynat(p, hedef, kucult, yavas, bitir) {
-  if (!hedef || !p.animate || mobil() || azHareket() || CONFIG.genieSuresi <= 0) { bitir?.(); return; }
-  const b = p.getBoundingClientRect();
-  const dx = hedef.left + hedef.width / 2 - (b.left + b.width / 2);
-  const dy = hedef.top + hedef.height / 2 - (b.top + b.height / 2);
-  // Move the mouth of the funnel toward the destination; intermediate points
-  // bend its sides so a window at either edge flows toward the actual Dock tile.
-  const yon = Math.max(-1, Math.min(1, dx / Math.max(1,b.width/2)));
-  function huni(ust, bel, ayak, sapma) {
-    const points = [[0,ust,0],[.22,ust*.97,0],[.46,bel,.22],[.68,bel*.72,.58],[.86,ayak*1.25,.87],[1,ayak,1]];
-    const edge = (row,side) => {
-      const [y,half,bend] = row;
-      const center = 50 + yon*sapma*bend;
-      return (center+half*side).toFixed(2)+'% '+(y*100).toFixed(1)+'%';
-    };
-    return 'polygon('+[...points.map((row)=>edge(row,-1)), ...points.slice().reverse().map((row)=>edge(row,1))].join(',')+')';
+  if (!hedef || document.hidden || mobil() || azHareket() || CONFIG.genieSuresi <= 0) { bitir?.(); return; }
+  const b = p.getBoundingClientRect(), dilim = Math.max(12, Math.ceil(b.height / 36)), N = Math.ceil(b.height / dilim);
+  const kayan = $$('*', p).map((e, i) => (e.scrollTop || e.scrollLeft ? [i, e.scrollTop, e.scrollLeft] : null)).filter((x) => x && !p.querySelector('.muzik-liste'));
+  const sahne = document.createElement('div'), ana = genieKopyasi(p), seritler = [];
+  sahne.className = 'genie-sahne'; sahne.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < N; i++) {
+    const s = document.createElement('div'), k = i ? ana.cloneNode(true) : ana;
+    s.style.cssText = `width:${b.width}px;height:${dilim + 2}px`;
+    k.style.cssText = `left:0;top:${-i * dilim}px;width:${b.width}px;height:${b.height}px;visibility:visible`;
+    s.append(k); sahne.append(s); seritler.push(s);
   }
-  const cerceveler = [
-    {offset:0, transform:'none', clipPath:'polygon(0 0,0 22%,0 46%,0 68%,0 86%,0 100%,100% 100%,100% 86%,100% 68%,100% 46%,100% 22%,100% 0)'},
-    {offset:.35, transform:'translate('+dx*.15+'px,'+dy*.28+'px) scale(.86,.96)', clipPath:huni(50,42,14,33)},
-    {offset:.72, transform:'translate('+dx*.71+'px,'+dy*.76+'px) scale(.4,.42)', clipPath:huni(49,26,8,35)},
-    {offset:1, transform:'translate('+dx+'px,'+dy+'px) scale('+hedef.width/b.width+','+hedef.height/b.height+')', clipPath:huni(43,22,9,8)}
-  ];
-  p.dataset.genie = '1';
-  p.style.transformOrigin = 'center';
-  const a = p.animate(cerceveler, {duration:CONFIG.genieSuresi*(yavas?CONFIG.genieAgirCekim:1),direction:kucult?'normal':'reverse',easing:'ease-in-out'});
-  a.id = 'genie';
-  a.onfinish = () => { delete p.dataset.genie; bitir?.(); kucukPencereleriCiz(); };
-  a.oncancel = () => { delete p.dataset.genie; kucukPencereleriCiz(); };
+  document.body.append(sahne);
+  if (kayan.length) seritler.forEach((s) => { const e = $$('*', s.firstChild); kayan.forEach(([i, y, x]) => { if (e[i]) { e[i].scrollTop = y; e[i].scrollLeft = x; } }); });
+  p.dataset.genie = '1'; p.style.visibility = 'hidden';
+  const hx = hedef.left + hedef.width / 2, hy = hedef.top + 4, hw = hedef.width * .82, hh = hedef.height * .72, mx = b.left + b.width / 2;
+  const yum = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, kar = (x, y, k) => x + (y - x) * k;
+  function ciz(t) {                                                   // t: 0 = pencere, 1 = Dock'taki küçük hâli
+    const uzan = yum(t / .46), ak = yum((t - .26) / .74), ust = kar(b.top, hy, ak), alt = kar(b.bottom, hy + hh, uzan), boy = Math.max(1, hy - b.top);
+    const kenar = (y) => { const s = yum((y - b.top) / boy) * uzan, m = kar(mx, hx, s), y2 = kar(b.width, hw, s) / 2; return [m - y2, m + y2]; };
+    let y0 = ust, [l0, r0] = kenar(y0);
+    for (let i = 0; i < N; i++) {                                      // her şerit kendi yamuğuna tam oturur (matrix3d), kenarlar basamaksız kıvrılır
+      const y1 = kar(ust, alt, (i + 1) * dilim / b.height), [l1, r1] = kenar(y1), g = ((r0 - l0) / (r1 - l1) - 1) / dilim, k = 1 + g * dilim;
+      seritler[i].style.transform = `matrix3d(${(r0 - l0) / b.width},0,0,0,${(l1 * k - l0) / dilim},${(y1 * k - y0) / dilim},0,${g},0,0,1,0,${l0},${y0},0,1)`;
+      y0 = y1; l0 = l1; r0 = r1;
+    }
+    sahne.style.opacity = t > .94 ? (1 - t) / .06 : 1;
+  }
+  const sure = CONFIG.genieSuresi * (yavas ? CONFIG.genieAgirCekim : 1); let bas = 0, iste = 0;
+  const topla = () => { cancelAnimationFrame(iste); sahne.remove(); p.style.visibility = ''; delete p.dataset.genie; delete p.genieDurdur; };
+  p.genieDurdur = () => { topla(); kucukPencereleriCiz(); };
+  function kare(z) {
+    bas ||= z; const t = Math.min(1, (z - bas) / sure); ciz(kucult ? t : 1 - t);
+    if (t < 1) { iste = requestAnimationFrame(kare); return; }
+    topla(); if (kucult && typeof duvar !== 'undefined') duvar.halka(hx, hy, .7);   // Dock'a düşen pencere duvar kâğıdını dalgalandırır
+    bitir?.(); kucukPencereleriCiz();
+  }
+  ciz(kucult ? 0 : 1); iste = requestAnimationFrame(kare);
 }
 function renkOrneginiGuncelle() {
   const stil = getComputedStyle(masaustu);
   $('#renk-ozel').value = durum.masaRengi === 'oto' ? stil.getPropertyValue('--saat-rengi').trim() : durum.masaRengi;
-  $('#renk-ornek').style.backgroundImage = stil.backgroundImage;
+  $('#renk-ornek').style.backgroundImage = stil.backgroundImage;       // canlı duvar kâğıdı açıksa örnek duvar.js'ten canlı çizilir
+  if (typeof duvar !== 'undefined') duvar.renkYenile();
 }
 function renkUygula(renk) {
   if (renk !== 'oto' && !/^#[0-9a-f]{6}$/i.test(renk)) renk = 'oto';

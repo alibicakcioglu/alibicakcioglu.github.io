@@ -28,6 +28,8 @@ Wireframe ve prototip görselleri [`process/`](process/README.md) klasöründe.
 - **Gezgin** (Finder benzeri pencere) açılışta sütunları gösterir. Bir proje seçince önizlemeden çalıştırabilir ya da masaüstüne kısayol oluşturabilirsin. Araç çubuğundaki **Simgeler** düğmesi simge görünümüne geçirir. Klasördeki bir öğeyi masaüstüne sürüklemek de kısayol oluşturur.
 - Bir dosyayı veya kısayolu **Çöp Kutusu**'na taşı. Kutuyu açıp **Geri yükle** ile eski yerine al. Masaüstündeki **2000'ler Pop** diski çıkarılabilir: diski sürüklerken Çöp Kutusu çıkar (⏏) simgesine döner. Müzik penceresinden disk yeniden takılır. Sürüklemeye alternatif olarak sağ tık menüsü, Dosya menüsü, Delete veya ⌘Backspace kullanılabilir.
 - Sarı düğme pencereyi Dock'un sağındaki küçük pencereler arasına indirir (Genie). Shift basılıyken Genie ağır çekimde oynar. Küçük pencereye tıklamak onu geri getirir.
+- **Saat kadranı:** Menü çubuğundaki saate tıklayınca açılır. Güneşi halkada çevirince duvar kâğıdı o saate gider, **Şimdiki saate dön** gerçek saate geri getirir.
+- **Duvar kâğıdı** canlıdır: yavaşça akar, tıklanan yerde ve sürüklenen pencerenin arkasında halkalanır. Bir proje çalışırken durur.
 - **Görünüm → Masaüstü Rengi** veya masaüstünde sağ tık hazır tonları, özel rengi ve saate göre değişen otomatik modu açar.
 - **Müzik** penceresi Spotify'daki bir 2000'ler Türkçe pop listesini YouTube üzerinden çalar.
 - Sol üstteki **Hava Durumu** varsayılan olarak İzmir'i gösterir. **Konumumu kullan** düğmesine basan ziyaretçinin kendi yerini gösterir.
@@ -49,7 +51,7 @@ Metinler kodda yan yana durur, böylece ikisi de aranınca bulunur:
 | İlke | Davranışta | Kodda |
 | --- | --- | --- |
 | **Agency** | Ziyaretçi klasörlerde dolaşıp neyi açacağını seçer. Pencereleri, masaüstü simgelerini, klasördeki öğeleri ve Dock'taki uygulamaları istediği yere taşır. | `sistem.js` → `SUNUM: SÜRÜKLEME` (Interact.js `draggable` / `resizable`), `pencereAc()`, `finderGit()` |
-| **Temporality** | Masaüstü düzeni, Dock sırası, son açık klasör, çöp kutusu, son şarkı ve dil ziyaretler arasında saklanır. Geri dönüşte karşılama mesajı değişir. Duvar kâğıdı günün saatine göre değişir: sabah, öğle, akşam, gece. | `sistem.js` → `SUNUM: DURUM` (`durum`, `kaydet()`, localStorage), `SUNUM: SAAT VE DUVAR KÂĞIDI`, `CONFIG.gunDilimleri` |
+| **Temporality** | Masaüstü düzeni, Dock sırası, son açık klasör, çöp kutusu, son şarkı ve dil ziyaretler arasında saklanır. Geri dönüşte karşılama mesajı değişir. Duvar kâğıdının rengi ve ışığın yeri günün saatine göre değişir: sabah solda, öğlen tepede, akşam sağda, gece ay ışığı. Ziyaretçi saat kadranıyla günü kendisi de çevirebilir. | `sistem.js` → `SUNUM: DURUM` (`durum`, `kaydet()`, localStorage), `SUNUM: SAAT VE DUVAR KÂĞIDI`, `CONFIG.gunDilimleri` · `duvar.js` → `DUVAR`, `SUNUM: SAAT KADRANI` |
 | **Context** (ek) | Hava durumu kutusu ziyaretçinin ekran dışındaki dünyasını masaüstüne getirir. | `hava.js` → `HAVA_AYAR` |
 
 **Bağlantı:** Ziyaretçinin düzenlemesi (Agency) bir sonraki ziyaretin başlangıç noktası olur (Temporality).
@@ -61,6 +63,7 @@ Metinler kodda yan yana durur, böylece ikisi de aranınca bulunur:
   - **Seçme nedeni:** Sürükleme, boyutlandırma ve dokunmatik jestleri tek bir olay katmanında veriyor. Boyut sınırı (`restrictSize`) hazır geliyor.
   - **Düşünüp kullanmadığım:** Sortable.js. Yalnızca listeleri sıralıyor, serbest konumlu bir masaüstü için yetmiyor.
   - **Önceki prototiplerde denenip elenenler:** Three.js (3B garaj) ve p5.js (2B garaj). Kodla çizilen sahneler istediğim havayı vermedi.
+- **WebGL** (kütüphanesiz): canlı duvar kâğıdı tek bir gölgelendiriciyle `duvar.js` içinde çizilir. WebGL yoksa CSS geçişli duvar kâğıdı görünür.
 - **YouTube IFrame Player API:** Müzik penceresindeki şarkılar youtube-nocookie üzerinden çalar.
 - **Open-Meteo** ve **BigDataCloud:** hava durumu ve yer adı. İkisi de anahtarsız.
 - **Transformers.js** ve çok dilli **MiniLM** (isteğe bağlı): AI penceresinde düğmeyle açılan anlamsal arama. İlk kullanımda yaklaşık 118 MB indirir.
@@ -80,7 +83,10 @@ Metinler kodda yan yana durur, böylece ikisi de aranınca bulunur:
 | Dock büyütme | `%dockBuyutme` | `assets/js/sistem.js` |
 | Aynı anda açık pencere sınırı | `%enFazlaAcikPencere` | `assets/js/sistem.js` |
 | Genie hızı ve ağır çekim | `%genieSuresi`, `%genieAgirCekim` | `assets/js/sistem.js` |
-| Duvar kâğıdı saatleri / renkleri | `%gunDilimleri` / `%DUVAR KÂĞIDI` | `sistem.js` / `sistem.css` |
+| Duvar kâğıdı saatleri / renkleri | `%gunDilimleri` / `%DUVAR KÂĞIDI RENKLERİ` | `sistem.js` / `sistem.css` |
+| Duvar kâğıdının akışı ve halkaları | `%DUVAR KÂĞIDI AYARLARI` | `assets/js/duvar.js` |
+| Saat kadranı | `%SAAT KADRANI` | `duvar.js`, `index.html`, `sistem.css` |
+| Proje kartının görünümü | `%PROJE KARTI` | `assets/css/sistem.css` |
 | İlk açılış dili | `%varsayilanDil` | `assets/js/sistem.js` |
 | Projeler (başlık, açıklama, adres) | `%PROJELER` | `assets/js/sistem.js` |
 | Klasörler | `%KLASORLER` | `assets/js/sistem.js` |
@@ -96,11 +102,13 @@ Metinler kodda yan yana durur, böylece ikisi de aranınca bulunur:
 
 ### Canlı değişiklik örnekleri
 
-Hepsi `assets/js/sistem.js` başındaki `CONFIG` nesnesinde (hava durumu `hava.js` başında):
+Çoğu `assets/js/sistem.js` başındaki `CONFIG` nesnesinde (duvar kâğıdı `duvar.js`, hava durumu `hava.js` başında):
 
 | Değiştir | Ne olur |
 | --- | --- |
-| `dockBuyutme: 1.6` → `2.4` | Fare Dock'un üstündeyken simgeler çok daha büyür. |
+| `dockBuyutme: 1.7` → `2.4` | Fare Dock'un üstündeyken simgeler çok daha büyür. |
+| `DUVAR.akisHizi: 1` → `4` | Duvar kâğıdı dört kat hızlı akar. |
+| `DUVAR.halkaGucu: 1` → `3` | Tıklanan yerdeki halkalar çok daha güçlü olur. |
 | `enFazlaAcikPencere: 6` → `2` | Üçüncü pencere açılmaz, "Çok fazla pencere" uyarısı çıkar. |
 | `genieAgirCekim: 4` → `10` | Shift ile küçültünce Genie çok yavaşlar. |
 | `ziplamaSayisi: 2` → `5` | Dock'tan açılan simge beş kez zıplar. |
@@ -133,11 +141,12 @@ assets/css/sistem.css   Aqua görünümü, menü, pencereler, Dock, telefon ve d
 assets/css/masaustu.css Gezgin sütunları, çöp kutusu, renk, AI, Mail, hava durumu
 assets/js/sistem.js     CONFIG, projeler, klasörler, durum, dil, pencereler, sürükleme, saat, karşılama, müzik
 assets/js/masaustu.js   Gezgin sütunları, çöp kutusu ve CD, Genie, masaüstü rengi
+assets/js/duvar.js      canlı duvar kâğıdı (WebGL) ve saat kadranı
 assets/js/hava.js       hava durumu kutusu
 assets/js/ai.js         AI soru-cevap kartları (ai-model.js: isteğe bağlı anlamsal arama)
 assets/js/posta.js      Mail penceresi ve iletişim ayarları
 assets/js/sarkilar.js   şarkı listesi
-assets/img/             fotoğrafım ve proje kapakları
+assets/img/             fotoğrafım, simgeler (simge/) ve proje kapakları (kapak/)
 process/                wireframe, prototipler ve açıklamaları
 ```
 
@@ -156,7 +165,7 @@ process/                wireframe, prototipler ve açıklamaları
 
 ## Krediler
 
-- **Görsel referans:** [512 Pixels, Aqua Screenshot Library: Mac OS X 10.0 Cheetah](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/) (Stephen Hackett). Çizgili pencereler, jel düğmeler, araç çubuğu ve Dock bu ekran görüntülerine bakılarak CSS ve SVG ile yeniden çizildi. Sitede hiçbir ekran görüntüsü, logo veya özgün simge kullanılmadı.
+- **Görsel referans:** [512 Pixels, Aqua Screenshot Library: Mac OS X 10.0 Cheetah](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-0-cheetah/) (Stephen Hackett). Çizgili pencereler, jel düğmeler, araç çubuğu ve Dock bu ekran görüntülerine bakılarak CSS ile yeniden çizildi, simgeler Blender'da 3B modellendi. Sitede hiçbir ekran görüntüsü, logo veya özgün simge kullanılmadı.
 - **Interact.js** (MIT): https://interactjs.io/
 - **Müzik:** Şarkı listesi Spotify'daki ["Türkçe 2000's Pop Harektli"](https://open.spotify.com/playlist/3hZrruP1GlOiAX4Ko94r85) çalma listesinden (Samet Ali Fidan ve sounderland). Şarkılar sitede barındırılmaz, YouTube IFrame Player API ile YouTube'dan (youtube-nocookie) çalınır. Gömülmeye izin vermeyen videolar atlanır, bulunamayanlar için YouTube araması açılır.
 - **Hava durumu:** Veri [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), yer adı [BigDataCloud](https://www.bigdatacloud.com/) istemci uç noktası.
@@ -164,7 +173,7 @@ process/                wireframe, prototipler ve açıklamaları
 - **Mail:** [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) ve [Gmail API](https://developers.google.com/workspace/gmail/api/guides).
 - **Yazı tipi:** Sistem yazı tipi (Lucida Grande, yoksa Verdana). Harici yazı tipi yüklenmiyor.
 - **Fotoğraf:** Hakkımda penceresindeki portre benim.
-- **Proje kapakları:** ChatGPT ile üretildi, seçimi ve yönlendirmesi benim.
+- **Simgeler ve proje kapakları:** 22 Aralık'ta Claude, Blender'da kodla 3B modelledi (Cycles ile çizildi). Hazır model veya fotoğraf kullanılmadı. Wake the Band ve Island Derby kapaklarındaki karakterler, bu projelerdeki ders varlıklarına (Interactive Media Applications lab., Mert Seven) bakılarak modellendi. Önceki kapakları ChatGPT ile üretmiştim.
 
 ## AI notu
 
@@ -176,9 +185,10 @@ process/                wireframe, prototipler ve açıklamaları
   - Bu README'yi ve süreç notlarını sohbet geçmişimizden yazdı.
   - İlk prototipleri (3B ve 2B garaj) yaptı.
   - Konuşmaları ChatGPT'ye aktarabilmem için proje brifini hazırladı.
+  - 22 Aralık'ta isteğim üzerine sitenin görünümünü yeniledi: simgeleri ve yedi kapağı Blender'da modelledi, canlı duvar kâğıdını, saat kadranını, Genie'nin yeni hâlini ve yeni pencere, düğme ve Dock görünümünü yazdı.
 - **ChatGPT / Codex:**
   - Gezgin'in sütun görünümünü, Genie efektini, Çöp Kutusu ve CD çıkarmayı, masaüstü rengini, AI soru-cevap penceresini ve kilitli Mail'i geliştirdi.
-  - Proje kapaklarını ve konsept görsellerini (bar, kurbağa) üretti.
+  - İlk proje kapaklarını (22 Aralık'ta yenilendi) ve konsept görsellerini (bar, kurbağa) üretti.
   - Claude bu değişiklikleri birleştirmeden önce bir ziyaretçi gibi test etti. Bulduğu altı sorunu ChatGPT düzeltti.
 - **Hakkımda metni:** Bilgiler benim (adım, bölümüm, memleketim, spora ilgim). Metni kısa tutmasını isteyip Claude'a yazdırdım.
 - **PROJECT-NOTE.md:** Claude, kararlarımdan ve sohbetimizden yazdı.
@@ -198,6 +208,7 @@ process/                wireframe, prototipler ve açıklamaları
   - Türkçe/İngilizce dil seçeneği
   - Kodda her şeyin aranınca bulunabilmesi
 - Research bulgularını katılımcılara verdiğim söz yüzünden yayınlamadım.
+- Yayındaki sitenin fikrini beğeniyordum ama görsel kalitesini ve mekaniğini zayıf buldum. Masaüstü fikri kalsın, görünüm ve proje kapakları yenilensin diye ben istedim.
 - Siteyi daha önce görmemiş birine denettim.
 
 Eski denemeler [`process/`](process/README.md) klasöründe.

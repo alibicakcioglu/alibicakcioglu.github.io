@@ -11,12 +11,12 @@
 const CONFIG = {
   varsayilanDil: 'tr',       // dil düğmesine hiç basmamış ziyaretçi siteyi bu dilde görür: 'tr' ya da 'en'
   acilisSuresi: 320,         // pencere simgeden büyüyerek açılırken geçen süre (ms)
-  genieSuresi: 440,          // sarı düğmeyle Dock'a küçülme (Genie) süresi (ms)
+  genieSuresi: 620,          // sarı düğmeyle Dock'a küçülme (Genie) süresi (ms)
   genieAgirCekim: 4,         // Shift basılıyken Genie kaç kat yavaş oynar
   ziplamaSayisi: 2,          // Dock'tan açılan simge kaç kez zıplar
-  dockBuyutme: 1.6,          // fare Dock'un üstündeyken simgeler kaç katına büyür
-  dockEtkiAlani: 120,        // büyütmenin etkilediği mesafe (px)
-  dockTaban: 50,             // Dock simgelerinin normal boyu (px)
+  dockBuyutme: 1.7,          // fare Dock'un üstündeyken simgeler kaç katına büyür
+  dockEtkiAlani: 150,        // büyütmenin etkilediği mesafe (px)
+  dockTaban: 56,             // Dock simgelerinin normal boyu (px)
   enFazlaAcikPencere: 6,     // aynı anda en fazla kaç pencere açık olabilir
   izgara: 8,                 // masaüstü simgeleri bırakılınca bu ızgaraya oturur (px)
   tekTiklaAc: false,         // true: simgeler ve klasördeki öğeler tek tıkla açılır
@@ -28,34 +28,35 @@ const CONFIG = {
   mobilGenislik: 700,        // bu genişliğin altında telefon düzeni
 };
 
-/* ===== SUNUM: PROJELER (Portfolio). Her proje: başlık, etiket, tek satır, kapak, adres. "En" ile biten alanlar İngilizce metin ===== */
+/* ===== SUNUM: PROJELER (Portfolio). Her proje: başlık, etiket, tek satır, kapak (büyük görsel), ikon (Dock ve klasördeki simge), adres. "En" ile biten alanlar İngilizce metin ===== */
 const PROJELER = [
   { id: 'the-guide', baslik: 'The Guide', etiket: 'Ödev 1 · Agency × Reciprocity', etiketEn: 'Assignment 1 · Agency × Reciprocity',
     satir: 'Bir kurt seni ormandan çıkarmaya söz veriyor, ama kendi kapısı da var.', satirEn: 'A wolf promises to lead you out of the forest, but it has a door of its own.',
-    kapak: 'assets/img/kapak-the-guide.jpg', alt: 'Kızıl zemin üzerinde turuncu gözlü bir kurt', altEn: 'A wolf with orange eyes on a red background', url: 'premise-remix/' },
+    kapak: 'assets/img/kapak/the-guide.webp', ikon: 'assets/img/simge/p-the-guide.webp', alt: 'Kızıl bir ormanda gözleri turuncu parlayan bir kurt, önünde bir kuzu ve yanan bir fener', altEn: 'A wolf with glowing orange eyes in a red forest, with a lamb and a lit lantern in front of it', url: 'premise-remix/',
+    ekran: 'assets/img/ekran-the-guide.jpg', ekranAlt: 'Kurt üçüncü kapıyı gösterip “This one. Trust me.” diyor, kuzu aşağıda bekliyor', ekranAltEn: 'The wolf points at the third gate and says “This one. Trust me.” while the lamb waits below' },
   { id: 'wake-the-band', baslik: 'Wake the Band', etiket: 'In Class · Agency', etiketEn: 'In Class · Agency',
     satir: 'On iki müzisyen uyuyor. Hangi tuşun kimi uyandıracağına sen karar veriyorsun.', satirEn: 'Twelve musicians are asleep. You decide which key wakes whom.',
-    kapak: 'assets/img/kapak-wake-the-band.jpg', alt: 'Q harfiyle uyanmış bir çan çalgıcısı', altEn: 'A bell ringer woken by the letter Q', url: 'in-class-agency/',
+    kapak: 'assets/img/kapak/wake-the-band.webp', ikon: 'assets/img/simge/p-wake-the-band.webp', alt: 'Klavye tuşlarının üstünde uyuyan müzisyenler, Q tuşundaki çan şapkalı olan uyanmış', altEn: 'Musicians asleep on keyboard keys, with the one in the bell hat awake on the Q key', url: 'in-class-agency/',
     dersIci: true, kart: 'Agency · Wake the Band', ekran: 'in-class-agency/screenshot.jpg', ekranAlt: 'Oyuncunun seçtiği harflerle uyanan müzisyenler', ekranAltEn: 'Musicians woken by the letters the player chose' },
   { id: 'slow-light', baslik: 'Slow Light', etiket: 'In Class · Reciprocity', etiketEn: 'In Class · Reciprocity',
     satir: 'Altı baykuş fenerini izliyor. Nasıl gezdirdiğin senin sözün, sonra yaptıkları onların cevabı.', satirEn: 'Six owls watch your lantern. How you move it is what you say; what they do next is their answer.',
-    kapak: 'assets/img/kapak-slow-light.jpg', alt: 'Fenerin üstüne konmuş beyaz bir baykuş, arkada ay', altEn: 'A white owl perched above a lantern, with the moon behind it', url: 'in-class-reciprocity/',
+    kapak: 'assets/img/kapak/slow-light.webp', ikon: 'assets/img/simge/p-slow-light.webp', alt: 'Dolunayda bir dala konmuş üç baykuş, dalda asılı yanan bir fener', altEn: 'Three owls on a branch under a full moon, with a lit lantern hanging from it', url: 'in-class-reciprocity/',
     dersIci: true, kart: 'Reciprocity · Slow Light', ekran: 'in-class-reciprocity/screenshot.jpg', ekranAlt: 'Gece ormanında fenere konmuş bir baykuş ve onu izleyen beş baykuş', ekranAltEn: 'An owl on the lantern in a night forest, with five others watching' },
   { id: 'cockpit', baslik: 'Cockpit Sequencer', etiket: 'In Class · Feedback', etiketEn: 'In Class · Feedback',
     satir: 'Zemin değişirken doğru lastiği tak; camdaki çatlaklar hatalarını hatırlar.', satirEn: 'Fit the right tyre as the ground changes; the cracks in the windscreen remember your mistakes.',
-    kapak: 'assets/img/kapak-cockpit.jpg', alt: 'Krem yarış şeritli kırmızı bir hot rod', altEn: 'A red hot rod with cream racing stripes', url: 'in-class-feedback/',
+    kapak: 'assets/img/kapak/cockpit.webp', ikon: 'assets/img/simge/p-cockpit.webp', alt: 'Kırmızı bir arabanın içinden çatlamış ön cam, gün batımında yol ve ışıklı göstergeler', altEn: 'A cracked windscreen seen from inside a red car, with a road at sunset and glowing gauges', url: 'in-class-feedback/',
     dersIci: true, kart: 'Feedback · Cockpit Sequencer', ekran: 'in-class-feedback/screenshot.jpg', ekranAlt: 'Kırmızı hot rod’un içinden gece yolu; yanlış lastik kıvılcım çıkarıyor', ekranAltEn: 'A night road from inside a red hot rod; the wrong tyre throws sparks' },
   { id: 'arka-direge', baslik: 'Arka Direğe!', etiket: 'In Class · Temporality', etiketEn: 'In Class · Temporality',
     satir: 'Korneri sen kullan, ikinci turda kendi ortana gol at.', satirEn: 'Take the corner kick yourself, then score from your own cross in the second round.',
-    kapak: 'assets/img/kapak-arka-direge.jpg', alt: 'Kale direğine doğru kıvrılan bir futbol topu', altEn: 'A football curling toward the goalpost', url: 'in-class-temporality/',
+    kapak: 'assets/img/kapak/arka-direge.webp', ikon: 'assets/img/simge/p-arka-direge.webp', alt: 'Yağmurlu bir gecede mavi iz bırakarak kale direğine giden bir futbol topu', altEn: 'A football leaving a blue trail on its way to the goalpost on a rainy night', url: 'in-class-temporality/',
     dersIci: true, kart: 'Temporality · Arka Direğe!', ekran: 'in-class-temporality/screenshot.jpg', ekranAlt: 'Forvet kendi ortasına koşuyor', ekranAltEn: 'The striker runs to his own cross' },
   { id: 'island-derby', baslik: 'Island Derby', etiket: 'In Class · Asset Based · Emergence', etiketEn: 'In Class · Asset Based · Emergence',
     satir: 'On ada sakini kendi kendine maç yapıyor. Sen sadece uydukları kuralı değiştiriyorsun.', satirEn: 'Ten islanders play football by themselves. You only change the rule they share.',
-    kapak: 'assets/img/kapak-island-derby.jpg', alt: 'Kırmızı ve mavi formalı ada sakinleri sahada', altEn: 'Islanders in red and blue shirts on a pitch', url: 'in-class-asset-based/',
+    kapak: 'assets/img/kapak/island-derby.webp', ikon: 'assets/img/simge/p-island-derby.webp', alt: 'Deniz fenerli bir adada kırmızı ve mavi formalı ada sakinleri maç yapıyor, kırmızı takımı çizgiler bağlıyor', altEn: 'Islanders in red and blue shirts play football on an island with a lighthouse, with lines connecting the red team', url: 'in-class-asset-based/',
     dersIci: true, kart: 'Asset Based · Island Derby', ekran: 'in-class-asset-based/screenshot.jpg', ekranAlt: 'Takım arkadaşlarını birleştiren çizgilerle ada maçı', ekranAltEn: 'The island match with lines between teammates' },
 ];
 /* ===== SUNUM: KLASÖRLER (Gezgin). tur: klasor (içine girilir), proje / belge (pencere açar). ad: Türkçe, en: İngilizce ===== */
-const projeOgesi = (p) => ({ tur: 'proje', hedef: 'proje-' + p.id, ad: p.baslik, kapak: p.kapak });
+const projeOgesi = (p) => ({ tur: 'proje', hedef: 'proje-' + p.id, ad: p.baslik, kapak: p.kapak, ikon: p.ikon });
 const KLASORLER = {
   kok: { ad: 'Ali Eren HD', simge: 's-disk', ogeler: [
     { tur: 'klasor', hedef: 'projelerim', ad: 'Projelerim', en: 'My Projects' },
@@ -73,13 +74,22 @@ const KLASORLER = {
   ] },
   dersici: { ad: 'NMED 3203 · In Class Assignments', ust: 'nmed3203', ogeler: PROJELER.filter((p) => p.dersIci).map(projeOgesi) },
   nmed3201: { ad: 'NMED 3201', ust: 'projelerim', ogeler: [
-    { tur: 'belge', hedef: 'research', ad: 'Research', kapak: 'assets/img/kapak-research.jpg' },
+    { tur: 'belge', hedef: 'research', ad: 'Research', kapak: 'assets/img/kapak/research.webp', ikon: 'assets/img/simge/p-research.webp' },
   ] },
 };
 
 /* ===== SUNUM: DURUM (Temporality). Masaüstü düzeni, dil ve tercihler localStorage'da saklanır ===== */
-const ANAHTAR = 'aes-masaustu-v3';
-const durum = Object.assign({ pencereler: {}, simgeler: {}, cop: [], cdTakili: true, finderGorunum: 'sutun', masaRengi: 'oto', dockSira: null, finderKonum: 'kok', klasorDuzen: {}, takmalar: [], muzik: { sira: null, ses: 70 }, sonZiyaret: null, ziyaret: 0, dil: null }, JSON.parse(localStorage.getItem(ANAHTAR) || '{}'));
+const ANAHTAR = 'aes-masaustu-v4';
+const depo = {                                                       // tarayıcı deposu kapalıysa (gizli pencere, önizleme) site yine çalışır, yalnızca hatırlamaz
+  oku(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  yaz(k, d) { try { localStorage.setItem(k, d); } catch { /* depo kapalı */ } },
+  sil(k) { try { localStorage.removeItem(k); } catch { /* depo kapalı */ } },
+};
+function kayitliDurum() {                                             // önceki sürümden gelen ziyaretçinin düzeni korunur; yalnızca pencere ve simge ölçüleri yenilenir
+  const v = depo.oku(ANAHTAR); if (v) return JSON.parse(v);
+  const eski = JSON.parse(depo.oku('aes-masaustu-v3') || '{}'); delete eski.pencereler; delete eski.simgeler; if (eski.hava) delete eski.hava.yer; return eski;
+}
+const durum = Object.assign({ pencereler: {}, simgeler: {}, cop: [], cdTakili: true, finderGorunum: 'sutun', masaRengi: 'oto', dockSira: null, finderKonum: 'kok', klasorDuzen: {}, takmalar: [], muzik: { sira: null, ses: 70 }, sonZiyaret: null, ziyaret: 0, dil: null }, kayitliDurum());
 const dilParametresi = new URLSearchParams(location.search).get('lang');   // ?lang=en ya da ?lang=tr bağlantısı dili seçer
 if (dilParametresi === 'tr' || dilParametresi === 'en') durum.dil = dilParametresi;
 if (durum.dil !== 'tr' && durum.dil !== 'en') durum.dil = null;             // null: ziyaretçi dil seçmedi, CONFIG.varsayilanDil geçerli
@@ -93,7 +103,7 @@ function kaydiYaz() {
   if (!kayitZamanlayici) return;
   clearTimeout(kayitZamanlayici);
   kayitZamanlayici = null;
-  localStorage.setItem(ANAHTAR, JSON.stringify(durum));
+  depo.yaz(ANAHTAR, JSON.stringify(durum));
 }
 const kaydet = () => { clearTimeout(kayitZamanlayici); kayitZamanlayici = setTimeout(kaydiYaz, 150); };
 addEventListener('pagehide', kaydiYaz);
@@ -143,17 +153,21 @@ function dilDegistir() {
 /* ---- Proje pencereleri ve Dock simgeleri (her projenin kartı: başlık, bir satır, görsel, bağlantı) ---- */
 const trafik = '<div class="trafik"><button class="kapat" aria-label="Kapat"></button><button class="kucult" aria-label="Küçült"></button><button class="buyut" aria-label="Büyüt"></button></div>';
 PROJELER.forEach((p) => {
-  $('.posta-oge').insertAdjacentHTML('beforebegin', `<li data-dock="proje-${p.id}"><button data-ac="proje-${p.id}" aria-label="${p.baslik}"><img src="${p.kapak}" alt=""></button><span class="etiket">${p.baslik}</span></li>`);
+  $('.posta-oge').insertAdjacentHTML('beforebegin', `<li data-dock="proje-${p.id}"><button data-ac="proje-${p.id}" aria-label="${p.baslik}"><img src="${p.ikon}" alt="" draggable="false"></button><span class="etiket">${p.baslik}</span></li>`);
   $('.pencereler').insertAdjacentHTML('beforeend', `
-    <section class="pencere" id="w-proje-${p.id}" role="dialog" aria-labelledby="t-proje-${p.id}" data-uygulama="${p.baslik}" hidden>
-      <header class="baslik-cubugu">${trafik}<h2 id="t-proje-${p.id}">${p.baslik}</h2></header>
+    <section class="pencere proje" id="w-proje-${p.id}" role="dialog" tabindex="-1" aria-labelledby="t-proje-${p.id}" data-uygulama="${p.baslik}" hidden>
+      <header class="baslik-cubugu">${trafik}<h2 id="t-proje-${p.id}"><img class="vekil" src="${p.ikon}" alt="">${p.baslik}</h2></header>
       <div class="icerik metin">
-        <figure class="kapak"><img src="${p.ekran || p.kapak}" alt="${p.ekranAlt || p.alt}" data-en-alt="${p.ekranAltEn || p.altEn}" loading="lazy"></figure>
-        <h3>${p.kart || p.baslik}</h3>
-        <p class="ince" data-en="NMED 3203 · ${p.etiketEn}">NMED 3203 · ${p.etiket}</p>
-        <p data-en="${p.satirEn}">${p.satir}</p>
-        <p class="dugmeler"><button class="dugme varsayilan" data-komut="calistir" data-url="${p.url}" data-en="Run">Çalıştır</button>
-          <a class="dugme" href="${p.url}" target="_blank" rel="noopener" data-en="Open in new tab ↗">Yeni sekmede aç ↗</a></p>
+        <figure class="kapak"><img src="${p.kapak}" alt="${p.alt}" data-en-alt="${p.altEn}" loading="lazy" draggable="false"></figure>
+        <div class="proje-alt">
+          <img class="proje-simge" src="${p.ikon}" alt="" draggable="false">
+          <div><h3>${p.kart || p.baslik}</h3>
+          <p class="ince" data-en="NMED 3203 · ${p.etiketEn}">NMED 3203 · ${p.etiket}</p></div>
+          <p class="proje-satir" data-en="${p.satirEn}">${p.satir}</p>
+          <p class="dugmeler"><button class="dugme varsayilan" data-komut="calistir" data-url="${p.url}" data-en="Run">Çalıştır</button>
+            <a class="dugme" href="${p.url}" target="_blank" rel="noopener" data-en="Open in new tab ↗">Yeni sekmede aç ↗</a></p>
+          ${p.ekran ? `<figure class="proje-kare"><img src="${p.ekran}" alt="${p.ekranAlt}" data-en-alt="${p.ekranAltEn}" loading="lazy" draggable="false"><figcaption data-en="A frame from the running project.">Çalışan projeden bir kare.</figcaption></figure>` : ''}
+        </div>
       </div>
     </section>`);
 });
@@ -181,8 +195,8 @@ function finderGit(konum, geriDon = false) {
   }).join('');
   finderSutunlariniCiz();
 }
-const ogeGorseli = (o) => o.kapak ? `<img src="${o.kapak}" alt="">` : `<svg aria-hidden="true"><use href="#${o.simge || (o.tur === 'klasor' ? 's-klasor' : 's-belge')}"/></svg>`;
-const dosyaHTML = (o) => `<button class="dosya" data-tur="${o.tur}" data-hedef="${o.hedef}" data-ad="${adi(o)}"${o.kapak ? ` data-kapak="${o.kapak}"` : ''}${o.simge ? ` data-simgeid="${o.simge}"` : ''}>${ogeGorseli(o)}<span>${adi(o)}</span></button>`;
+const ogeGorseli = (o) => o.ikon ? `<img src="${o.ikon}" alt="" draggable="false">` : `<svg aria-hidden="true"><use href="#${o.simge || (o.tur === 'klasor' ? 's-klasor' : 's-belge')}"/></svg>`;
+const dosyaHTML = (o) => `<button class="dosya" data-tur="${o.tur}" data-hedef="${o.hedef}" data-ad="${adi(o)}"${o.ikon ? ` data-ikon="${o.ikon}"` : ''}${o.simge ? ` data-simgeid="${o.simge}"` : ''}>${ogeGorseli(o)}<span>${adi(o)}</span></button>`;
 const ogeBul = (hedef) => Object.values(KLASORLER).flatMap((k) => k.ogeler).find((o) => o.hedef === hedef);
 function dosyaAc(b) {
   if (b.dataset.tur === 'klasor') finderGit(b.dataset.hedef);
@@ -191,15 +205,15 @@ function dosyaAc(b) {
 
 /* ===== SUNUM: PENCERELER (pencere yöneticisi: aç, kapat, küçült, büyüt). VARSAYILAN: ilk açılıştaki yer ve boyut (px) ===== */
 const VARSAYILAN = {
-  ai: { x: 170, y: 75, w: 485, h: 440 }, renk: { x: 215, y: 75, w: 415, h: 335 },
-  hosgeldin: { w: 460, h: 250 }, finder: { x: 110, y: 40, w: 780, h: 430 }, hakkimda: { x: 60, y: 30, w: 470, h: 266 },
-  research: { x: 220, y: 30, w: 560, h: 520 }, muzik: { x: 150, y: 30, w: 780, h: 470 }, posta: { x: 280, y: 110, w: 540, h: 390 }, cop: { x: 240, y: 140, w: 420, h: 260 }, sistem: { w: 400, h: 450 },
+  hosgeldin: { w: 540, h: 256 }, finder: { x: 292, y: 34, w: 900, h: 520 }, hakkimda: { x: 330, y: 96, w: 590, h: 340 },
+  research: { x: 380, y: 30, w: 640, h: 640 }, muzik: { x: 310, y: 60, w: 860, h: 540 }, posta: { x: 420, y: 120, w: 600, h: 400 },
+  ai: { x: 400, y: 60, w: 540, h: 560 }, renk: { x: 460, y: 90, w: 470, h: 420 }, cop: { x: 440, y: 150, w: 480, h: 320 }, sistem: { w: 540, h: 500 },
 };
 let kademe = 0;
-const masaustuBoyu = () => ({ W: masaustu.clientWidth || innerWidth, H: (masaustu.clientHeight || innerHeight - 22) - 76 });
+const masaustuBoyu = () => ({ W: masaustu.clientWidth || innerWidth, H: (masaustu.clientHeight || innerHeight - 26) - 90 });   // 26: menü çubuğu, 90: Dock
 const olcuHazir = () => masaustu.clientWidth > 0 && masaustu.clientHeight > 0;   // arka planda açılan sekmede ölçü 0 olabilir: o zaman boyut kaydedilmez
 function varsayilanKonum(id) {
-  const v = VARSAYILAN[id] || { x: 200 + (kademe++ % 6) * 28, y: 30 + (kademe % 6) * 24, w: 540, h: 560 };
+  const v = VARSAYILAN[id] || { x: 350 + (kademe++ % 6) * 30, y: 14 + (kademe % 6) * 14, w: 600, h: 768 };
   const { W, H } = masaustuBoyu();
   if (v.x === undefined) return { x: (W - v.w) / 2, y: Math.max(20, (H - v.h) / 3), w: v.w, h: v.h };
   return { ...v };
@@ -217,6 +231,7 @@ function pencereOlcusu(p) {
 }
 const acikPencereler = () => $$('.pencere:not([hidden])');
 const dockOge = (id) => $(`.dock li[data-dock="${id}"]`);
+$$('.pencere').forEach((p) => { p.tabIndex = -1; });                   // açılan pencere odağı kendisi alır
 
 let ondekiPencere = null;
 function aktifUygulamaYaz() {                                         // menü çubuğu öndeki uygulamanın adını gösterir
@@ -295,15 +310,16 @@ function pencereAc(hedef, kaynak, sessiz = false) {
     kaydet();
   }
   p.hidden = false;
+  if (id === 'finder') { const s = $('#finder-sutunlar'); s.scrollLeft = s.scrollWidth; }   // en içteki klasör görünsün
   oneGetir(p);
   dockGuncelle();
   if (sessiz) return;
   if (kaynak) { canlandir(p, kaynak.getBoundingClientRect(), false); if (kaynak.closest('.dock')) zipla(kaynak.closest('li').dataset.dock); }
-  p.querySelector('.kapat').focus({ preventScroll: true });
+  p.focus({ preventScroll: true });
   canli.textContent = dilSec(p.querySelector('h2').textContent + ' açıldı', p.querySelector('h2').textContent + ' opened');
 }
 function pencereKapat(p) {
-  p.getAnimations().filter((a) => a.id === 'genie').forEach((a) => a.cancel());
+  genieIptal(p);
   if (p.id === 'w-posta') document.dispatchEvent(new Event('posta-kilitle'));
   p.hidden = true;
   delete p.dataset.kuculuyor;
@@ -358,6 +374,11 @@ function bellekUyarisi() {
 }
 
 /* ===== SUNUM: SÜRÜKLEME (Interact.js, Agency). Pencereler, masaüstü simgeleri ve Dock ===== */
+let sonDalga = 0;
+function dalgalandir(p, e) {                                          // sürüklenen pencere duvar kâğıdındaki suyu dalgalandırır
+  if (typeof duvar === 'undefined' || performance.now() - sonDalga < 150 || Math.abs(e.dx) + Math.abs(e.dy) < 2) return;
+  sonDalga = performance.now(); const r = p.getBoundingClientRect(); duvar.halka(r.left + r.width / 2 - e.dx * 9, r.top + r.height / 2 - e.dy * 9, .55);
+}
 if (window.interact) {
   interact('.pencere').draggable({
     allowFrom: '.baslik-cubugu', ignoreFrom: '.trafik, .arac-ac',
@@ -366,6 +387,7 @@ if (window.interact) {
       move(e) {
         if (mobil() || duzMu()) return;
         const p = e.target;
+        dalgalandir(p, e);
         p.style.left = (parseFloat(p.style.left) + e.dx) + 'px';
         p.style.top = Math.max(0, parseFloat(p.style.top) + e.dy) + 'px';
       },
@@ -457,23 +479,32 @@ function konumuKaydet(p) {
 function simgeleriDiz() {
   const { W, H } = masaustuBoyu();
   $$('.simge').forEach((s, i) => {
-    const k = durum.simgeler[s.dataset.simge] || { x: W - 104, y: 12 + i * 96 };
-    s.style.left = Math.min(Math.max(0, k.x), W - 92) + 'px';
+    const k = durum.simgeler[s.dataset.simge] || { x: W - 122, y: 16 + i * 108 };
+    s.style.left = Math.min(Math.max(0, k.x), W - 104) + 'px';
     s.style.top = Math.min(Math.max(0, k.y), H - 60) + 'px';
   });
 }
 if (Array.isArray(durum.dockSira)) durum.dockSira.forEach((id) => { const li = dockOge(id); if (li) dock.insertBefore(li, $('.ayrac', dock)); });
 
 /* ===== SUNUM: DOCK BÜYÜTME (CONFIG.dockBuyutme, dockEtkiAlani, dockTaban) ===== */
+const dockBoy = new Map();                                           // düğme → şu anki boy
+let dockFare = null, dockIste = 0;
+function dockCanlandir() {
+  dockIste = 0; let suruyor = false;
+  $$('li[data-dock] > button', dock).forEach((b) => {
+    const r = b.parentElement.getBoundingClientRect(), d = dockFare === null ? Infinity : Math.abs(dockFare - (r.left + r.width / 2));
+    const oran = d < CONFIG.dockEtkiAlani ? Math.cos((d / CONFIG.dockEtkiAlani) * Math.PI / 2) ** 1.4 : 0;
+    const hedef = CONFIG.dockTaban * (1 + (CONFIG.dockBuyutme - 1) * oran), simdi = dockBoy.get(b) || CONFIG.dockTaban, yeni = simdi + (hedef - simdi) * .32;
+    if (Math.abs(hedef - yeni) > .15) { dockBoy.set(b, yeni); b.style.setProperty('--boy', yeni.toFixed(2) + 'px'); suruyor = true; }
+    else if (dockFare === null) { dockBoy.delete(b); b.style.removeProperty('--boy'); } else { dockBoy.set(b, hedef); b.style.setProperty('--boy', hedef.toFixed(2) + 'px'); }
+  });
+  if (suruyor || dockFare !== null) dockIste = requestAnimationFrame(dockCanlandir);
+}
 dock.addEventListener('mousemove', (e) => {
   if (mobil() || azHareket() || $('.dock li.surukleniyor')) return;
-  $$('li[data-dock] > button', dock).forEach((b) => {
-    const r = b.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2));
-    const oran = d < CONFIG.dockEtkiAlani ? Math.cos((d / CONFIG.dockEtkiAlani) * Math.PI / 2) : 0;
-    b.style.setProperty('--boy', CONFIG.dockTaban * (1 + (CONFIG.dockBuyutme - 1) * oran) + 'px');
-  });
+  dockFare = e.clientX; if (!dockIste) dockIste = requestAnimationFrame(dockCanlandir);
 });
-dock.addEventListener('mouseleave', () => $$('li[data-dock] > button', dock).forEach((b) => b.style.removeProperty('--boy')));
+dock.addEventListener('mouseleave', () => { dockFare = null; if (!dockIste) dockIste = requestAnimationFrame(dockCanlandir); });
 
 /* ---- Tıklamalar, menüler, klavye ---- */
 const acmaliMi = (e) => CONFIG.tekTiklaAc || e.detail === 0 || sonIsaretci !== 'mouse' || mobil();
@@ -537,7 +568,7 @@ function komutCalistir(ad, el) {
   if (ad === 'hepsini-kapat') return acikPencereler().forEach(pencereKapat);
   if (ad === 'sifirla') {                                             // her şeyi ilk hâline döndür (dil dahil)
     clearTimeout(kayitZamanlayici); kayitZamanlayici = null;
-    localStorage.removeItem(ANAHTAR);
+    depo.sil(ANAHTAR); depo.sil('aes-masaustu-v3');
     location.reload();
     return;
   }
@@ -549,7 +580,7 @@ function komutCalistir(ad, el) {
   }
   if (ad === 'calistir') {
     const p = el.closest('.pencere');
-    if (mobil()) { location.href = el.dataset.url; return; }
+    if (mobil() || duzMu()) { location.href = el.dataset.url; return; }   // telefonda ve düz sayfada proje kendi sayfasında açılır
     if (p.querySelector('.calisma')) return;
     konumuKaydet(p);
     delete p.dataset.onceki;
@@ -571,14 +602,14 @@ addEventListener('keydown', (e) => {
 
 /* ===== SUNUM: SAAT VE DUVAR KÂĞIDI (Temporality). Ton CONFIG.gunDilimleri'ne göre, renkler sistem.css'te ===== */
 function saatiGuncelle() {
-  const simdi = new Date(), saat = simdi.getHours();
+  const simdi = new Date(), saat = typeof duvar === 'undefined' ? simdi.getHours() : duvar.saat();   // kadran çevriliyorsa kadranın saati
   const dilim = [...CONFIG.gunDilimleri].reverse().find((d) => saat >= d.baslangic).ad;
   if (masaustu.dataset.dilim !== dilim) {
     masaustu.dataset.dilim = dilim;
     if (durum.masaRengi === 'oto') renkOrneginiGuncelle();
   }
   const yerel = dilSec('tr-TR', 'en-GB');
-  $('#saat').textContent = simdi.toLocaleDateString(yerel, { weekday: 'short' }) + ' ' + simdi.toLocaleTimeString(yerel, { hour: '2-digit', minute: '2-digit' });
+  $('#saat').innerHTML = `<span class="gun">${simdi.toLocaleDateString(yerel, { weekday: 'short' })} </span>${simdi.toLocaleTimeString(yerel, { hour: '2-digit', minute: '2-digit' })}`;
 }
 saatiGuncelle();
 setInterval(saatiGuncelle, 20000);
@@ -651,7 +682,7 @@ function karsila() {
   if (duzMu()) return;
   if (!masaustu.clientWidth || !masaustu.clientHeight) return setTimeout(karsila, 300);
   simgeleriDiz();
-  if (new URLSearchParams(location.search).has('in-class')) { pencereAc('finder:dersici'); const s = $('#finder-sutunlar'); s.scrollLeft = s.scrollWidth; return; }   // ?in-class: ders içi ödev klasörünü doğrudan açar
+  if (new URLSearchParams(location.search).has('in-class')) return pencereAc('finder:dersici');   // ?in-class: ders içi ödev klasörünü doğrudan açar
   pencereAc('hosgeldin');
 }
 setTimeout(karsila, CONFIG.karsilamaGecikmesi);
@@ -672,7 +703,7 @@ function takmalariCiz() {
   durum.takmalar.filter((t) => !copteMi('masa', 'takma-' + t.hedef)).forEach((t) => {
     const ac = t.tur === 'klasor' ? 'finder:' + t.hedef : t.hedef;
     const ad = adi(ogeBul(t.hedef)) || t.ad;                          // kısayolun adı seçili dilde
-    $('.simgeler').insertAdjacentHTML('beforeend', `<button class="simge takma" data-ac="${ac}" data-simge="takma-${t.hedef}" data-hedef="${t.hedef}" data-takma="1" role="listitem" title="${ad} ${dilSec('(kısayol)', '(shortcut)')}">${ogeGorseli(t)}<span>${ad}</span></button>`);
+    $('.simgeler').insertAdjacentHTML('beforeend', `<button class="simge takma" data-ac="${ac}" data-simge="takma-${t.hedef}" data-hedef="${t.hedef}" data-takma="1" role="listitem" title="${ad} ${dilSec('(kısayol)', '(shortcut)')}">${ogeGorseli(ogeBul(t.hedef) || t)}<span>${ad}</span></button>`);
   });
   simgeleriDiz();
 }

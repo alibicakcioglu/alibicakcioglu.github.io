@@ -47,8 +47,14 @@ Sağda telefon düzeni var: simgeler ızgaraya diziliyor, pencere tam ekran aç�
 
 **1 Aralık.** Bundan önce 1-bit eski Mac görünümünü denedim, fazla eski buldum. 2000'ler masaüstüne geçtik. Bu ilk Aqua hâlinde Research masaüstünde ayrı duruyordu, Phone Selector de Dock'taydı. Sonra Research'ü Projelerim'in içine taşıdım, Phone Selector'ı çıkardım, Mac OS X 10.0 Cheetah görünümüne yaklaştırdım.
 
-## 07 · Son hâl (prototip)
+## 07 · 1 Aralık hâli (prototip)
 
-![Son hâl: solda hava durumu, ortada sütun görünümündeki Projelerim klasörü ve Cockpit Sequencer önizlemesi, önde fotoğraflı hakkimda.txt penceresi, sağda masaüstü simgeleri, altta Dock](07-son-hal.png)
+![1 Aralık hâli: solda hava durumu, ortada sütun görünümündeki Projelerim klasörü ve Cockpit Sequencer önizlemesi, önde fotoğraflı hakkimda.txt penceresi, sağda masaüstü simgeleri, altta Dock](07-son-hal.png)
 
 **1 Aralık.** Projelerim klasörü ders ders ayrılıyor; hakkimda.txt'te fotoğrafım ve kısa bilgim var; solda hava durumu duruyor; sağ üstteki TR | EN düğmesi dili değiştiriyor. Pencereler, simgeler ve Dock sürüklenebiliyor, düzen bir sonraki ziyarete kalıyor.
+
+## 08 · Yeni görünüm (şu anki hâl)
+
+![Yeni görünüm: su gibi akan mavi duvar kâğıdı, solda cam hava durumu kutusu, ortada Arka Direğe! projesinin 3B kapaklı penceresi, sağda 3B simgeler, altta cam Dock](08-yeni-gorunum.jpg)
+
+**22 Aralık.** Sitenin fikrini beğeniyordum ama görsel kalitesini ve mekaniğini zayıf buldum. Masaüstü fikri ve yerleşim aynı kaldı. Simgeler ve proje kapakları Blender'da 3B modellendi. Duvar kâğıdı artık canlı: yavaşça akıyor, tıklanan yerde halkalanıyor, ışığı günün saatine göre yer değiştiriyor. Menüdeki saate tıklayınca açılan kadranla ziyaretçi günü kendisi çevirebiliyor.

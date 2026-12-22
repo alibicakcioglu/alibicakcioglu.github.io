@@ -6,7 +6,7 @@ Site ilk saniyede bir masaüstü olarak açılıyor: "İstediğini aç, istediğ
 
 ## 2. Premises and theory
 
-Agency: Ziyaretçi klasörlerde neyi açacağını seçiyor; pencereleri, simgeleri ve Dock'u istediği yere taşıyor. Temporality: Bu düzen tarayıcıda saklanıyor, duvar kâğıdı da günün saatine göre değişiyor. İkisi birbirine bağlı: Bugünkü düzenleme bir sonraki ziyaretin başlangıcı oluyor. Hava durumu kutusu ise Context olarak ziyaretçinin dışarıdaki dünyasını masaüstüne ekliyor.
+Agency: Ziyaretçi klasörlerde neyi açacağını seçiyor; pencereleri, simgeleri ve Dock'u istediği yere taşıyor. Temporality: Bu düzen tarayıcıda saklanıyor, duvar kâğıdı da günün saatine göre değişiyor; ziyaretçi menüdeki saat kadranıyla günü kendisi de çevirebiliyor. İkisi birbirine bağlı: Bugünkü düzenleme bir sonraki ziyaretin başlangıcı oluyor. Hava durumu kutusu ise Context olarak ziyaretçinin dışarıdaki dünyasını masaüstüne ekliyor.
 
 Shneiderman (1983) doğrudan manipülasyonu, nesnelerin sürekli göründüğü ve hemen geri alınabilen fiziksel eylemlerle değiştirildiği arayüz olarak tanımlıyor. Bu yüzden komut yerine her şeyi sürüklenebilir yaptım, Çöp Kutusu'na da "Geri yükle" ekledim. Sınırı: Düzen ziyaretçinin ama içerik benim; ziyaretçi neyin orada olacağını seçemiyor.
 
